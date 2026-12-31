@@ -1,43 +1,28 @@
-# `ls`
+# ls
 
-`ls` lists files and directories.
+:::{index} ! list files, ! hidden files
+:::
 
-## Common `ls` usage
+## List files and folders
 
-- Use `ls` to see what files and folders are in the current location.
-
-- The default is to list the files in the current directory. Adding options can change how the list is organized.
-
-```bash
-ls [option] [directory]
-```
-
-List directories
+I know I downloaded [`ala.xyz`](../../00-quickstart/07XYZFiles.md).... where did it go??
 
 ```bash
-ls -d */
+ls
 ```
 
-Long list format 
+By default, `ls` lists what's in the current directory. If my file's in another folder, I can give `ls` the path to that folder without changing directories, e.g., `ls ~/Downloads`.
 
-```bash
-ls -l
-```
+| What I type | What I get |
+| --- | --- |
+| `ls ..` | What's in the parent directory |
+| `ls -d */` | Just the folders matched by `*/` |
+| `ls -a` | Hidden files too, e.g., `.bashrc` |
+| `ls -l` | More details, including permissions, owner and size |
+| `ls -lh` | File sizes I can read in K, M, G, etc. |
+| `ls -lt` | Most recently modified files first |
+| `ls -ltr` | Same list in reverse order |
 
-Sort by time (newest first)
+I use that last one ALL the time on the supercomputer. The most recently modified file is right above my prompt!
 
-```bash
-ls -t
-```
-
-List files with file size in kilobytes/megabytes/gigabytes
-
-```bash
-ls -lh
-```
-
-Sort in reverse alphabetical order
-
-```bash
-ls -r
-```
+**More notes** · [Commands](toc.md) · [Where am I?](pwd.md) · [Change folders](cd.md) · [Dotfiles](../bash/bash-startup.md)

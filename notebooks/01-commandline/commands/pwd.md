@@ -1,13 +1,18 @@
-# `pwd`
+# pwd
 
-`pwd` prints the path of the current working directory.
+:::{index} ! current directory
+:::
 
-## Common `pwd` usage
+## Where am I? Print the current directory
 
-- Use `pwd` to find your current working directory.
+If somebody tells you to “run this in your project folder”, first check which folder you're in!
 
 ```bash
 pwd
 ```
 
-- Navigate in the terminal, relying on being in the right location. As you move around directories, use `pwd` often to remind yourself where you are.
+`pwd` stands for *print working directory*. For example, if I see `/home/van/Tutorials/simple`, then `less job.slurm` looks for `job.slurm` in that folder.
+
+Same path in two different terminals? If I logged into a supercomputer in one of them, I also check `hostname`. Two computers can have folders with the same name.
+
+**More notes** · [Commands](toc.md) · [Change folders](cd.md) · [List files](ls.md) · [Remote login](ssh.md)
