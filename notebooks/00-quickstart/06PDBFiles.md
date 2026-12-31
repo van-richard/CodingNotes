@@ -36,7 +36,7 @@ less 1aki.pdb
 If you downloaded the file with a Windows browser, replace `van` with your Windows user folder name. Run these in Ubuntu (WSL).
 
 ```bash
-cd /mnt/c/Users/van/Downloads
+cd "/mnt/c/Users/van/Downloads"
 ls
 less 1aki.pdb
 ```
@@ -99,6 +99,7 @@ ATOM      4  O   LYS A   1      33.945  20.813 -10.081  1.00 18.94           O
 Look at the second line. Is `CA` calcium??
 
 :::{figure} ../../static/images/quickstart-1aki.svg
+:width: 100%
 :alt: Atom 2 is the alpha carbon of lysine 1 in chain A at x 35.892, y 21.073 and z minus 11.427 angstroms.
 :align: center
 
@@ -171,6 +172,7 @@ The **B-factor** (temperature factor) in a crystal structure gives us an idea of
 Why bother keeping track of the chain ID? Here's [7Z4J](https://www.rcsb.org/structure/7Z4J). We have a protein, RNA and DNA, but ChimeraX lists **five** chains!
 
 :::{figure} ../../static/images/quickstart-7z4j.png
+:width: 100%
 :alt: In 7Z4J, chain A is guide RNA, B is Cas9, D is non-target DNA and C and lowercase c are two separate pieces of target DNA.
 :align: center
 

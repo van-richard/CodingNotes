@@ -9,6 +9,7 @@ I joined a computational lab with no prior experience in coding. If you had told
 Anyways... let's say I'm looking at a small molecule called alanine dipeptide. How far apart are the two oxygen atoms? Does that distance change when the molecule moves around in water?
 
 :::{figure} ../../static/images/quickstart-project.svg
+:width: 100%
 :alt: Start with a molecular structure, simulate its motion in water, then plot how the distance between two oxygens changes.
 :align: center
 
@@ -64,4 +65,4 @@ Depending on your project, you might only use a few of these. Click the tabs to 
 
 If you're unsure what to install, ask the person you're working with. Saves you from downloading five different programs just to open one file...
 
-**More notes** · [Command reference](../01-commandline/commands/toc.md) · [HPC](../02-hpc/toc.md) · [Python](../03-python/toc.md) · [Simulation tutorials](../04-simulation/tutorial.md)
+**More notes** · [Command reference](../01-commandline/commands/toc.md) · [HPC](../02-hpc/toc.md) · [Python](../03-python/toc.md) · [First MD simulation](../04-simulation/simple.md)

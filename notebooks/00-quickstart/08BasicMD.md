@@ -19,6 +19,7 @@ Well... which frame are you looking at?
 I took the trajectory (`prod.nc`) from my [alanine dipeptide tutorial](../04-simulation/simple.md), measured the distance between the two oxygens in each frame and plotted it against time.
 
 :::{figure} ../../static/images/quickstart-distance.svg
+:width: 100%
 :alt: Over 100 picoseconds, the oxygen distance fluctuates between 2.79 and 5.37 angstroms. The structures above the plot show the two extremes.
 :align: center
 
@@ -78,6 +79,7 @@ How does the program know where to put the atoms in the next frame?
 A **force field** is a set of equations and parameters we use to describe how atoms interact. In classical MD, we calculate the forces on the atoms and use Newton's equations of motion to update their positions and velocities a little at a time. Repeat this a ridiculous number of times and we have a trajectory!
 
 :::{figure} ../../static/images/quickstart-interactions.svg
+:width: 100%
 :alt: In the XYZ structure, carbon 5 is bonded to oxygen 8 at 1.22 angstroms. Carbon 1 and oxygen 8 are 4.95 angstroms apart and interact through nonbonded terms.
 :align: center
 

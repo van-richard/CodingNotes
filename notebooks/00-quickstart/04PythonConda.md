@@ -23,6 +23,7 @@ Well... I still have multiple versions of Python on my laptop. At least now I kn
 Conda lets me create an **environment** for each project. I can pick the version of Python and install the packages I need in that environment.
 
 :::{figure} ../../static/images/quickstart-conda.svg
+:width: 100%
 :alt: My webdev environment has Python 3.13.1 and Sphinx for these notes. My ambertools23 environment has Python 3.12.7 and AmberTools for simulations.
 :align: center
 
@@ -67,4 +68,4 @@ In **JupyterLab**, I can put my notes, Python code, and plots in one notebook (`
 
 Ever install a package and Jupyter still tells you `ModuleNotFoundError`? Check which kernel the notebook is using! Activating another environment in a terminal doesn't switch the kernel of a running notebook.
 
-**More notes** · [Install Miniforge](../03-python/python-conda.md) · [Create an environment](../03-python/python-conda-env.md) · [JupyterLab & kernels](../03-python/python-conda-jupyter.md)
+**More notes** · [Install Miniforge](https://github.com/conda-forge/miniforge#install) · [Create an environment](../03-python/python-conda-env.md) · [JupyterLab & kernels](../03-python/python-conda-jupyter.md)

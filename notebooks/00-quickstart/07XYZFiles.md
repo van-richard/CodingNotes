@@ -34,6 +34,7 @@ If you downloaded the file, open a [terminal in the folder where you saved it](0
 ## So where are the two oxygens?
 
 :::{figure} ../../static/images/quickstart-ala.svg
+:width: 100%
 :alt: Oxygen atoms 8 and 9 labeled in the alanine dipeptide model with their matching XYZ coordinates underneath.
 :align: center
 

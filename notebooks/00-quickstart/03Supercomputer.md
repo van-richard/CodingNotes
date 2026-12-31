@@ -25,18 +25,20 @@ Yes and no. The terminal window is still on your laptop. Once you've logged in, 
 | --- | --- |
 | Which computer am I on? | `hostname` |
 | What folder am I in? | `pwd` |
-| What software is available as a module? | `module avail` |
 | How do I get back to my laptop? | `exit` |
 
 :::{important}
 We share the login node! I use it to edit files, submit jobs and check on them. Run your simulations on **compute nodes**. Your computing center will tell you where to keep your files.
 :::
 
+Do I have to install all my programs again?? A lot of them are already installed on the cluster. Once you're on a compute node, `module avail` lists the software you can load as **modules**.
+
 ## What is `Slurm`?
 
 Slurm is like a traffic cop for computers. I tell it what I want to run, how many CPUs or GPUs I'll need, how much memory, and for how long. My request goes into a queue. When it's my turn, Slurm runs my script on the compute node(s) it assigned me. This is what I mean by *submitting a job*.
 
 :::{figure} ../../static/images/quickstart-hpc.svg
+:width: 100%
 :alt: SSH connects my laptop to a login node. I submit a script with sbatch, Slurm queues it, and a compute node runs it and saves the output on shared storage.
 :align: center
 
@@ -57,4 +59,4 @@ I usually use the extension `.slurm` to remind myself that the script contains i
 
 Once Slurm accepts my batch job, I can log out. I don't have to leave my laptop open for 2 days!!
 
-**More notes** · [SSH shortcuts](../02-hpc/ssh-config.md) · [Transfer files](../02-hpc/ssh-copy.md) · [Modules](../02-hpc/module.md) · [Slurm scripts](../02-hpc/slurm.md)
+**More notes** · [SSH shortcuts](../02-hpc/ssh-config.md) · [Transfer files](../02-hpc/ssh-copy.md) · [Modules](../02-hpc/module-overview.md) · [Slurm scripts](../02-hpc/slurm.md)

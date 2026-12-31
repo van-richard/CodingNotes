@@ -4,17 +4,17 @@
 
 Previously, we learned the Linux commands, `cp` and `mv`, to manage files locally in the `terminal`.
 
-I usually use `rsync` to copy a folder's contents or `scp` (secure copy) for a single file.
+I usually use `rsync` to copy a folder's contents or `scp` (secure copy) for a single file. Here's how I'd use each one to copy files from my laptop to a supercomputer.
 
 ::::{tab-set}
 :::{tab-item} rsync
 ```bash
-rsync -a /path/to/source/ /path/to/destination/
+rsync -a /path/to/source/ username@hostname:/path/to/destination/
 ```
 :::
 :::{tab-item} scp
 ```bash
-scp /path/to/file /path/to/destination/
+scp /path/to/file username@hostname:/path/to/destination/
 ```
 :::
 ::::

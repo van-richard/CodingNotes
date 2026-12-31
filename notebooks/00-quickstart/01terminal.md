@@ -6,7 +6,7 @@ Say I want to know what's in my Downloads folder. I can open it with my mouse an
 
 Same folder. Same files. So why would I ever want to type all that??
 
-Well... what if I have to do the same thing in 100 different folders? This is where being lazy comes in handy :-)
+Well... what if I have to do the same thing in 100 different folders? I can put the commands in a file (a *shell script*) and have the computer repeat them for me. This is where being lazy comes in handy :-)
 
 - **Terminal** is the app I open to type commands.
 - A **shell** is the program that reads those commands and runs them.
@@ -78,7 +78,7 @@ You can have several terminal tabs open. If I change folders in one tab, the oth
 
 ## Navigating
 
-Two commands I use ALL the time.
+Two commands I use ALL the time. `pwd` stands for *print working directory* and `ls` lists what's in it.
 
 <figure class="qs-video">
   <video controls playsinline preload="metadata">
