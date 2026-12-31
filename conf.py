@@ -160,13 +160,13 @@ class AmberAssist(LiteralInclude):
         block += label
 
         checkout = Path(self.env.srcdir) / '_external' / 'amberassist'
-        self.arguments[0] = '/_external/amberassist/' + path
         if checkout.is_dir():
+            self.arguments[0] = '/_external/amberassist/' + path
             label += nodes.inline('', ' (saved copy)')
             block.extend(super().run())
         else:
-            # A fresh local preview can still load the script from GitHub.
-            self.env.note_dependency(self.arguments[0].lstrip('/'))
+            # A restored checkout can have older timestamps than this preview.
+            self.env.note_reread()
         return [block]
 
 
