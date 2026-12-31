@@ -20,13 +20,15 @@ It depends on the computing center. Pick the one you have an account with and ch
 ::::{tab-set}
 :sync-group: lab-cluster
 
-:::{tab-item} OSCER/Schooner
-:sync: schooner
+:::{tab-item} OSCER/Sooner
+:sync: sooner
 
 [University of Oklahoma](https://ou.edu/oscer/getting-started/machine-access)
 
+You may have seen Schooner in my older notes. OSCER recommends [Sooner for logins](https://www.ou.edu/oscer/using-the-cluster/login-nodes).
+
 ```bash
-ssh username@schooner.oscer.ou.edu
+ssh username@sooner.oscer.ou.edu
 ```
 :::
 :::{tab-item} Pete

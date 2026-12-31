@@ -9,7 +9,7 @@ Two key points when using the supercomputer:
 
 To log in remotely to a supercomputer, we use the command `ssh` (Secure Shell) in the terminal. The syntax is `ssh username@hostname`.
 
-First, open your terminal and follow the [login directions for OSCER/Schooner, Pete or Brandeis HPCC](ssh-login.md). For example, at Brandeis, I'd use `ssh username@hpcc.brandeis.edu`. Change `username` to yours!!
+First, open your terminal and follow the [login directions for OSCER/Sooner, Pete or Brandeis HPCC](ssh-login.md). For example, at Brandeis, I'd use `ssh username@hpcc.brandeis.edu`. Change `username` to yours!!
 
 ## What is `Slurm`?
 

@@ -26,11 +26,11 @@ Let's say I want to copy [`ala.xyz`](../00-quickstart/07XYZFiles.md) from my lap
 ::::{tab-set}
 :sync-group: lab-cluster
 
-:::{tab-item} OSCER/Schooner
-:sync: schooner
+:::{tab-item} OSCER/Sooner
+:sync: sooner
 
 ```bash
-scp ala.xyz username@schooner.oscer.ou.edu:
+scp ala.xyz username@sooner.oscer.ou.edu:
 ```
 :::
 :::{tab-item} Pete
@@ -60,11 +60,11 @@ What if the only thing I want to do is check if the file made it there? I can ad
 ::::{tab-set}
 :sync-group: lab-cluster
 
-:::{tab-item} OSCER/Schooner
-:sync: schooner
+:::{tab-item} OSCER/Sooner
+:sync: sooner
 
 ```bash
-ssh username@schooner.oscer.ou.edu ls -l ala.xyz
+ssh username@sooner.oscer.ou.edu ls -l ala.xyz
 ```
 :::
 :::{tab-item} Pete

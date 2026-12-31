@@ -15,7 +15,7 @@ Here's an example. Keep the entries you need, change `username` to your username
 
 ```text
 Host ou
-  HostName schooner.oscer.ou.edu
+  HostName sooner.oscer.ou.edu
   User username
 
 Host osu
@@ -38,8 +38,8 @@ Now to log in, I just type
 ::::{tab-set}
 :sync-group: lab-cluster
 
-:::{tab-item} OSCER/Schooner
-:sync: schooner
+:::{tab-item} OSCER/Sooner
+:sync: sooner
 
 ```bash
 ssh ou
