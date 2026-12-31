@@ -43,7 +43,7 @@ ssh username@pete.hpc.okstate.edu
 
 ## Task: Accessing the HPC
  
-Try logging into one of the supercomputer. Change the `hostname` to the `pete.hpc.okstate.edu` or ``schooner.oscer.ou.edu`.
+Try logging into one of the supercomputers. Change the `hostname` to `pete.hpc.okstate.edu` or `schooner.oscer.ou.edu`.
 
 My username is `van`, so logging in looks like this:
 
@@ -63,17 +63,14 @@ ssh van@pete.hpc.okstate.edu
 ::::
 
 :::{note}
-On the first login attempt, you will get the following prompt:
+On the first login attempt, you may get a prompt like this:
 
-```bash
+```text
 The authenticity of host 'pete.hpc.okstate.edu' cannot be established.
- DSA key fingerprint is 01:23:45:67:89:ab:cd:ef:ff:fe:dc:ba:98:76:54:32:10.
+ ED25519 key fingerprint is SHA256:...
  Are you sure you want to continue connecting (yes/no)?
 ```
 
-Answering `yes` to the prompt will cause the session to continue, and the host key is stored in the local system's known_hosts file. This is a hidden file, stored by default in a hidden directory, called `/.ssh/known_hosts`, in the your home directory. Once the host key has been stored in the known_hosts file, the client system can connect directly to that server again without need for any approvals.
-
-**Answer `yes` by typing into your terminal. This will only happen on the first login!**
+Check the fingerprint with your computing center first! If it matches, type `yes` and press enter. Your computer will remember the host key in `~/.ssh/known_hosts`.
 
 :::
-

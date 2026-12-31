@@ -27,7 +27,7 @@ Finally, I added these configuration options and saved the file:
 ```bash
 Host *                            # Apply these options to all hosts
 ServerAliveInterval 90            # Keeps the server alive by sending null packet (90 seconds)
-StrictHostKeyChecking no          # Automatically add new host keys to the known_hosts 
+StrictHostKeyChecking ask         # Ask before saving a new host key
 
 Host ou                           # Alias for OU supercomputer, Oscer/Schooner
   Hostname schooner.oscer.ou.edu  # IP address of Oscer/Schooner

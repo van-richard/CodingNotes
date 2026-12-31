@@ -80,7 +80,7 @@ ssh username@pete.hpc.okstate.edu
 
 ## Task: Accessing the HPC
  
-Try logging into one of the supercomputer. Change the `hostname` to the `pete.hpc.okstate.edu` or ``schooner.oscer.ou.edu`.
+Try logging into one of the supercomputers. Change the `hostname` to `pete.hpc.okstate.edu` or `schooner.oscer.ou.edu`.
 
 My username is `van`, so logging in looks like this:
 
@@ -100,17 +100,15 @@ ssh van@pete.hpc.okstate.edu
 ::::
 
 :::{note}
-On the first login attempt, you will get the following prompt:
+On the first login attempt, you may get a prompt like this:
 
-```bash
+```text
 The authenticity of host 'pete.hpc.okstate.edu' cannot be established.
- DSA key fingerprint is 01:23:45:67:89:ab:cd:ef:ff:fe:dc:ba:98:76:54:32:10.
+ ED25519 key fingerprint is SHA256:...
  Are you sure you want to continue connecting (yes/no)?
 ```
 
-Answering `yes` to the prompt will cause the session to continue, and the host key is stored in the local system's known_hosts file. This is a hidden file, stored by default in a hidden directory, called `/.ssh/known_hosts`, in the your home directory. Once the host key has been stored in the known_hosts file, the client system can connect directly to that server again without need for any approvals.
-
-**Answer `yes` by typing into your terminal. This will only happen on the first login!**
+Check the fingerprint with your computing center first! If it matches, type `yes` and press enter. Your computer will remember the host key in `~/.ssh/known_hosts`.
 
 :::
 
@@ -123,9 +121,11 @@ Answering `yes` to the prompt will cause the session to continue, and the host k
 
 Slurm is the software which manages the individual user and group jobs in a supercomputer center.
 
-This is a helpful refernce: [slurm.schemd.com](https://slurm.schedmd.com/overview.html)
+This is a helpful refernce: [slurm.schedmd.com](https://slurm.schedmd.com/overview.html)
 
-::::{margin}
+::::{sidebar}
+:class: margin
+
 ```{tip}
 We use the SSH protocol to remotely access the computer. Slurm commands also start with the letter `s`, so they're not to hard to remember~
 
@@ -133,9 +133,7 @@ Commands: `sbatch`, `scancel`, `squeue`, `sinfo`
 ```
 ::::
 
-When you access the supercomputer remotely (`ssh username@hostname`), you will always start at `/home`.
-
-If you run `pwd`, you should see that you're it!
+When you access the supercomputer remotely (`ssh username@hostname`), you usually start in your home directory (`$HOME`). Run `pwd` to see where you are!
 
 
 ## HPC Resources
@@ -150,8 +148,8 @@ sinfo
 
 Clusters often has preinstalled software you can use. They're called using the command `module` . Some software may not be accessible by default and must be loaded in. This allows Research Computing to provide multiple versions of the software concurrently and enables users to easily switch between different versions.
 
-```bash 
-sinfo 
+```bash
+module avail
 ```
 
 ## Slurm Scripts
@@ -160,19 +158,23 @@ It will be important for you to differentiat between a shell script and a Slurm 
 
 ### Directives (`#SBATCH`)
 
-The way that Slurm determines how to allocate your jobs to the cluster (*i.e. across how many compute nodes, with how many CPUs, for how long etc*) is via Slurm directives that are included at the top of your job script. These directives are indicated by lines starting with `#SBATCH`. Common types of jobs are:
+The way that Slurm determines how to allocate your jobs to the cluster (*i.e. across how many compute nodes, with how many CPUs, for how long etc*) is via Slurm directives that are included at the top of your job script. These directives are indicated by lines starting with `#SBATCH`. Here are a few examples.
+
+- Change `PARTITION` or `GPU_PARTITION` to a partition listed by `sinfo` on your cluster.
+- I used 5 minutes (`00:05:00`) for these examples. Adjust the time, number of nodes and tasks for your job.
+- If you're trying this out, use the CPU tab. You don't need a GPU or an entire node to say hello!!
 
 ::::{tab-set} 
 :::{tab-item} CPU Jobs
 ```bash
 #!/bin/bash
 #SBATCH --partition=PARTITION
-#SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-#SBATCH --nodes=NODES
-#SBATCH --ntasks=NTASKS
-#SBATCH --output=%j.out 
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
 #SBATCH --error=%j.err
-#SBATCH --name=JOBNAME
+#SBATCH --job-name=hello
 
 echo "Hello World!"
 
@@ -182,12 +184,12 @@ echo "Hello World!"
 ```bash
 #!/bin/bash
 #SBATCH --partition=GPU_PARTITION
-#SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-#SBATCH --nodes=NODES
-#SBATCH --ntasks=NTASKS
-#SBATCH --output=%j.out 
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
 #SBATCH --error=%j.err
-#SBATCH --name=JOBNAME
+#SBATCH --job-name=hello
 #SBATCH --gres=gpu:1
 
 echo "Hello World!"
@@ -196,16 +198,16 @@ echo "Hello World!"
 :::
 :::{tab-item} Exclusive CPU Jobs
 ```bash
-##!/bin/bash
-##SBATCH --partition=GPU_PARTITION
-##SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-##SBATCH --nodes=NODES
-##SBATCH --ntasks=NTASKS
-##SBATCH --output=%j.out 
-##SBATCH --error=%j.err
-##SBATCH --name=JOBNAME
-##SBATCH --mem=0
-##SBATCH --exclusive
+#!/bin/bash
+#SBATCH --partition=PARTITION
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
+#SBATCH --error=%j.err
+#SBATCH --job-name=hello
+#SBATCH --mem=0
+#SBATCH --exclusive
 
 echo " Wow you dick."
 
@@ -229,7 +231,7 @@ scancel JOB_ID
 :::{tab-item} Check jobs
 ```bash
 squeue             # All jobs queue
-squeue -u username # your usernameUSERNAME queue
+squeue -u "$USER"  # Your jobs
 ```
 :::
 ::::

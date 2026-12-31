@@ -1,7 +1,7 @@
 # `SLURM`: HPC Job Manager
 
 - Job schedule management on most clusters
-- See more: [slurm.schemd.com](https://slurm.schedmd.com/overview.html)
+- See more: [slurm.schedmd.com](https://slurm.schedmd.com/overview.html)
 
 ## Pre-Installed Softwares
 
@@ -13,19 +13,21 @@
 
 ## SLURM Commands
 
-```
+```bash
 sinfo
 sbatch SCRIPT
 scancel JOBID
+```
 
-::::{margin}
+::::{sidebar}
+:class: margin
+
 ```{tip}
 SLURM commands will have the letter 's' before it. This seems to confuse a lot of people when they first learn. To help you remember, try recalling that we use `ssh` to login to the computer. 
 ```
 ::::
 
-- When you access the supercomputer remotely (`ssh username@hostname`)
-- you will always start at `/home`, check by running the command, `pwd`
+- When you access the supercomputer remotely (`ssh username@hostname`), you usually start in your home directory (`$HOME`). Check by running `pwd`.
 
 
 
@@ -35,19 +37,23 @@ It will be important for you to differentiat between a shell script and a Slurm 
 
 ### Directives (`#SBATCH`)
 
-The way that Slurm determines how to allocate your jobs to the cluster (*i.e. across how many compute nodes, with how many CPUs, for how long etc*) is via Slurm directives that are included at the top of your job script. These directives are indicated by lines starting with `#SBATCH`. Common types of jobs are:
+The way that Slurm determines how to allocate your jobs to the cluster (*i.e. across how many compute nodes, with how many CPUs, for how long etc*) is via Slurm directives that are included at the top of your job script. These directives are indicated by lines starting with `#SBATCH`. Here are a few examples.
+
+- Change `PARTITION` or `GPU_PARTITION` to a partition listed by `sinfo` on your cluster.
+- I used 5 minutes (`00:05:00`) for these examples. Adjust the time, number of nodes and tasks for your job.
+- If you're trying this out, use the CPU tab. You don't need a GPU or an entire node to say hello!!
 
 ::::{tab-set} 
 :::{tab-item} CPU Jobs
 ```bash
 #!/bin/bash
 #SBATCH --partition=PARTITION
-#SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-#SBATCH --nodes=NODES
-#SBATCH --ntasks=NTASKS
-#SBATCH --output=%j.out 
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
 #SBATCH --error=%j.err
-#SBATCH --name=JOBNAME
+#SBATCH --job-name=hello
 
 echo "Hello World!"
 
@@ -55,15 +61,15 @@ echo "Hello World!"
 :::
 :::{tab-item} GPU Jobs
 ```bash
-##!/bin/bash
-##SBATCH --partition=GPU_PARTITION
-##SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-##SBATCH --nodes=NODES
-##SBATCH --ntasks=NTASKS
-##SBATCH --output=%j.out 
-##SBATCH --error=%j.err
-##SBATCH --name=JOBNAME
-##SBATCH --gres=gpu:1
+#!/bin/bash
+#SBATCH --partition=GPU_PARTITION
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
+#SBATCH --error=%j.err
+#SBATCH --job-name=hello
+#SBATCH --gres=gpu:1
 
 echo "Hello World!"
 
@@ -71,16 +77,16 @@ echo "Hello World!"
 :::
 :::{tab-item} Exclusive CPU Jobs
 ```bash
-###!/bin/bash
-###SBATCH --partition=GPU_PARTITION
-###SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)
-###SBATCH --nodes=NODES
-###SBATCH --ntasks=NTASKS
-###SBATCH --output=%j.out 
-###SBATCH --error=%j.err
-###SBATCH --name=JOBNAME
-###SBATCH --mem=0
-###SBATCH --exclusive
+#!/bin/bash
+#SBATCH --partition=PARTITION
+#SBATCH --time=00:05:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --output=%j.out
+#SBATCH --error=%j.err
+#SBATCH --job-name=hello
+#SBATCH --mem=0
+#SBATCH --exclusive
 
 echo " Wow you dick."
 
@@ -104,7 +110,7 @@ scancel JOB_ID
 :::{tab-item} Check jobs
 ```bash
 squeue             # All jobs queue
-squeue -u username # your usernameUSERNAME queue
+squeue -u "$USER"  # Your jobs
 ```
 :::
 ::::

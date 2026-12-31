@@ -1,12 +1,13 @@
-# Permission denied (Identify file)
+(permission-denied-identify-file)=
+# Permission denied (Identity file)
 
-- Check if identify file is associated with user
+- Check which keys your SSH agent has loaded
 
 ```bash
-ssd-add -l
+ssh-add -l
 ```
 
-- If identify file exists, add private key
+- If your key isn't listed, add it. Change `id_rsa` to the name of your private key.
 
 ```bash
 ssh-add ~/.ssh/id_rsa
