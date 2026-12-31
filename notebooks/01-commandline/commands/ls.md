@@ -15,7 +15,7 @@ ls [option] [directory]
 List directories
 
 ```bash
-ls -d
+ls -d */
 ```
 
 Long list format 
@@ -33,11 +33,11 @@ ls -t
 List files with file size in kilobytes/megabytes/gigabytes
 
 ```bash
-ls -h
+ls -lh
 ```
 
-Sort alphabetically
+Sort in reverse alphabetical order
 
 ```bash
-ls -X
+ls -r
 ```

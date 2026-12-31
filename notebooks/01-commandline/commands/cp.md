@@ -36,7 +36,7 @@ cp /path/to/OriginalFile.txt .
 cp -r directory /path/to/destination
 
 # Can also copy things "here" (.)
-cp /path/to/directory .
+cp -r /path/to/directory .
 
 # Copy directory in the current working directory using the name, directory2
 cp -r directory directory2

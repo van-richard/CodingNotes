@@ -1,13 +1,14 @@
 # Terminal, Shell, & Bash
 
-:::{figure} https://raw.githubusercontent.com/van-richard/CodingNotes/main/static/gif/terminal-header.gif
+:::{figure} ../../static/gif/terminal-header.gif
 ---
 figwidth: 75%
 align: center
 name: terminal-header
+alt: Running echo and piping a calculation to bc in Terminal on macOS
 ---
 
-Example of command line in the `terminal` application of MacOS. The line you are working on is noted with the `$`. The format of this line is: computer name, `;` , username, and then `$`. `Bash` commands are typed by line, and ran by hitting the `[enter]` key.where, (1) :term:`echo` will return `"[`some text`]"` as an output, (2) :term:`echo` to output "2 + 2", the `|` (pipe) takes this as input for the next command, `bc -l` (calculator), (3) `echo` prints the variable, `$SHELL`, which points to the program `/bin/bash`, and (4) cowboy.
+Example of the command line in the `Terminal` app on macOS. On my MacBook, I type each command after the `$` and hit `[enter]`. (1) `echo "Hello World"` prints `Hello World`, (2) the `|` (pipe) passes `2 + 2` to `bc -l` (calculator), (3) `echo $SHELL` tells me my login shell is `/bin/bash`, and (4) cowboy.
 :::
 
 - In this section, we'll delve into the basics of the terminal, its role, and why it's crucial in computational research.
@@ -122,23 +123,31 @@ _The default location when you first login is called your "home" directory_
 
 ### Where Are We?
 
-```{literalinclude} ../01-commandline/commands/pwd.md
+```{include} ../01-commandline/commands/pwd.md
+:start-after: "# `pwd`"
+:heading-offset: 2
 ```
 
 
 ### What Files/Folders are Here?
 
-```{literalinclude} ../01-commandline/commands/ls.md
+```{include} ../01-commandline/commands/ls.md
+:start-after: "# `ls`"
+:heading-offset: 2
 ```
 
 ### How to Make a New Folder/Directory?
 
-```{literalinclude} ../01-commandline/commands/mkdir.md
+```{include} ../01-commandline/commands/mkdir.md
+:start-after: "# `mkdir`"
+:heading-offset: 2
 ```
 
 ### Enter/Exit Folders
 
-```{literalinclude} ../01-commandline/commands/cd.md
+```{include} ../01-commandline/commands/cd.md
+:start-after: "# `cd`"
+:heading-offset: 2
 ```
 
 ## What are Paths?
@@ -158,16 +167,22 @@ File or directory references use one of these paths.
 
 ### Copy using `cp` 
 
-```{literalinclude} ../01-commandline/commands/cp.md
+```{include} ../01-commandline/commands/cp.md
+:start-after: "# `cp`"
+:heading-offset: 2
 ```
 
-## Moving & Renaming with `mv`
+### Moving & Renaming with `mv`
 
-```{literalinclude} ../01-commandline/commands/mv.md
+```{include} ../01-commandline/commands/mv.md
+:start-after: "# `mv`"
+:heading-offset: 2
 ```
 
-## Deleting Files and/or Folders with `rm`
+### Deleting Files and/or Folders with `rm`
 
-```{literalinclude} ../01-commandline/commands/rm.md
+```{include} ../01-commandline/commands/rm.md
+:start-after: "# `rm`"
+:heading-offset: 2
 ```
 
