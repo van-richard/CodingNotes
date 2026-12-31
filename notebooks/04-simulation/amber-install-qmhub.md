@@ -4,7 +4,7 @@ keywords: qmhub
 
 # Install QMHub 
 
-3. Clone [](https://github.com/panxl/qmhub.git) to `Programs/sources/`
+3. Clone [QMHub](https://github.com/panxl/qmhub) to `Programs/sources/`
 
 ```bash
 git clone https://github.com/panxl/qmhub.git

@@ -4,12 +4,12 @@ keywords: helpme, helPME, helpmelib, qmhub
 
 # Compile `helpmelib` executable
 
-3. Clone [](https://github.com/andysim/helpme) to `Programs/sources/`
+3. Clone [helpme](https://github.com/andysim/helpme) to `Programs/sources/`
 
 ```bash
 git clone https://github.com/andysim/helpme
 
-cd ../helpme
+cd helpme
 mkdir -p build
 cd build
 
@@ -22,10 +22,10 @@ export LD_PRELOAD=$MKLROOT/lib/intel64/libmkl_core.so:$MKLROOT/lib/intel64/libmk
 CC=$(which icc) CXX=$(which icpc) \
     PKG_CONFIG_PATH=~/miniforge3/lib/pkgconfig \
     cmake .. \
-    -DFFTW_INCLUDES=$MKLROOT/include/fftw -DFFTW_LIBRARIES=$MKLROOT/lib/intel64
+    -DFFTW_INCLUDES=$MKLROOT/include/fftw -DFFTW_LIBRARIES=$MKLROOT/lib/intel64 \
     -DPYTHON_EXECUTABLE=$(which python)
 
 make helpmelib
 
-cp python/ ..
+cp -r python/ ..
 ```
