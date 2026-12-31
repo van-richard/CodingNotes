@@ -1,87 +1,91 @@
-# Plot PMF with PyMBAR
+# Plot a PMF from PyMBAR
 
-```{note}
-This requires you to download {download}`mbar_pmf.py <../../../static/scripts/mbar_pmf.py>`
-```
+I already ran MBAR. Do I need to run the whole thing again just because I want to change the color of my plot?? Thankfully, no!!
+
+In the [Claisen tutorial](../claisen.md) I saved the reaction coordinate, potential of mean force (PMF) and estimated uncertainty in `freefile_mbar`. To go from the individual windows to that file, see {ref}`the MBAR calculation <claisen-mbar>` and the {download}`mbar_pmf.py helper <../../../static/scripts/mbar_pmf.py>`.
+
+## Plot the saved profile
+
+Start in `claisen/pm3/` from my download. If you repeated the analysis, change `mbar` to `mbar_check`.
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
-import sys
-from glob import glob
 
-
-
-fname = np.loadtxt('qmmm/wt/mbar/freefile_mbar_allstep6')
-fname2 = np.loadtxt('qmmm/k866a/mbar/freefile_mbar_allstep6')
-print(fname[0], fname2[0])
-print(fname[-1], fname2[-1])
-
-colors=["#956bed", "#ce1365"]
-
-
-plt.figure(figsize=(3.33,2), dpi=300)
-
-mt = np.loadtxt('qmmm/k866a/mbar/freefile_mbar_allstep6')
-wt = np.loadtxt('qmmm/wt/mbar/freefile_mbar_allstep6')
-
-plt.plot(mt[:,0], mt[:,1] - mt[:10,1].min(), linewidth=0.5, c=colors[0], label=labels[0])
-plt.fill_between(mt[:,0], (mt[:,1] - mt[:10,1].min())-mt[:,2], (mt[:,1] - mt[:10,1].min())+mt[:,2], color=colors[0], alpha=0.4)
-
-
-plt.plot(wt[:,0], wt[:,1] - wt[:10,1].min(), linewidth=0.5, c=colors[1], label=labels[1])
-plt.fill_between(wt[:,0], (wt[:,1] - wt[:10,1].min())-wt[:,2], (wt[:,1] - wt[:10,1].min())+wt[:,2], color=colors[1], alpha=0.4)
-
-
-m = plt.text(0.1,1, "%.1f ± %.1f kcal/mol" % ((mt[:,1].max() - mt[:10,1].min()), mt[mt[:,1].argmax()][2]), fontsize=8, color=colors[0])
-m.set_bbox(dict(facecolor='white', alpha=0.9, edgecolor='white'))
-w = plt.text(0.1,-3, "%.1f ± %.1f kcal/mol" % ((wt[:,1].max() - wt[:10,1].min()), wt[wt[:,1].argmax()][2]), fontsize=8, color=colors[1])
-w.set_bbox(dict(facecolor='white', alpha=0.9, edgecolor='white'))
-
-
-# plt.legend(loc=2,fontsize=8)
-plt.xlabel('d1 - d2 (Å)', fontsize=10)
-plt.xticks(ticks=np.arange(-2.5,2.5,0.5), fontsize=8)
-plt.ylabel('PMF (kcal/mol)', fontsize=10)
-plt.yticks(ticks=np.arange(-5,30,5), fontsize=8)
-plt.grid(linestyle='--')
-plt.tick_params(axis='both', direction='in')
-    
-plt.savefig('img/pmf-mbar-wt-k866a.svg', bbox_inches='tight')
-
-
-frames = np.linspace(-1.85,2.15,420)
-
-for frame in range(len(frames)):
-    plt.figure(figsize=(6.4,3.6), dpi=300)
-    for i in range(len(files)):
-        fname = np.loadtxt('qmmm/%s/mbar/freefile_mbar_allstep6' % files[i])
-        legend = labels[i] + '\n$\Delta$G$^\ddag$ = ' + str(np.round(fname[:,1].max() - fname[:10,1].min(),1)) + ' $\pm$ ' + str(np.round(fname[fname[:,1].argmax()][2],1)) + ' kcal/mol'
-        # print(legend)
-        plt.errorbar(fname[:,0], fname[:,1] - fname[:10,1].min(), yerr=fname[:,2], linewidth=1,label=labels[i])
-        plt.legend(fontsize=10)
-        plt.xlabel('R1 - R2 (Å)', fontsize=12)
-        plt.ylabel('Potential of Mean Force (kcal/mol)', fontsize=12)
-    plt.axvline(frames[frame], c='k')
-    plt.savefig('img/pmf/pmf-mbar-wt-k866a-%03d.png' % frame, bbox_inches='tight')
-    plt.close()
-
-
-colors = plt.cm.jet(np.linspace(0,1,len(labels)))
-plt.figure(figsize=(6.4,3.6), dpi=300)
-
-for i in range(len(freefile_mbar)):
-    initial = np.loadtxt('qmmm/k866a/mbar/%s' % freefile_mbar[i])
-    legend = labels[i] + '\n$\Delta$G$^\ddag$ = ' + str(np.round(initial[:,1].max() - initial[:10,1].min(),1)) + ' $\pm$ ' + str(np.round(initial[initial[:,1].argmax()][2],1)) + ' kcal/mol'
-    plt.errorbar(initial[:,0], initial[:,1] - initial[:10,1].min(), yerr=initial[:,2], linewidth=1, color=colors[i],label=labels[i])
-    # plt.text(0.5,0.5,'$\Delta$ G$^\ddag$ = ' + str(np.round(initial[:,1].max() - initial[:10,1].min(),1)) + ' $\pm$ ' + str(np.round(initial[initial[:,1].argmax()][2],1)), c=colors[i], fontsize=12)
-
-plt.xlabel("R1 - R2 (Å)", fontsize=12)
-plt.ylabel("Potential of Mean Force (kcal/mol)", fontsize=12)
-plt.legend(loc=2, fontsize=10)
-plt.savefig("img/pmf-mbar-k866a-convergence.png", dpi=300, bbox_inches='tight')
-
-print(round(initial[:,1].max() - initial[:10,1].min(),1), round(initial[initial[:,1].argmax()][2],1))
-
+x, pmf, error = np.loadtxt("mbar/freefile_mbar", unpack=True)
+plt.errorbar(x, pmf, yerr=error, fmt="o-", color="#956bed", capsize=3)
+plt.xlabel("C–C distance − O–C distance (Å)")
+plt.ylabel("PMF (kcal/mol)")
+plt.savefig("profile.png", dpi=300, bbox_inches="tight")
 ```
 
+Look at the error bars on either side of the peak. Remember the gap between windows 11 and 12?? I wouldn't use the peak height to report a barrier without improving the sampling there.
+
+## A few of my other plotting examples
+
+These use files from a different project. Change the paths and labels to match your own data. I set the lowest of the first 10 bins to zero for each of these profiles because that's where my reference state is. Check where yours is before using the same numbers!
+
+:::{dropdown} Compare WT and K866A
+
+```python
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+Path("img").mkdir(exist_ok=True)
+fig, ax = plt.subplots(figsize=(3.33, 2), dpi=300)
+for system, color in [("k866a", "#956bed"), ("wt", "#ce1365")]:
+    path = f"qmmm/{system}/mbar/freefile_mbar_allstep6"
+    x, pmf, error = np.loadtxt(path, usecols=(0, 1, 2), unpack=True)
+    pmf = pmf - pmf[:10].min()
+    ax.plot(x, pmf, color=color, label=system.upper(), linewidth=0.8)
+    ax.fill_between(x, pmf - error, pmf + error, color=color, alpha=0.4)
+
+ax.set_xlabel("R1 − R2 (Å)")
+ax.set_ylabel("PMF (kcal/mol)")
+ax.grid(linestyle="--")
+ax.tick_params(axis="both", direction="in")
+ax.legend()
+fig.savefig("img/pmf-mbar-wt-k866a.svg", bbox_inches="tight")
+```
+
+The shading shows the uncertainties saved in each file. Shifting the curves for plotting doesn't recalculate the uncertainty in a free energy difference.
+:::
+
+:::{dropdown} Make frames for a movie
+
+Run this after the comparison above, using the same `fig` and `ax`. I move a line across the plot, saving one image at a time for [FFmpeg](../../softwares/ffmpeg.md). I picked equally spaced positions for this illustration. To follow a trajectory, use the measured reaction coordinate for each frame instead.
+
+```python
+Path("img/pmf").mkdir(exist_ok=True)
+marker = ax.axvline(-1.85, color="black")
+for frame, position in enumerate(np.linspace(-1.85, 2.15, 420)):
+    marker.set_xdata([position, position])
+    fig.savefig(f"img/pmf/pmf-mbar-wt-k866a-{frame:03d}.png")
+plt.close(fig)
+```
+:::
+
+:::{dropdown} How much does the profile change when I include more data?
+
+Here I saved several estimates for K866A using successively longer portions of the same simulation. Adjust the filename pattern to match your estimates and check which files it picks up.
+
+```python
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+profiles = sorted(Path("qmmm/k866a/mbar").glob("freefile_mbar*"))
+print(profiles)
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+for path in profiles:
+    x, pmf, error = np.loadtxt(path, usecols=(0, 1, 2), unpack=True)
+    ax.errorbar(x, pmf - pmf[:10].min(), yerr=error, label=path.name)
+
+ax.set_xlabel("R1 − R2 (Å)")
+ax.set_ylabel("PMF (kcal/mol)")
+ax.legend()
+Path("img").mkdir(exist_ok=True)
+fig.savefig("img/pmf-mbar-k866a-convergence.png", dpi=300, bbox_inches="tight")
+```
+:::
