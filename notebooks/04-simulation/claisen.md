@@ -10,9 +10,10 @@ jupytext:
     jupytext_version: 1.13.8
 ---
 
-# QM/MM Simulation of the Claisen Rearrangment Reaction
+(qm-mm-simulation-of-the-claisen-rearrangment-reaction)=
+# QM/MM Simulation of the Claisen Rearrangement Reaction
 
-In this tutorial, we will perform a QM/MM simulation of the claisen rearrangement reaction in Amber.
+In this tutorial, we will perform a QM/MM simulation of the Claisen rearrangement reaction in Amber.
 
 We will study the reaction under implicit solvent, where all ligand atoms included into the QM region, defined by the PM3 semi-empirical method. Umbrella Sampling will be used to explore the reaction coordinate and MBAR to obtain the free energy profile.
 
@@ -30,7 +31,8 @@ We will study the reaction under implicit solvent, where all ligand atoms includ
 **This tutorial requires a supercomputing account!**
 
 - This example uses Pete
-- Download my files for reference: [claisen.tar.bz2](https://github.com/van-richard/CodingNotes/blob/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/claisen.tar.xz "download")
+- Download my files for reference [claisen.tar.xz](https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/claisen.tar.xz)
+- In the folder where you saved the download, run `tar -xJf claisen.tar.xz`. Keep my `claisen/pm3/` folder separate from the one you'll make on Pete!
 ````
 
 <figure class="align-center">
@@ -38,7 +40,7 @@ We will study the reaction under implicit solvent, where all ligand atoms includ
     <source src="../../_static/videos/claisen.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <figcaption>Trajectory of the claisen rearrangement reaction, allyl vinyl ether is shown in ball-and-stick, and the trajectory was viewed on VMD.</figcaption>
+  <figcaption>Trajectory of the Claisen rearrangement reaction, allyl vinyl ether is shown in ball-and-stick, and the trajectory was viewed on VMD.</figcaption>
 </figure>
 
 
@@ -56,14 +58,14 @@ Use IQmol to make a model of allyl vinyl ether, and save the file as `allyl_viny
 4. Delete all lines except for lines starting with `HETATM` 
     - The IQmol PDB has the wrong bonding information.
 
-I saved the filed onto my Desktop. Remember where you saved it! We will copy it later!!!
+I saved the file onto my Desktop. Remember where you saved it! We will copy it later!!!
 
 <figure class="align-center">
   <video controls playsinline preload="metadata" style="max-width: 50%; height: auto;">
     <source src="../../_static/videos/iqmol_claisen.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <figcaption>Using IQmol to make the allyl vinyl ester PDB file.</figcaption>
+  <figcaption>Using IQmol to make the allyl vinyl ether PDB file.</figcaption>
 </figure>
 
 ---
@@ -76,7 +78,7 @@ Login to Pete with `ssh`:
 ssh USERNAME@pete.hpc.okstate.edu  # Change `USERNAME` to your username
 ```
 
-Go to your `/scratch/USERNAME` directory, and make the project folder, "claisen", and in it, make another folder called "pm3". PME is the semiempirical method we will use to define the QM atoms.
+Go to your `/scratch/USERNAME` directory, and make the project folder, "claisen", and in it, make another folder called "pm3". PM3 is the semiempirical method we will use for the QM atoms.
 
 ```bash
 cd /scratch/USERNAME/  # Change `Username` to your username
@@ -99,34 +101,36 @@ Strongly recommend for a project folder to be organized like this schematic.
 * In each umbrella window, we have an independent simulation.
 
 To structure the directory like this, we will write a `bash` script, and make an `input/` directory containing our reference files.
-hematic of Directory Levels:
 
-STEM_DIR/                        # Biological system or project name         
-─ METHOD1_DIR/                   # Like METHOD2_DIR but use QM method 1 (or other mutant+METHOD)
-─ METHOD2_DIR/                   # Like NETHOD1_DIR but use QM method 2 (or other mutant+METHOD)
-  ├── 00/                        # First umbrella window
-  ├── 01/                        # Second umbrella window
-  ├── ...                        # .....
-  ├── NN/                        # Up to however many windows needed 
-  │    ├── Trajectories Files    # Each window is an independent simulation
-  ├── input/                     # Contains input files:
-  │    ├── PDB/in file           #     .mdin, .parm7, .rst7, etc.
-  ├── mbar/                # contains scripts for free energy analysis
-  │    └── *.py, *.ipynb         # Python and Jupyter notebooks
-  ├── gen_inputs.in              # Script for making umbrella windows 
-─ └── runmd.slurm                # Slurm scripts
+```text
+SYSTEM_DIR/                      # Biological system or project name
+├── METHOD1_DIR/                 # Like METHOD2_DIR but use QM method 1
+└── METHOD2_DIR/                 # Like METHOD1_DIR but use QM method 2
+    ├── 00/                      # First umbrella window
+    ├── 01/                      # Second umbrella window
+    ├── ...
+    ├── NN/                      # Up to however many windows needed
+    │   └── Trajectory files     # Each window is an independent simulation
+    ├── input/                   # PDB, .mdin, .parm7, .rst7, etc.
+    ├── mbar/                    # Scripts for free energy analysis
+    │   └── *.py, *.ipynb        # Python and Jupyter notebooks
+    ├── gen_inputs.in            # Script for making umbrella windows
+    ├── runqmmm1.slurm           # Slurm scripts
+    └── runqmmm2.slurm
+```
+
 Adopted from Dr. Xiaoliang Pan (hehe)
 
 ```{note}
 
 - `mbar/` is the directory for our analysis at the end.
 - `gen_inputs.in` is the script we will make!
-- `runmd.slurm` is the Slurm script to submit all the jobs
+- `runqmmm1.slurm` and `runqmmm2.slurm` are the Slurm scripts we'll use
 ```
 
 ## Reference Files to `input/` Directory 
 
-Make the `input` directory. This is where we will store the PDB files and generate Amber inputs. Go into the folder, and use `pwd` to print the current working directory. We will copthe the output from `pwd` for our `scp` command later.
+Make the `input` directory. This is where we will store the PDB files and generate Amber inputs. Go into the folder, and use `pwd` to print the current working directory. We will copy the output from `pwd` for our `scp` command later.
 
 ```bash
 mkdir input # Make folder
@@ -204,7 +208,7 @@ tleap -sf tleap.in
 date
 ```
 
-Copy of this script to the `inputs/` folder and submit the job to Slurm, it should take about >1 minute.
+Save this script as `generate.slurm` in the `input/` folder and submit the job to Slurm.
 
 ```bash
 sbatch generate.slurm
@@ -451,7 +455,7 @@ Go back one directory to the `pm3/` folder
 
 ```bash
 cd ../ # Return back one directory
-pwd    # Check where y
+pwd    # Check where you are
 ```
 
 The script `gen_inputs.in` will help you prepare windows for umbrella sampling. This includes the modification in  `cv.rst` file so that each window has a different restraint value.
@@ -468,7 +472,7 @@ mkdir -p 00
 cd 00/
 ln -sf ../input/step3_pbcsetup.parm7
 ln -sf ../input/step6.00_equilibration.mdin .
-sed -e 's/irest=1/irest=0/;s/ntx=5/nts=1,/' ../input/step5.00_equilibration.mdin > step5.00_equilibration.mdin
+sed -e 's/irest=1/irest=0/;s/ntx=5/ntx=1/' ../input/step5.00_equilibration.mdin > step5.00_equilibration.mdin
 cd ..
 
 # Section 2
@@ -477,7 +481,7 @@ mkdir -p $i
 cd $i
 ln -sf ../input/step3_pbcsetup.parm7
 ln -sf ../input/step5.00_equilibration.mdin .
-ln -sf ../input/step6.00_equilibration .
+ln -sf ../input/step6.00_equilibration.mdin .
 cd ..
 done
 
@@ -503,7 +507,7 @@ mkdir -p 00
 cd 00/
 ln -sf ../input/step3_pbcsetup.parm7
 ln -sf ../input/step6.00_equilibration.mdin .
-sed -e 's/irest=1/irest=0/;s/ntx=5/ntx=1,/' ../input/step5.00_equilibration.mdin > step5.00_equilibration.mdin
+sed -e 's/irest=1/irest=0/;s/ntx=5/ntx=1/' ../input/step5.00_equilibration.mdin > step5.00_equilibration.mdin
 cd ..
 
 ```
@@ -525,7 +529,7 @@ mkdir -p $i
 cd $i
 ln -sf ../input/step3_pbcsetup.parm7
 ln -sf ../input/step5.00_equilibration.mdin .
-ln -sf ../input/step6.00_equilibration .
+ln -sf ../input/step6.00_equilibration.mdin .
 cd ..
 done
 
@@ -550,7 +554,7 @@ for every NUMBER in NUMBERS (NUMBERS = list from 00, 01,02,03.... all the way to
 ```shell
 
 # Section 3
-cp ../input/step3_pbcsetup.rst7 00/step5.00_equilibration_inp.rst7
+cp input/step3_pbcsetup.rst7 00/step5.00_equilibration_inp.rst7
 
 n=-2.0
 for i in `seq -f"%02g" 0 20`
@@ -635,8 +639,10 @@ for i in `seq 0 20`; do
     printf -v j "%02d" $i
     cd $j
     $SANDER -O -i ${istep}.mdin -o ${istep}.mdout -p ${init}.parm7 -c ${istep}_inp.rst7 -r ${istep}.ncrst -x ${istep}.nc -inf ${istep}.mdinfo
-    printf -v j "%02d" $(($i + 1))
-    cp ${istep}.ncrst ../${j}/${istep}_inp.ncrst
+    if (( i < 20 )); then
+        printf -v j "%02d" $(($i + 1))
+        cp ${istep}.ncrst ../${j}/${istep}_inp.rst7
+    fi
     cd ..
 done
 
@@ -659,7 +665,7 @@ date
 - **STEP 1.** `$(($i + 1))` adds 1 to what `$i`is 
 - **STEP 2.** `printf -v j "%02d" `**STEP 1.** is print formt to a padded zero *if single digit* and make this variable "`$j`"
 
-The last thing we do is use then coordintates from this run as the initial coorindates for the next window! Leave go to the next window, and REPEATTTTTTTT
+The last thing we do is use the coordinates from this run as the initial coordinates for the next window! Leave, go to the next window, and REPEATTTTTTTT until window `20/`. That's our last window, so we skip the copy.
 
 :::
 ::::{tab-item} runqmmm2.slurm

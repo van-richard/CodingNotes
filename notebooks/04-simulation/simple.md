@@ -14,7 +14,7 @@ The system, Alanine Dipeptide, is the amino acid, Alanine, with the charged ends
 
 In this tutorial, we will:
 
-* Make a `~/Tutorials/` folder all of our projects
+* Make a `~/Tutorials/` folder for all of our projects
 * Add a new project folder called `simple`
 * Use `tleap` to make the molecule (in Amber format)
 * Prepare inputs for MD simulations
@@ -24,20 +24,20 @@ In this tutorial, we will:
 **This assumes you have already installed some form of conda, and made the conda environment "ambertools".**
 
 ````{note}
-- This tutorial can be perform on your local computer
-- Download my files for reference: [simple.tar.bz2](https://github.com/van-richard/CodingNotes/blob/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/simple.tar.xz "download")
+- You can do this tutorial on your local computer
+- Download my files for reference [simple.tar.xz](https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/simple.tar.xz)
 ````
 
 ## Prepare Files & Folders
 
-First, set up the directories by creating a folder for "Tutorials", then make a project folder for the "simple" simulation project. *Optionally, if you downloaded the reference file, we will move `simple.tar.bz2` into a reference folder.*
+First, set up the directories by creating a folder for "Tutorials", then make a project folder for the "simple" simulation project.
 
 Create:
 1. A `~/Tutorials` folder in our home
 2. A `simple` folder inside `~/Tutorials`
-    - i.e. ~/Tutorials/simple
+    - i.e. `~/Tutorials/simple`
 3. (Optional) The downloaded reference folder `simple` in `~/Tutorials/references/`
-    - i.e. ~/Tutorials/references/simple
+    - i.e. `~/Tutorials/references/simple`
 
 Open terminal and check where you are:
 
@@ -48,46 +48,52 @@ pwd
 Make a new directory for projects called, "Tutorials":
 
 ```bash
-mkdir ~/Tutorials
+mkdir -p ~/Tutorials
 ```
 
 The `~/` before Tutorials is the home path, i.e. `$HOME/Tutorials`. 
 
-Go inside `~/Tutorials` and  make the first project folder called, "simple":
+Go inside `~/Tutorials` and make the first project folder called "simple".
 
 ```bash
+cd ~/Tutorials
 mkdir simple
 ```
 
-If you downloaded my reference files, then make another folder called "references", with `mkdir references`, then unzip and move the folder into references,
+If you already clicked the link above, run `mkdir -p ~/Tutorials/references`, move `simple.tar.xz` into that folder and extract it there. Otherwise, try the command line approach below!
 
 :::::{admonition} Try me!!
 :class: dropdown
 
-Assuming you saved my reference file by using your mouse, moved the file to `~/Tutorials`, and extracted the files by clicking...
+Downloading and extracting compressed files via command line is helpful because it can be automated! Plus, in the future, we don't want to download files locally, then upload to the supercomputer... It becomes tedious..
 
-I want to share the command line approach! Downloading and extracting compressed files via command line is helpful because it can be automated! Plus, in the future, we don't want to download files locally, then upload to the supercomputer... It becomes tedious..
-
-In the terminal, go to where you want the file to be saved (`cd ~/Tutorials/`):
-
-- Download the `.tar.bz2` file with either `curl` or `wget` *depending on your OS*. 
-- Extract the files with `tar`
+Use either `curl` or `wget` to download the `.tar.xz` file, then extract it with `tar`.
 
 ::::{tab-set}
 :::{tab-item} MacOS
 ```bash
-curl - O https://van-richard.github.io/CodingNotes/_downloads/053d20a2b9fe9f09025552a74192e439/simple.tar.bz2
-tar xvfj simple.tar.bz2 
+mkdir -p ~/Tutorials/references
+cd ~/Tutorials/references
+curl -fLO https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/simple.tar.xz
+tar -xJf simple.tar.xz
 ```
 :::
 :::{tab-item} Linux
 ```bash
-wget https://van-richard.github.io/CodingNotes/_downloads/053d20a2b9fe9f09025552a74192e439/simple.tar.bz2
-tar xvfj simple.tar.bz2 
+mkdir -p ~/Tutorials/references
+cd ~/Tutorials/references
+wget https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/simple.tar.xz
+tar -xJf simple.tar.xz
 ```
 :::
 ::::
 :::::
+
+Now go to **your** project folder. My reference files use `.in` for the MD inputs. We'll use `.mdin` here.
+
+```bash
+cd ~/Tutorials/simple
+```
 
 :::{admonition} Question
 
@@ -98,13 +104,13 @@ In terms of the terminal, do you know where you are or what is in this directory
 
 Since Alanine dipeptide is still an amino acid, we can use `tleap` to generate the topology (`.parm7`) and coordinate files(`.rst7`). The `tleap` program contains reference coordinates for standard residues to generate  missing atoms, this function is base on the residue name.
 
-To give `tleap` instructions, make a file called, "tleap.in" using `vi`, and copy the following lines:
+To give `tleap` instructions, make a file called `tleap.in` using `vi` and copy the following lines.
 
 :::{code-block} shell
 :linenos:
 
 source leaprc.protein.ff19SB
-source leaprc.water.TIP3P
+source leaprc.water.tip3p
 
 system = sequence { ACE ALA NME }
 
@@ -119,7 +125,7 @@ Briefly, the:
 
 * `source` line tell Amber which force field parameters we want for our molecules, this is always at the top of the file
     * `leaprc.protein.ff19SB` contains protein parameters
-    * `leaprc.water.TIP3P` has the water parameters
+    * `leaprc.water.tip3p` has the water parameters
 * `system = sequence { ACE ALA NME }` line makes use of the `sequence` command which combines amino acid residues together to build a molecule, and this is stored as "system" variable
 * `solvatebox system TIP3PBOX 12.0 iso 0.8` line create a a water box around the `system`, such that the minimum distance between any atom in `system` and the edge of the periodic box `12.0` Å. 
     * `iso` rotates the `system` to orient the principal axes

@@ -9,7 +9,7 @@ Building on from the `simple` tutorial, the goal here is to simulate the process
     <source src="../../_static/videos/distance.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <figcaption>MD trajectories of 2 Alanine Dipeptide molecules (<em>shown as ball-and-stick</em>), solvated in water (<em>shown as line</em>) as viewed on VMD. Resrtrains were placed on the center-of-mass between both molecules starting from a distance of 4 Å and gradually increased to 15 Å.</figcaption>
+  <figcaption>MD trajectories of 2 Alanine Dipeptide molecules (<em>shown as ball-and-stick</em>), solvated in water (<em>shown as line</em>) as viewed on VMD. The restraint on the distance between the centers of mass of the two molecules started at 4 Å and gradually increased to 15 Å.</figcaption>
 </figure>
 
 In this tutorial, we will:
@@ -24,31 +24,32 @@ In this tutorial, we will:
 **This assumes you have already installed some form of conda, and made the conda environment "ambertools".**
 
 ````{note}
-- This tutorial can be perform on your local computer
-- Download my files for reference: [distance.tar.bz2](https://github.com/van-richard/CodingNotes/blob/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/distance.tar.xz "download")
+- You can do this tutorial on your local computer
+- Download my files for reference [distance.tar.xz](https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/distance.tar.xz)
+- My reference files use `.in` for the MD inputs and end at 15 Å (`cv3.rst`). Here we'll use `.mdin` and go to 16 Å.
 ````
 
 ## Prepare Files & Folders
 
-Make a project folder, called "distance" in the `~/Tutorials` directory, and change to that directory. *Optionally, if you downloaded the reference file, we will move `distance.tar.bz2` into the reference folder.*
+Make a project folder called "distance" in the `~/Tutorials` directory. If you already downloaded `distance.tar.xz`, extract it in `~/Tutorials/references` and follow the "Skip Reference File" tab.
 
 ::::{tab-set}
 :::{tab-item} Skip Reference File
 ```bash
-cd ~/Tutorials # Go to $HOME/Tutorials
-mkdir distance # Make "distance" folder
-cd distance    # Go to "distance" folder
+mkdir -p ~/Tutorials/distance
+cd ~/Tutorials/distance
 ```
 :::
 :::{tab-item} Download Reference File
 ```bash
-cd ~/Tutorials/references # Go to $HOME/reference (Made in simple tutorial)
-# I use curl on my Macbook
-curl -O 
-tar xvfj distance.tar.bz2 # Extract file with tar
-cd ../                    # Go back one directory level
-mkdir distance            # Make "distance" folder 
-cd distance               # Go to "distance" folder
+mkdir -p ~/Tutorials/references
+cd ~/Tutorials/references
+# I use curl on my MacBook
+curl -fLO https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/distance.tar.xz
+tar -xJf distance.tar.xz
+
+mkdir -p ~/Tutorials/distance
+cd ~/Tutorials/distance
 ```
 :::
 ::::
@@ -58,11 +59,11 @@ cd distance               # Go to "distance" folder
 Similar to the `simple` tutorial. We use `leap` to prepare our Amber topology and coordinate file. Since Alanine Dipeptide is still an amino acid, we can use `tleap` to generate the topology (`.parm7`) and coordinate files(`.rst7`). The `tleap` program contains reference coordinates for standard residues to generate  missing atoms, this function is base on the residue name.
 
 
-Give `tleap` instructions by making a file called "tleap.in" containing: 
+Give `tleap` instructions by putting the following lines in `tleap.in`.
 
 ```shell
 source leaprc.protein.ff19SB
-source leaprc.water.TIP3P
+source leaprc.water.tip3p
 
 sys1 = sequence { ACE ALA NME }
 sys2 = sequence { ACE ALA NME }
@@ -81,7 +82,7 @@ This is almost the same as the `tleap` file we made in the `simple` tutorial. He
 
 * `source` line tell Amber which force field parameters we want for our molecules, this is always at the top of the file
     * `leaprc.protein.ff19SB` contains protein parameters
-    * `leaprc.water.TIP3P` has the water parameters
+    * `leaprc.water.tip3p` has the water parameters
 * `sys1` is one molecular unit of Alanine Dipeptide 
 * `sys2` is another molecular unit of Alanine Dipeptide
 * `translate sys2 { 5 0 0 }` shifts the second molecular unit by 5 Å in the x-direction
@@ -184,16 +185,16 @@ To apply a distance restraint, I typically use the Umbrella Sampling approach. I
 
 If our initial distance between the 2 molecules is 5 Å, and the goal is to observe some property of the system when the distance is 15 Å. Then I want to sample some distances < 5 Å and increment that distance at some value until I reach 15 Å. The increment between distance will depend on the system and property you're studying. 
 
-Since this is a simple example, we will start with a restraint value of 4 Å and increment this by 4, until we reach 16 Å (i.e.,** our restraint values are 4, 8, 12,and 16 Å**)
+Since this is a simple example, we will start with a restraint value of 4 Å and increment this by 4 Å until we reach 16 Å (i.e., **our restraint values are 4, 8, 12, and 16 Å**).
 
 The files we need to make are, `prod.mdin` and  `cv.rst`, but each file must have a restraint value of 4, 8, 12, or 16. To keep files organized, I recommend sequentially ordering the files like:
 
-| Produdction MD File | Restraint File | Restraint Value (Å) | 
+| Production MD File | Restraint File | Restraint Value (Å) |
 | --- | --- | ---| 
 | prod0.mdin | cv0.rst | 4 |   
 | prod1.mdin | cv1.rst |  8 |
-| prod2.mdin | cv3.rst | 15 |
-| prod3.mdin | cv4.rst | 16 |
+| prod2.mdin | cv2.rst | 12 |
+| prod3.mdin | cv3.rst | 16 |
 
 
 The following is a template for preparing the 4 copies of `prod.mdin` and `cv.rst`:
@@ -216,7 +217,7 @@ A NVT simulation for common production-level simulations
     cut=9.0,       ! nonbonded cutoff, in Angstroms
 
     ! MD settings
-    nstlim=10000,  ! <span style="font-size:1.5em;">**Options in `cv.rst`**</span>MD steps
+    nstlim=10000,  ! MD steps
     dt=0.001,      ! time step (ps)
 
     ! SHAKE
@@ -246,15 +247,14 @@ A NVT simulation for common production-level simulations
  /
 ```
 :::
-::::{tab-item} Template for "cv.rst"
-:::
+:::{tab-item} Template for "cv.rst"
 ```shell
  &rst
   iat=-1,-1,
   iresid=0,
   igr1=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,
   igr2=23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,
-  r1=-20, r2=__VALUE, r3=__VALUE__, r4=20, 
+  r1=-20, r2=__VALUE__, r3=__VALUE__, r4=20,
   rk2=10.0, rk3=10.0,
  &end
 ```
@@ -265,9 +265,9 @@ A NVT simulation for common production-level simulations
 
 **CHANGE THE FOLLOWING PATTERNS:**
 
-- "\_\_VALUE__" is the restraint VALUE... 4, 8, 12, or 16
+- `__VALUE__` is the restraint VALUE... 4, 8, 12, or 16
 
-- "\_\_NUMBER__" with corresponding run... 0, 1, 2, or 3
+- `__NUMBER__` is the corresponding run... 0, 1, 2, or 3
 ```
 
 Since this simulation will take some time, we will start the job first and then look into the details of the files.
