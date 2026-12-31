@@ -3,6 +3,12 @@
 # If you wish to continue using _config.yml, make edits to that file and
 # re-generate this one.
 ###############################################################################
+from pathlib import Path
+
+from docutils import nodes
+from sphinx.directives.code import LiteralInclude
+
+
 author = 'Richard Van'
 comments_config = {'hypothesis': False, 'utterances': False}
 copyright = '2026'
@@ -142,12 +148,43 @@ exclude_patterns = [
 ]
 
 
+class AmberAssist(LiteralInclude):
+    """Link to a public script and embed the local copy for offline readers."""
+
+    def run(self):
+        path = self.arguments[0]
+        url = 'https://raw.githubusercontent.com/van-richard/amberassist/main/' + path
+        block = nodes.container(classes=['amberassist'])
+        label = nodes.paragraph()
+        label += nodes.reference('', 'AmberAssist · ' + Path(path).name, refuri=url)
+        block += label
+
+        checkout = Path(self.env.srcdir) / '_external' / 'amberassist'
+        self.arguments[0] = '/_external/amberassist/' + path
+        if checkout.is_dir():
+            label += nodes.inline('', ' (saved copy)')
+            block.extend(super().run())
+        else:
+            # A fresh local preview can still load the script from GitHub.
+            self.env.note_dependency(self.arguments[0].lstrip('/'))
+        return [block]
+
+
+def simulation_pages(app, pagename, templatename, context, doctree):
+    """Expand the current lesson group and refresh only the tools pages."""
+    root = 'notebooks/04-simulation/'
+    if not pagename.startswith(root) or pagename.startswith((root + 'amber', root + 'theory')):
+        return
+    context['theme_show_nav_level'] = 1
+    if pagename.startswith(root + 'tools/'):
+        app.add_js_file('scripts/amberassist.js', defer='defer')
+
+
 _COMMANDS = 'notebooks/01-commandline/commands/'
 
 
 def reference_navigation(app, doctree):
     """Keep the command glossary compact and link search hits to text."""
-    from docutils import nodes
     from sphinx import addnodes
 
     if app.env.docname == _COMMANDS + 'toc':
@@ -174,6 +211,8 @@ def mark_command_references(app, env):
 
 
 def setup(app):
+    app.add_directive('amberassist', AmberAssist)
+    app.connect('html-page-context', simulation_pages)
     # Keep external-toc's file discovery and detach only the glossary entries.
     app.connect('doctree-read', reference_navigation, priority=400)
     app.connect('env-updated', mark_command_references)

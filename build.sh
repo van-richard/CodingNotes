@@ -2,15 +2,8 @@
 
 set -euo pipefail
 
-# Some pages include files from amberassist. Update it when it is available,
-# but allow the documentation build to continue when it is not checked out.
-if [[ -d "_external/amberassist/.git" ]]; then
-    git -C _external/amberassist pull
-else
-    printf '%s\n' \
-        "Optional dependency _external/amberassist is missing; skipping its update." \
-        "Pages that include files from amberassist may produce build warnings."
-fi
+# Save the current AmberAssist examples for offline readers.
+bash sync-amberassist.sh
 
 # Local build: generate the HTML site in _build/html.
 sphinx-build ./ _build/html

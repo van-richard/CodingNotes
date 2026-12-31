@@ -43,17 +43,33 @@ python -m pip install ghp-import
 
 ## Build
 
-Build the HTML documentation locally:
+Build the HTML documentation locally and open `_build/html/index.html` to preview it.
 
 ```bash
+bash sync-amberassist.sh
 sphinx-build . _build/html
 ```
 
-Open `_build/html/index.html` in a browser to inspect the result.
+### AmberAssist examples
+
+The first command clones [AmberAssist](https://github.com/van-richard/amberassist) into the ignored `_external/amberassist` directory or fast-forwards a clean `main` checkout. Both the Pages workflow and `build.sh` run this step before building. It never updates a separate working copy outside CodingNotes.
+
+For an offline rebuild, run just `sphinx-build . _build/html` with the checkout in place. Sphinx embeds the local scripts using `literalinclude`. Without a checkout it still builds the lessons and source links.
+
+The Analysis pages also check the public script text on `main` when opened. An updated script appears as plain text, with no need to republish the site. A failed request leaves the saved copy visible. These updates apply only to the selected templates. The surrounding lessons and worked examples are authored here.
+
+To include another example, use the path relative to the AmberAssist repository root.
+
+````md
+```{amberassist} ambertools/pytraj/rmsd.py
+:language: python
+:linenos:
+```
+````
 
 ## Deploy
 
-GitHub Actions builds the documentation for pull requests and automatically deploys `_build/html` to GitHub Pages after changes are pushed to `main`. The workflow is defined in `.github/workflows/pages.yml`.
+The GitHub Actions workflow is configured to build the documentation for pull requests and deploy `_build/html` to GitHub Pages after changes are pushed to `main`. The workflow is defined in `.github/workflows/pages.yml`.
 
 In the repository settings, configure GitHub Pages to use **GitHub Actions** as its source.
 
@@ -63,7 +79,7 @@ For a manual deployment, `build.sh` remains available. It builds the site and pu
 ./build.sh
 ```
 
-Before running it, activate the project environment, install `ghp-import`, and ensure the working tree is ready to publish. The script also updates `_external/amberassist` when that optional repository is available and pushes the generated site, so it should be treated as a deployment command rather than a local build command.
+Before running it, activate the project environment, install `ghp-import`, and ensure the working tree is ready to publish. The script pushes the generated site to `gh-pages`. Use the build commands above for a local preview.
 
 ## Repository Layout
 
@@ -85,4 +101,4 @@ Before running it, activate the project environment, install `ghp-import`, and e
 - Do not commit `_build/`, `jupyter_execute/`, doctrees, notebook checkpoints, or local virtual environments.
 - Update `_toc.yml` when adding, moving, or removing documentation pages.
 - Run a clean local build before deployment and review all Sphinx warnings.
-- Verify external files referenced from `_external/amberassist` are available before building pages that use `literalinclude`.
+- Check the AmberAssist source links and saved copies after moving or renaming a template.

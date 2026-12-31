@@ -32,6 +32,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Fetch AmberAssist examples
+        run: bash sync-amberassist.sh
+
       - name: Build documentation
         run: sphinx-build ./ _build/html
 
