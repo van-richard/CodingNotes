@@ -1,251 +1,160 @@
 # How to install AutoDock-GPU on Apple silicon
 
-> **Note:** The binary used here is from the Scripps **AutoDock-GPU** release, not the separate AutoDock Vina codebase. This guide follows the working installation path for the Apple Silicon OpenCL/OpenMP binary:
->
-> `adgpu-v1.6_omp_macos_aarch64_ocl_128wi`
-
-This guide assumes you are installing on an Apple Silicon Mac, such as an M1, M2, M3, or newer Mac. The example below was tested on an M2 Pro Mac.
-
----
-
-## 1. Install Homebrew if needed
-
-If Homebrew is not already installed, install it from the command line:
+:::{index} ! AutoDock-GPU
+:::
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+command -v vina_gpu
+vina_gpu --help
 ```
 
-After installation, make sure Homebrew is available in your shell. On Apple Silicon Macs, Homebrew is usually installed under `/opt/homebrew`.
+Wait.... why did I call it `vina_gpu`??
 
-You can test it with:
+That's the shortcut I made on my M2 Pro Mac for **AutoDock-GPU v1.6**. I also have notes on [AutoDock Vina](../../03-python/python-conda-autodockvina.md), which is a different program. Check what your shortcut points to before using my commands!!
+
+(more-autodock-run)=
+## Example run command
+
+From the folder with my AutoDock grid maps and ligand, I'd use
+
+```bash
+vina_gpu \
+    --ffile receptor.maps.fld \
+    --lfile ligand.pdbqt \
+    --nrun 20
+```
+
+| [Option](https://github.com/forlilab/AutoDock-GPU#usage) | What I give it |
+| --- | --- |
+| `--ffile` or `-M` | The grid map descriptor (`.maps.fld`). Keep the map files it references with it! |
+| `--lfile` or `-L` | My ligand in PDBQT format |
+| `--nrun` or `-n` | Number of docking runs |
+
+## Install Homebrew if needed
+
+Here's what I used for the **OpenCL/OpenMP** build on Apple silicon. If `brew` is missing, follow the [Homebrew installation instructions](https://brew.sh/) first.
 
 ```bash
 brew --version
+brew --prefix
 ```
 
----
+On my Mac the prefix is `/opt/homebrew`.
 
-## 2. Install the required OpenMP runtime
-
-The `omp_macos` AutoDock-GPU binary expects `libomp.dylib` to be available from Homebrew LLVM.
-
-Install LLVM with:
+## Install the required OpenMP runtime
 
 ```bash
-brew install llvm
-```
-
-Install OpenMP:
-
-```bash
-brew install libomp
-```
-
-Verify that the OpenMP library exists:
-
-```bash
+brew install llvm libomp
 ls -l /opt/homebrew/opt/llvm/lib/libomp.dylib
 ```
 
-If this file exists, the required runtime dependency is installed.
+That last line checks the exact path my executable looked for. If the library is missing, see {ref}`Troubleshooting <more-autodock-errors>` below.
 
----
+## Download the Apple silicon AutoDock-GPU binary
 
-## 3. Download the Apple Silicon AutoDock-GPU binary
-
-Download the Apple Silicon OpenCL/OpenMP binary from the official
-[AutoDock-GPU GitHub releases page](https://github.com/ccsb-scripps/AutoDock-GPU/releases):
+The [v1.6 release](https://github.com/forlilab/AutoDock-GPU/releases/tag/v1.6) has several downloads. Here's the filename I keep forgetting....
 
 ```text
 adgpu-v1.6_omp_macos_aarch64_ocl_128wi
 ```
 
-For example, the downloaded file may initially be in:
+I picked `aarch64` for Apple silicon and `omp_macos` for the OpenMP build. I'm assuming the file went to Downloads. Run the next few commands in the same terminal.
 
 ```bash
-$HOME/Downloads/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+binary=adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+ls -l "$HOME/Downloads/$binary"
 ```
 
----
-
-## 4. Create a program directory for AutoDock-GPU
-
-Create a dedicated directory under `$HOME/Programs`:
+## Create a program directory for AutoDock-GPU
 
 ```bash
-mkdir -p $HOME/Programs/autodock
-mkdir -p $HOME/Programs/bin
+mkdir -p "$HOME/Programs/autodock" "$HOME/Programs/bin"
 ```
 
----
-
-## 5. Move the downloaded binary into place
-
-Move the downloaded file into the AutoDock program directory:
+## Move the downloaded binary into place
 
 ```bash
-mv $HOME/Downloads/adgpu-v1.6_omp_macos_aarch64_ocl_128wi \
-   $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+mv -i "$HOME/Downloads/$binary" "$HOME/Programs/autodock/"
+chmod u+x "$HOME/Programs/autodock/$binary"
 ```
 
-Make the binary executable:
+The `-i` asks before overwriting an existing file. If I already have a copy, I check which one I'm keeping before going any further.
+
+## Create a convenient command-line symlink
+
+Do I want to type that entire filename every time I run a calculation? Absolutely not.
 
 ```bash
-chmod +x $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+ln -s "../autodock/$binary" "$HOME/Programs/bin/vina_gpu"
+ls -l "$HOME/Programs/bin/vina_gpu"
 ```
 
-Remove the macOS quarantine attribute if the file was downloaded through a browser:
+The relative path starts in `~/Programs/bin`, where the link lives. If `vina_gpu` already exists, check where it points before changing anything.
+
+## Add `$HOME/Programs/bin` to your PATH
+
+If it's missing, add this line once to `~/.zshrc` for Zsh or your [Bash startup file](../../01-commandline/bash/bash-startup.md) for Bash.
 
 ```bash
-xattr -d com.apple.quarantine \
-  $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi 2>/dev/null || true
+export PATH="$HOME/Programs/bin:$PATH"
 ```
 
----
+I can also type that line directly in my terminal to try it out.
 
-## 6. Create a convenient command-line symlink
-
-Go to your personal binary directory:
+## Test the installation
 
 ```bash
-cd $HOME/Programs/bin
-```
-
-Create a symbolic link named `vina_gpu`:
-
-```bash
-ln -sf ../autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi vina_gpu
-```
-
-This allows you to run the AutoDock-GPU binary using the shorter command:
-
-```bash
-vina_gpu
-```
-
----
-
-## 7. Add `$HOME/Programs/bin` to your PATH
-
-If `$HOME/Programs/bin` is not already in your `PATH`, add it to your shell startup file.
-
-For the default macOS `zsh` shell:
-
-```bash
-echo 'export PATH="$HOME/Programs/bin:$PATH"' >> $HOME/.zshrc
-source $HOME/.zshrc
-```
-
-Confirm that the command is found:
-
-```bash
-which vina_gpu
-```
-
-The output should be similar to:
-
-```text
-/Users/YOUR_USERNAME/Programs/bin/vina_gpu
-```
-
----
-
-## 8. Test the installation
-
-Run:
-
-```bash
+command -v vina_gpu
 vina_gpu --help
 ```
 
-or:
+I expect the first line to give me `/Users/YOUR_USERNAME/Programs/bin/vina_gpu` with my username. The second should print the AutoDock-GPU options. Now I can try the {ref}`example run <more-autodock-run>`.
+
+(more-autodock-errors)=
+## Troubleshooting
+
+(error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib)=
+:::{dropdown} Library not loaded.... where's libomp.dylib?
 
 ```bash
-vina_gpu
+brew --prefix llvm
+brew --prefix libomp
+ls -l "$(brew --prefix llvm)/lib/libomp.dylib"
+ls -l "$(brew --prefix libomp)/lib/libomp.dylib"
 ```
 
-If the installation worked, AutoDock-GPU should print its usage information or command-line options.
+Having `libomp.dylib` somewhere on my Mac doesn't mean the executable can find it! Compare the paths with the one in the error message. Check the [LLVM](https://formulae.brew.sh/formula/llvm) and [libomp](https://formulae.brew.sh/formula/libomp) installations. If the expected path is unavailable, the release also includes a macOS build without OpenMP.
+:::
 
----
+(error-permission-denied)=
+:::{dropdown} Permission denied
 
-## 9. Example run command
-
-A typical AutoDock-GPU command uses an AutoDock grid map descriptor file and a ligand PDBQT file:
+Check the link and its target. Did I forget to make the downloaded file executable?
 
 ```bash
-vina_gpu \
-  --ffile receptor.maps.fld \
-  --lfile ligand.pdbqt \
-  --nrun 20
+ls -l "$HOME/Programs/bin/vina_gpu"
+ls -l "$HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi"
 ```
 
-The key required inputs are:
+For the verified binary, see the `chmod u+x` command above.
+:::
 
-- `--ffile` or `-M`: the AutoDock grid map field file, usually ending in `.maps.fld`
-- `--lfile` or `-L`: the ligand file in `.pdbqt` format
-- `--nrun`: the number of docking runs to perform
+(error-macos-says-the-file-cannot-be-opened)=
+:::{dropdown} macOS says the file cannot be opened
 
----
+Check where you downloaded the file and read [Apple's explanation of the warning](https://support.apple.com/en-us/102445). If you can't verify the download or macOS reports malware, stop there.
+:::
 
-## 10. Troubleshooting
-
-### Error: `Library not loaded: /opt/homebrew/opt/llvm/lib/libomp.dylib`
-
-Install LLVM with Homebrew:
+(check-what-libraries-the-binary-needs)=
+:::{dropdown} Check what libraries the binary needs
 
 ```bash
-brew install llvm
+otool -L "$HOME/Programs/bin/vina_gpu"
+otool -L "$HOME/Programs/bin/vina_gpu" | grep omp
 ```
-
-Then verify:
-
-```bash
-ls -l /opt/homebrew/opt/llvm/lib/libomp.dylib
-```
-
-Try again:
-
-```bash
-vina_gpu --help
-```
-
-### Error: permission denied
-
-Make sure the binary is executable:
-
-```bash
-chmod +x $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-```
-
-### Error: macOS says the file cannot be opened
-
-Remove the quarantine attribute:
-
-```bash
-xattr -d com.apple.quarantine \
-  $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi 2>/dev/null || true
-```
-
-### Check what libraries the binary needs
-
-Use `otool`:
-
-```bash
-otool -L $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-```
-
-To specifically check OpenMP linkage:
-
-```bash
-otool -L $HOME/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi | grep omp
-```
-
----
+:::
 
 ## Final installed layout
-
-After following this guide, the installation should look like this:
 
 ```text
 $HOME/Programs/
@@ -253,10 +162,4 @@ $HOME/Programs/
 │   └── adgpu-v1.6_omp_macos_aarch64_ocl_128wi
 └── bin/
     └── vina_gpu -> ../autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-```
-
-You can then run AutoDock-GPU from anywhere using:
-
-```bash
-vina_gpu
 ```

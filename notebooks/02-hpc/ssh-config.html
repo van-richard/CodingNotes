@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.1.4. Configuration File &#8212; CodingNotes</title>
+    <title>3.5.4. SSH configuration file &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/ssh-config';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/ssh-config.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.1.5. Transfer Data" href="ssh-copy.html" />
-    <link rel="prev" title="3.1.3. Automate Login (No Password)" href="ssh-autologin.html" />
+    <link rel="next" title="3.5.5. Transfer Data" href="ssh-copy.html" />
+    <link rel="prev" title="3.5.3. Accessing the HPC" href="ssh-login.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.1.4. Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -501,9 +498,9 @@
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
     
-    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
+    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.5. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.1.4. </span>Configuration File</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.5.4. </span>SSH configuration file</span></li>
   </ul>
 </nav>
 </div>
@@ -520,76 +517,124 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="configuration-file">
-<h1><span class="section-number">3.1.4. </span>Configuration File<a class="headerlink" href="#configuration-file" title="Link to this heading">#</a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">ssh</span></code> program receives its configuration from either the command line or from configuration files <code class="docutils literal notranslate"><span class="pre">~/.ssh/config</span></code> and <code class="docutils literal notranslate"><span class="pre">/etc/ssh/ssh_config</span></code>. Command-line options take precedence over configuration files. The user-specific configuration file <code class="docutils literal notranslate"><span class="pre">~/.ssh/config</span></code> is used next. Finally, the global <code class="docutils literal notranslate"><span class="pre">/etc/ssh/ssh_config</span></code> file is used.</p>
-<p>Some commonly used configuration options:</p>
-<ul class="simple">
-<li><p>X11 forwarding</p></li>
-<li><p>port forwarding</p></li>
-<li><p>configure public key authentication</p></li>
-</ul>
-<p>For example, I have multiple supercomputer accounts and would like to configure my <code class="docutils literal notranslate"><span class="pre">ssh</span></code> login.</p>
-<p>First, I made the file, <code class="docutils literal notranslate"><span class="pre">config</span></code>, in my <code class="docutils literal notranslate"><span class="pre">~/.ssh/</span></code> directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>~/.ssh/config
+  <section class="tex2jax_ignore mathjax_ignore" id="ssh-configuration-file">
+<span id="configuration-file"></span><h1><span class="section-number">3.5.4. </span>SSH configuration file<a class="headerlink" href="#ssh-configuration-file" title="Link to this heading">#</a></h1>
+<p>I have multiple supercomputer accounts. Do I remember all the hostnames? Absolutely not.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I used to type</p></th>
+<th class="head"><p>What I type now</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">username&#64;sooner.oscer.ou.edu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">ou</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">username&#64;pete.hpc.okstate.edu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">osu</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">username&#64;hpcc.brandeis.edu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">hpcc</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="where-do-i-put-these-shortcuts">
+<h2><span class="section-number">3.5.4.1. </span>Where do I put these shortcuts?<a class="headerlink" href="#where-do-i-put-these-shortcuts" title="Link to this heading">#</a></h2>
+<p>On <strong>your laptop</strong>, open the configuration file with <a class="reference internal" href="../00-quickstart/02vim.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">vi</span></code></span></a>. If you use WSL, do this in the same Linux terminal you use for <code class="docutils literal notranslate"><span class="pre">ssh</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.ssh
+vi<span class="w"> </span>~/.ssh/config
 </pre></div>
 </div>
-<p>Next, edit the file with <code class="docutils literal notranslate"><span class="pre">vi</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vi<span class="w"> </span>~/.ssh/config
-</pre></div>
-</div>
-<p>Finally, I added these configuration options and saved the file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Host<span class="w"> </span>*<span class="w">                            </span><span class="c1"># Apply these options to all hosts</span>
-ServerAliveInterval<span class="w"> </span><span class="m">90</span><span class="w">            </span><span class="c1"># Keeps the server alive by sending null packet (90 seconds)</span>
-StrictHostKeyChecking<span class="w"> </span>no<span class="w">          </span><span class="c1"># Automatically add new host keys to the known_hosts </span>
+<p>Here’s an example. Keep the entries you need, change <code class="docutils literal notranslate"><span class="pre">username</span></code> to your username at each center and save the file. If you already have a <code class="docutils literal notranslate"><span class="pre">config</span></code> file, add your new entries above any <code class="docutils literal notranslate"><span class="pre">Host</span> <span class="pre">*</span></code> defaults.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Host ou
+  HostName sooner.oscer.ou.edu
+  User username
 
-Host<span class="w"> </span>ou<span class="w">                           </span><span class="c1"># Alias for OU supercomputer, Oscer/Schooner</span>
-<span class="w">  </span>Hostname<span class="w"> </span>schooner.oscer.ou.edu<span class="w">  </span><span class="c1"># IP address of Oscer/Schooner</span>
-<span class="w">  </span>User<span class="w"> </span>van<span class="w">                        </span><span class="c1"># My username</span>
-<span class="w">  </span>
-Host<span class="w"> </span>osu<span class="w">                          </span><span class="c1"># Alias for OSU supercomputer, Pete</span>
-<span class="w">  </span>Hostname<span class="w"> </span>pete.hpc.okstate.edu<span class="w">   </span><span class="c1"># IP address of Pete</span>
-<span class="w">  </span>User<span class="w"> </span>van<span class="w">                        </span><span class="c1"># My username</span>
+Host osu
+  HostName pete.hpc.okstate.edu
+  User username
+
+Host hpcc
+  HostName hpcc.brandeis.edu
+  User username
 </pre></div>
 </div>
-<p>Now to log into either supercomputers, I just type:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Host</span></code> is the nickname I picked. Pick something you’ll remember!!</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HostName</span></code> is the actual address.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">User</span></code> tells <code class="docutils literal notranslate"><span class="pre">ssh</span></code> which account to use. Mine could be different on all three computers.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">ssh</span></code> program gets its configuration from the command line, your <code class="docutils literal notranslate"><span class="pre">~/.ssh/config</span></code> file, and the system’s <code class="docutils literal notranslate"><span class="pre">/etc/ssh/ssh_config</span></code> file, in that order. For most options, the first value it finds wins.</p>
+</section>
+<section id="did-ssh-read-my-config">
+<h2><span class="section-number">3.5.4.2. </span>Did SSH read my config?<a class="headerlink" href="#did-ssh-read-my-config" title="Link to this heading">#</a></h2>
+<p>I can check with <a class="reference external" href="https://man.openbsd.org/ssh#G"><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-G</span></code></a> before I even log in. It prints a ridiculous amount of information, so I use <a class="reference internal" href="../01-commandline/commands/grep.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">grep</span></code></span></a> to pick out the two lines I care about.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-0">
-Oscer/Schooner</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ou
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="sooner" for="sd-tab-item-0">
+OSCER/Sooner</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-G<span class="w"> </span>ou<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;^(user|hostname) &#39;</span>
 </pre></div>
 </div>
+<p>I should see my username and <code class="docutils literal notranslate"><span class="pre">sooner.oscer.ou.edu</span></code>. Now I can log in with <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">ou</span></code>.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-1">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="pete" for="sd-tab-item-1">
 Pete</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>osu
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-G<span class="w"> </span>osu<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;^(user|hostname) &#39;</span>
 </pre></div>
 </div>
+<p>I should see my username and <code class="docutils literal notranslate"><span class="pre">pete.hpc.okstate.edu</span></code>. Now I can log in with <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">osu</span></code>.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="brandeis" for="sd-tab-item-2">
+Brandeis HPCC</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-G<span class="w"> </span>hpcc<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;^(user|hostname) &#39;</span>
+</pre></div>
+</div>
+<p>For example, if my username were <code class="docutils literal notranslate"><span class="pre">student</span></code>, I’d get</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user student
+hostname hpcc.brandeis.edu
+</pre></div>
+</div>
+<p>Now I can log in with <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">hpcc</span></code>.</p>
 </div>
 </div>
+<p>You still have to <a class="reference internal" href="ssh-login.html"><span class="std std-doc">authenticate with the computing center</span></a>. This just saves you some typing!! The same nicknames work with <a class="reference internal" href="ssh-copy.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">scp</span></code> and <code class="docutils literal notranslate"><span class="pre">rsync</span></code></span></a> too.</p>
+</section>
+<section id="a-few-more-things-i-keep-in-my-config">
+<h2><span class="section-number">3.5.4.3. </span>A few more things I keep in my config<a class="headerlink" href="#a-few-more-things-i-keep-in-my-config" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">My SSH connection keeps dropping when I’m away from the keyboard</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If the connection goes quiet, I can have SSH check in periodically. Here’s an example for just my three shortcuts. I’d put this <strong>after</strong> the three individual entries and before <code class="docutils literal notranslate"><span class="pre">Host</span> <span class="pre">*</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Host ou osu hpcc
+  ServerAliveInterval 90
+  ServerAliveCountMax 3
+</pre></div>
+</div>
+<p class="sd-card-text">After 90 seconds without hearing from the server, SSH sends a message asking for a response. After about three unanswered intervals, SSH disconnects. These are called <em>keepalives</em>. The center can still log me out after its own idle time limit.</p>
+<p class="sd-card-text">Remember, I can disconnect on purpose once I’ve submitted a <a class="reference internal" href="slurm.html"><span class="std std-doc">batch job</span></a>!</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Which SSH key am I using?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Only do this if your center allows <a class="reference internal" href="ssh-autologin.html"><span class="std std-doc">SSH keys</span></a> and you’ve already registered your public key. Say my private key for Brandeis is called <code class="docutils literal notranslate"><span class="pre">~/.ssh/cluster_rsa</span></code>. I’d add the last two lines <strong>inside my existing <code class="docutils literal notranslate"><span class="pre">Host</span> <span class="pre">hpcc</span></code> entry</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Host hpcc
+  HostName hpcc.brandeis.edu
+  User username
+  IdentityFile ~/.ssh/cluster_rsa
+  IdentitiesOnly yes
+</pre></div>
+</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">IdentityFile</span></code> points to the key on my laptop. <code class="docutils literal notranslate"><span class="pre">IdentitiesOnly</span> <span class="pre">yes</span></code> limits SSH to the configured identities, which comes in handy if my SSH agent has a bunch of other keys loaded.</p>
+<p class="sd-card-text">See <a class="reference external" href="https://man.openbsd.org/ssh_config"><code class="docutils literal notranslate"><span class="pre">ssh_config</span></code></a> for the rest of the options.</p>
+</div>
+</details><p><strong>More notes</strong> · <a class="reference internal" href="ssh-copy.html"><span class="std std-doc">Transfer files</span></a> · <a class="reference internal" href="ssh-autologin.html"><span class="std std-doc">SSH keys</span></a> · <a class="reference internal" href="ssh-identity.html"><span class="std std-doc">Troubleshooting</span></a></p>
+</section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -601,12 +646,12 @@ Pete</label><div class="sd-tab-content docutils">
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="ssh-autologin.html"
+       href="ssh-login.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3.1.3. </span>Automate Login (No Password)</p>
+        <p class="prev-next-title"><span class="section-number">3.5.3. </span>Accessing the HPC</p>
       </div>
     </a>
     <a class="right-next"
@@ -614,7 +659,7 @@ Pete</label><div class="sd-tab-content docutils">
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.1.5. </span>Transfer Data</p>
+        <p class="prev-next-title"><span class="section-number">3.5.5. </span>Transfer Data</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -628,6 +673,20 @@ Pete</label><div class="sd-tab-content docutils">
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-do-i-put-these-shortcuts">3.5.4.1. Where do I put these shortcuts?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-ssh-read-my-config">3.5.4.2. Did SSH read my config?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-few-more-things-i-keep-in-my-config">3.5.4.3. A few more things I keep in my config</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

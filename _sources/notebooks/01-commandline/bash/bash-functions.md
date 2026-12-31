@@ -1,111 +1,125 @@
 # Functions
 
-- You can also define functions
+How many times have I typed `grep` in these notes already??
+
+Let's say I keep looking up the oxygens in different XYZ files. I can give that command a name and tell Bash which file to use each time. This is a *function*.
 
 ```bash
-# Definition:
-function foo ()
-{
-    echo "Arguments work just like script arguments: $@"
-echo "And: $1 $2..."
-    echo "This is a function"
-    returnValue=0    # Variable values can be returned
-    return $returnValue
-}
-# Call the function `foo` with two arguments, arg1 and arg2:
-foo arg1 arg2
-# => Arguments work just like script arguments: arg1 arg2
-# => And: arg1 arg2...
-# => This is a function
-```
-
-- More than 9 arguments are also possible by using braces, e.g. `${10}, ${11}, ...` or simply
-
-```bash
-bar ()
-{
-    echo "Another way to declare functions!"
-    return 0
+find_oxygens() {
+    grep -n '^O ' "$1"
 }
 ```
 
-- Call the function `bar` with no arguments:
+Type the whole definition into Bash, including the closing brace. Nothing happened??
+
+Well.... I haven't called it yet!
 
 ```bash
-bar # => Another way to declare functions!
+find_oxygens ala.xyz
 ```
 
-- Calling your function
-
-```bash
-foo "My name is" $Name
+```text
+10:O          0.27431       -0.56825        0.48031
+11:O         -3.70495        1.85032       -0.89391
 ```
 
-## Adding Choices (Options) to Script with `case` Statements
+The first argument (`$1`) was `ala.xyz`. If I want a different file, I just change the filename when I call the function.
 
-- Simplify complex conditionals options for multiple different choices
-- Using the `case` statement instead of nested `if` statements will help your scripts to be readable and easier to maintain
-  
+## Passing arguments
+
+What if I want to look for nitrogen too?
+
 ```bash
-# General format starts with keyword, case, followed by some, EXPRESSION, i.e. string/variable
-case EXPRESSION in
-
-    PATTERN_1)  # some pattern terminated by, ')'
-        STATEMENTS # if EXPRESSION == PATTERN_1 do this
-    ;; # end 
-
-     PATTERN_2) # different pattern terminated by, ')'
-        STATEMENTS # if EXPRESSION == PATTERN_2 do this
-    ;; #end
-
-    PATTERN_N) # another pattern
-        STATEMENTS 
-    ;; #end
-
-    *) # default patter
-        STATEMENTS # usually "Usage:"
-    ;; # end
-esac # Ends with esac keyword (case backwards)
+find_element() {
+    if [[ $# -ne 2 ]]; then
+        echo "Usage: find_element ELEMENT FILE" >&2
+        return 2
+    fi
+    local element="$1"
+    local file="$2"
+    awk -v atom="$element" '$1 == atom {print NR, $0}' "$file"
+}
 ```
 
-*Example: Script Checking File Formats in Current Directory*
-
-- Use `vi` to make a new script called, `fileformat.sh`
-- Copy the following lines to the new script using Insert Mode
-- Save the file with `:wq`
-- Run script by typing `bash fileformat.sh` in the terminal
-  
 ```bash
+find_element O ala.xyz
+find_element N ala.xyz
+```
+
+I get lines 10 and 11 for oxygen and lines 5 and 8 for nitrogen. Try calling `find_element` without the filename and you'll see why I put the `if` statement in there.
+
+| Inside a function or a script | What it means |
+| --- | --- |
+| `$1`, `$2` | First and second arguments |
+| `${10}` | Tenth argument (notice the braces!) |
+| `$#` | How many arguments I passed |
+| `"$@"` | All of the arguments, keeping each one separate |
+
+`local` keeps those two variables inside the function. Once it's done, I still have whatever value I had for `file` in my shell before calling it.
+
+:::{dropdown} Why are there two different `$1`s??
+
+Bash reads `local element="$1"`. The first argument to my function is the element I want.
+
+[`awk`](../commands/awk.md) reads the part inside the single quotes. Its `$1` is the **first field on each line of the file**. `-v atom="$element"` tells `awk` what to compare it to. `NR` gives me the line number and `$0` gives me the entire line.
+:::
+
+## What does `return` do?
+
+`return` stops the function and gives Bash an *exit status*. Zero usually means success. If I forget an argument in the example above, I get a message on standard error and a status of 2.
+
+```bash
+find_element O
+echo "$?"
+```
+
+`$?` is the status of the **last** command. Check it before you type anything else!! If I want the actual text a function printed, I can use [command substitution](bash.md), e.g., `oxygens=$(find_element O ala.xyz)`.
+
+## Adding choices with `case`
+
+Here's a different example. I have a folder with a bunch of files and I want my script to print a description based on the extension.
+
+Make a file called `fileformat.sh` in [Vim](../vim/vi.md) and put this in it.
+
+```{code-block} bash
+:caption: `fileformat.sh`
+
 #!/bin/bash
-
-# For each item in stdout of, ls, command
-for file in $(ls); do
-    Extension=${file##*.} # Assign to variable, Extension
-    case "$Extension" in
-    sh) 
-        echo "Shell script: $file"
-    ;;
-    md) 
-        echo "A markdown file: $file"
-    ;;
-    png) 
-        echo "PNG image file: $file"
-    ;;
-    txt) 
-        echo "A text file: $file"
-    ;;
-    zip) 
-        echo "An archive: $file"
-    ;;
-    conf) 
-        echo "A configuration file: $file"
-    ;;
-    py) 
-        echo "A Python script: $file"
-    ;;
-    *) 
-        echo "Unknown file type: $file"
-    ;;
+describe_file() {
+    case "$1" in
+        *.xyz|*.pdb) echo "Molecular structure" ;;
+        *.slurm)     echo "Slurm job script" ;;
+        *.sh)        echo "Shell script" ;;
+        *.py)        echo "Python script" ;;
+        *.md)        echo "Markdown notes" ;;
+        *.tar.*)     echo "Compressed archive" ;;
+        *)           echo "Something else...." ;;
     esac
+}
+
+for file in ./*; do
+    [[ -f "$file" ]] || continue
+    printf '%s  ' "$file"
+    describe_file "$file"
 done
 ```
+
+Save and quit. Then run this **in your terminal**.
+
+```bash
+bash fileformat.sh
+```
+
+If I have `ala.xyz`, `fileformat.sh` and `job.slurm` in this folder, I get
+
+```text
+./ala.xyz  Molecular structure
+./fileformat.sh  Shell script
+./job.slurm  Slurm job script
+```
+
+Bash checks the patterns from top to bottom. `|` separates choices in a pattern, `;;` ends that choice, and `*` catches anything I didn't think of. `esac` ends the statement (it's `case` backwards).
+
+If you typed the first two functions into a terminal, they'll be gone when you close that shell. Want them back next time? That's where [`.bashrc`](bash-startup.md) comes in.
+
+**More notes** · [Loops](bash-loops.md) · [Bash startup files](bash-startup.md) · [Bash help](../commands/help.md)

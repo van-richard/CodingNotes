@@ -1,0 +1,58 @@
+/* Figures embedded as HTML in the notes. */
+.qs-video, .qs-terminal {
+    margin: 1.25rem auto;
+    max-width: 44rem;
+}
+.qs-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .45rem;
+}
+/* Leave room for playback controls below the recorded keystrokes. */
+@supports (height: 1cqw) {
+    .cli-video {
+        container-type: inline-size;
+        --frame-height: 786;
+    }
+    .vim-video, .hpc-video, .python-video { --frame-height: 982; }
+    .cli-video video:not(:fullscreen) {
+        height: calc(100cqw * var(--frame-height) / 1560 + 70px);
+        object-fit: contain;
+        object-position: top;
+        background: #202124;
+    }
+}
+.qs-video figcaption, .qs-terminal figcaption {
+    font-size: .9rem;
+    margin-top: .55rem;
+    text-align: left;
+}
+.qs-terminal samp {
+    display: block;
+    background: #11263b;
+    color: #f4f7fa;
+    padding: 1.1rem;
+    border-radius: .45rem;
+    font-size: clamp(.87rem, 2.3vw, 1.15rem);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+.qs-terminal samp b { color: #74e2d1; }
+.qs-terminal samp strong { color: #ffce76; }
+.qs-terminal samp span {
+    display: inline-block;
+    width: .55em;
+    height: 1.05em;
+    background: #f4f7fa;
+    vertical-align: text-bottom;
+}
+
+/* Keep the three system choices together on narrow screens. */
+@media (max-width: 26rem) {
+    .sd-tab-set > label[data-sync-group="lab-cluster"],
+    .sd-tab-set > label[data-sync-group="quickstart-os"] {
+        font-size: .875rem;
+        padding-inline: .25rem;
+    }
+}

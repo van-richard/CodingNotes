@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.3.4. parmchk2.sh &#8212; CodingNotes</title>
+    <title>5.5.13. parmchk2 &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,21 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/tools/parmchk2';</script>
+    <script defer="defer" src="../../../_static/scripts/amberassist.js?v=23b08f4c"></script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/04-simulation/tools/parmchk2.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="5.3.5. parmed" href="parmed.html" />
-    <link rel="prev" title="5.3.3. Export Dry Trajectory (no water)" href="cpptraj-dry.html" />
+    <link rel="next" title="5.5.14. tleap" href="tleap.html" />
+    <link rel="prev" title="5.5.12. Antechamber" href="antechamber.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +171,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +348,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,33 +438,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.4. Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.5. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.5.5. Removing water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.5.6. RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -514,9 +511,9 @@
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.3. </span>Analysis</a></li>
+    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.5. </span>Analysis</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.3.4. </span>parmchk2.sh</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.13. </span>parmchk2</span></li>
   </ul>
 </nav>
 </div>
@@ -533,8 +530,21 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="parmchk2-sh">
-<h1><span class="section-number">5.3.4. </span><a class="reference external" href="http://parmchk2.sh">parmchk2.sh</a><a class="headerlink" href="#parmchk2-sh" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="parmchk2">
+<h1><span class="section-number">5.5.13. </span>parmchk2<a class="headerlink" href="#parmchk2" title="Link to this heading">#</a></h1>
+<p>I have a <a class="reference internal" href="antechamber.html"><span class="std std-doc">MOL2 file</span></a> with atom types and charges. Does my force field have parameters for all the bonds, angles and torsions in this molecule?</p>
+<p><code class="docutils literal notranslate"><span class="pre">parmchk2</span></code> looks for missing parameters and tries to fill in the gaps using similar atom types. For the GAFF2 example, I run this in the folder containing <code class="docutils literal notranslate"><span class="pre">ligand.mol2</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parmchk2<span class="w"> </span>-i<span class="w"> </span>ligand.mol2<span class="w"> </span>-f<span class="w"> </span>mol2<span class="w"> </span>-s<span class="w"> </span>gaff2<span class="w"> </span>-o<span class="w"> </span>ligand.frcmod
+cat<span class="w"> </span>ligand.frcmod
+</pre></div>
+</div>
+<p>An empty section can be perfectly fine! The parameters may already be in the force field. Check any estimates and lines marked <code class="docutils literal notranslate"><span class="pre">ATTN</span></code> or <code class="docutils literal notranslate"><span class="pre">need</span> <span class="pre">revision</span></code> before you load the file in <a class="reference internal" href="tleap.html"><span class="std std-doc">tleap</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text" id="parmchk2-sh">AmberAssist template · <code class="docutils literal notranslate"><span class="pre">parmchk2.sh</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Check the <code class="docutils literal notranslate"><span class="pre">-s</span></code> option in your copy of the script. In AmberTools 23, leaving it out selects GAFF. If you used GAFF2, use the command above. The script skips an existing <code class="docutils literal notranslate"><span class="pre">.frcmod</span></code>, so check which file you’re looking at if you changed the ligand.</p>
+<div class="amberassist docutils container">
+<p class="sd-card-text"><a class="reference external" href="https://raw.githubusercontent.com/van-richard/amberassist/main/ambertools/parmchk2.sh">AmberAssist · parmchk2.sh</a><span> (saved copy)</span></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="ch">#!/bin/bash</span>
 <span class="linenos"> 2</span>
 <span class="linenos"> 3</span><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
@@ -608,27 +618,10 @@
 <span class="linenos">71</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Created </span><span class="nv">$frcmod_file</span><span class="s2">&quot;</span>
 </pre></div>
 </div>
-</section>
+</div>
+</div>
+</details></section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation/tools"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -640,20 +633,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="cpptraj-dry.html"
+       href="antechamber.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.3.3. </span>Export Dry Trajectory (no water)</p>
+        <p class="prev-next-title"><span class="section-number">5.5.12. </span>Antechamber</p>
       </div>
     </a>
     <a class="right-next"
-       href="parmed.html"
+       href="tleap.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.3.5. </span>parmed</p>
+        <p class="prev-next-title"><span class="section-number">5.5.14. </span>tleap</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

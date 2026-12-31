@@ -1,29 +1,26 @@
-# `mkdir`
+# mkdir
 
-`mkdir` creates new directories.
+:::{index} ! make folder
+:::
 
-## Common `mkdir` usage
+## Make a new directory
 
-- Use `mkdir` to create a new folder.
-
-```bash
-mkdir [new folder name]
-```
-
-- For example, create a folder called `test`.
+I want a project folder called `simple`, inside a `Tutorials` folder, inside my home directory.
 
 ```bash
-mkdir test
+mkdir -p ~/Tutorials/simple
+cd ~/Tutorials/simple
+pwd
 ```
+
+`mkdir` makes a folder. `cd` takes me into it. I still have to do the second part!!
+
+The `-p` option creates the parent directories along the way if they're missing. If `simple` already exists, `-p` leaves its contents alone.
+
+To make two folders right here, I can give `mkdir` both names at once.
 
 ```bash
-mkdir myNewDir
+mkdir inputs results
 ```
 
-The `-p` flag causes new intermediate directories to be created as necessary.
-
-```bash
-mkdir -p myNewDir/with/intermediate/directories
-```
-
-If the intermediate directories didn't already exist, running the above command without the `-p` flag would return an error
+**More notes** · [Commands](toc.md) · [Change folders](cd.md) · [Create files](touch.md) · [Loops](../bash/bash-loops.md)

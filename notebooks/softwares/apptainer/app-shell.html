@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>6.2.3. apptainer shell &#8212; CodingNotes</title>
+    <title>6.4.5. apptainer shell &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/softwares/apptainer/app-shell';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/softwares/apptainer/app-shell.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="6.2.4. apptainer instance start" href="app-instance.html" />
-    <link rel="prev" title="6.2.2. apptainer run" href="app-run.html" />
+    <link rel="next" title="6.4.6. Bind mounts" href="app-bind-mount.html" />
+    <link rel="prev" title="6.4.4. apptainer run" href="app-run.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,36 +437,40 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../04-simulation/amber.html">6.1. Compile Notes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-cmake.html">6.1.1. run_cmake (sander only)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpme.html">6.1.2. Installing helpme</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpmelib.html">6.1.3. Compile <code class="docutils literal notranslate"><span class="pre">helpmelib</span></code> executable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-patch.html">6.1.4. Compiling Amber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub.html">6.1.5. Install QMHub</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.6. QMHub AmberTools 23 Patch Summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.7. <code class="docutils literal notranslate"><span class="pre">qmhub_at26.patch</span></code> summary and AT23 comparison</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.8. SQM and SINR AmberTools 26 patch summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-torchmdnet.html">6.1.9. TorchMDnet-ext Environment (CPU)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../04-simulation/amber.html">6.1. Amber</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-patch.html">6.1.1. Amber22 + QMHub on Pete (partial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-cmake.html">6.1.2. Sander26 + PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub.html">6.1.3. QMHub (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpme.html">6.1.4. helpme (Conda)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpmelib.html">6.1.5. helpmelib (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-torchmdnet.html">6.1.6. TorchMD-Net (CUDA 12.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.7. QMHub (AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.8. QMHub (AT26 vs. AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.9. SQM + SINR (AT26)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="apptainer.html">6.2. apptainer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="app-build.html">6.2.1. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="app-run.html">6.2.2. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.2.3. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="app-instance.html">6.2.4. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">instance</span> <span class="pre">start</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux-compilers.html">6.2. Linux compilers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vina/how_to_install_autodock_vina_gpu_macos_silicon.html">6.3. AutoDock-GPU</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="apptainer.html">6.4. Apptainer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="app-build.html">6.4.3. Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app-run.html">6.4.4. Run &amp; exec</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.4.5. Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app-bind-mount.html">6.4.6. Bind mounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app-squashfs.html">6.4.7. SquashFS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app-instance.html">6.4.8. Instances</a></li>
 </ul>
 </details></li>
-
-<li class="toctree-l1 has-children"><a class="reference internal" href="../chimerax/chimera.html">6.4. ChimeraX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-spin.html">6.4.1. Spin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-rock.html">6.4.2. Rocking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-fade.html">6.4.3. Fading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-morph.html">6.4.4. Morphing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chimerax/chimera.html">6.5. ChimeraX</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-cli-overview.html">6.5.2. Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-img-save.html">6.5.3. Saving images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-spin.html">6.5.4. Spin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-rock.html">6.5.5. Rock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-fade.html">6.5.6. Fade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-morph.html">6.5.7. Morph</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../ffmpeg.html">6.5. <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>: Movies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../gnu-parallel.html">6.6. GNU Parallel</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../vina/how_to_install_autodock_vina_gpu_macos_silicon.html">6.7. How to install AutoDock-GPU on Apple silicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ffmpeg.html">6.6. FFmpeg</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gnu-parallel.html">6.7. GNU Parallel</a></li>
 </ul>
 </div>
 </nav></div>
@@ -515,9 +515,9 @@
     <li class="breadcrumb-item"><a href="../../morenotes.html" class="nav-link"><span class="section-number">6. </span>More Notes !!</a></li>
     
     
-    <li class="breadcrumb-item"><a href="apptainer.html" class="nav-link"><span class="section-number">6.2. </span>apptainer</a></li>
+    <li class="breadcrumb-item"><a href="apptainer.html" class="nav-link"><span class="section-number">6.4. </span>Apptainer</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">6.2.3. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">6.4.5. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></span></li>
   </ul>
 </nav>
 </div>
@@ -535,44 +535,49 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="apptainer-shell">
-<h1><span class="section-number">6.2.3. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code><a class="headerlink" href="#apptainer-shell" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p>run shell within container</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>shell<span class="w"> </span>SIF
-
-apptainer<span class="w"> </span>shell<span class="w"> </span>--cleanenv<span class="w"> </span>SIF
-apptainer<span class="w"> </span>shell<span class="w"> </span>--bind<span class="w"> </span>src:dir<span class="w"> </span>SIF
-apptainer<span class="w"> </span>shell<span class="w"> </span>--contain<span class="w"> </span>SIF
+<h1><span class="section-number">6.4.5. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code><a class="headerlink" href="#apptainer-shell" title="Link to this heading">#</a></h1>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>shell<span class="w"> </span>ubuntu.sif
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># sandbox </span>
-sudo<span class="w"> </span>apptainer<span class="w"> </span>shell<span class="w"> </span>-WC<span class="w"> </span>/tmp/dir
-
-sudo<span class="w"> </span>apptainer<span class="w"> </span>shell<span class="w"> </span>SIF
+<p>Now I’m <strong>inside</strong> the <a class="reference internal" href="apptainer.html"><span class="std std-doc">container</span></a>. Here’s what I check before trying to debug anything.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/etc/os-release
+<span class="nb">pwd</span>
+ls
+<span class="nb">exit</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">exit</span></code> brings me back to the original shell. If <code class="docutils literal notranslate"><span class="pre">pwd</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> gave me the same thing inside and outside, did I even get into the container??</p>
+<p>Probably! Apptainer normally makes my home directory and current working directory available inside the container. My cluster can change those defaults.</p>
+<section id="where-did-that-environment-variable-come-from">
+<h2><span class="section-number">6.4.5.1. </span>Where did that environment variable come from?<a class="headerlink" href="#where-did-that-environment-variable-come-from" title="Link to this heading">#</a></h2>
+<p>From the original shell, pick one of these.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I want to try</p></th>
+<th class="head"><p>Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Leave most of my shell’s environment variables behind</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span> <span class="pre">--cleanenv</span> <span class="pre">ubuntu.sif</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Start with an empty home and temporary directories and a minimal <code class="docutils literal notranslate"><span class="pre">/dev</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span> <span class="pre">--contain</span> <span class="pre">ubuntu.sif</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Both</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span> <span class="pre">--contain</span> <span class="pre">--cleanenv</span> <span class="pre">ubuntu.sif</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Make my current folder available at <code class="docutils literal notranslate"><span class="pre">/work</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span> <span class="pre">--bind</span> <span class="pre">&quot;$PWD:/work&quot;</span> <span class="pre">ubuntu.sif</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A read-only image doesn’t make my <a class="reference internal" href="app-bind-mount.html"><span class="std std-doc">mounted folders</span></a> read-only. If I delete a file from my shared home directory inside the container… it’s gone outside too!!</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="app-build.html"><span class="std std-doc">Writable sandbox</span></a> · <a class="reference internal" href="app-run.html"><span class="std std-doc">Run one command</span></a> · <a class="reference external" href="https://apptainer.org/docs/user/1.5/cli/apptainer_shell.html">Shell options</a></p>
+</section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/softwares/apptainer"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -589,15 +594,15 @@ sudo<span class="w"> </span>apptainer<span class="w"> </span>shell<span class="w
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">6.2.2. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></p>
+        <p class="prev-next-title"><span class="section-number">6.4.4. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></p>
       </div>
     </a>
     <a class="right-next"
-       href="app-instance.html"
+       href="app-bind-mount.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">6.2.4. </span><code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">instance</span> <span class="pre">start</span></code></p>
+        <p class="prev-next-title"><span class="section-number">6.4.6. </span>Bind mounts</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -611,6 +616,18 @@ sudo<span class="w"> </span>apptainer<span class="w"> </span>shell<span class="w
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-did-that-environment-variable-come-from">6.4.5.1. Where did that environment variable come from?</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

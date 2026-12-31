@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.1.3. Automate Login (No Password) &#8212; CodingNotes</title>
+    <title>3.5.6. SSH keys (optional) &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/ssh-autologin';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/ssh-autologin.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.1.4. Configuration File" href="ssh-config.html" />
-    <link rel="prev" title="3.1. ssh: HPC Remote Access" href="ssh.html" />
+    <link rel="next" title="3.5.7. Permission denied (Identity file)" href="ssh-identity.html" />
+    <link rel="prev" title="3.5.5. Transfer Data" href="ssh-copy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.1.4. Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -501,9 +498,9 @@
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
     
-    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
+    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.5. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.1.3. </span>Automate Login (No Password)</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.5.6. </span>SSH keys (optional)</span></li>
   </ul>
 </nav>
 </div>
@@ -520,65 +517,61 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="automate-login-no-password">
-<h1><span class="section-number">3.1.3. </span>Automate Login (No Password)<a class="headerlink" href="#automate-login-no-password" title="Link to this heading">#</a></h1>
-<p>Having to enter your password every time you log into a supercomputer and transfer files can become tedious. However, we can log into a supercomputer without the need to enter your password (<em>safely and securely</em>)!</p>
-<p>To do this, we will make a <code class="docutils literal notranslate"><span class="pre">ssh</span></code> key. This key is an access credential for the <code class="docutils literal notranslate"><span class="pre">ssh</span></code> network protocol. This authenticated and encrypted secure network protocol is used for remote communication between machines on an unsecured open network. <code class="docutils literal notranslate"><span class="pre">ssh</span></code> uses a pair of keys to initiate a secure handshake between the remote parties.</p>
-<p>You can think of <code class="docutils literal notranslate"><span class="pre">ssh</span></code> keys like a pair of magic keys that help keep your computer and other computers secure and let you connect to them easily.</p>
-<p>There are 3 components:</p>
-<ol class="arabic simple">
-<li><p><strong>Public Key:</strong> This key is like a special lock that you give to others. It’s safe to share with anyone. When someone wants to send you a secret message, they can use this lock to lock the message box.</p></li>
-<li><p><strong>Private Key:</strong> This key is super secret and should never be shared. It’s a unique key only you have. When you receive a message that’s been locked with your public key, you use your private key to unlock it. Nobody else should have this key because it’s the one that keeps your stuff safe.</p></li>
-<li><p><strong>Authentication:</strong> Imagine you’re trying to enter a secret club. Instead of saying a password, you show the bouncer your magic key (public key). The bouncer checks if it’s the right one. If it is, you’re in! But remember, your real key (private key) is safely in your pocket, so no one else can copy it.</p></li>
-</ol>
-<p>So, SSH keys are like having a pair of magic keys. You give one out to others (public key) so they can send you secret stuff, and you keep the other one secret (private key) so only you can unlock your secrets. It makes connecting to other computers safer and more convenient.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="ssh-keys-optional">
+<span id="automate-login-no-password"></span><h1><span class="section-number">3.5.6. </span>SSH keys (optional)<a class="headerlink" href="#ssh-keys-optional" title="Link to this heading">#</a></h1>
+<p id="index-0">I just set up <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">hpcc</span></code>. Why am I still getting asked for my password??</p>
+<p>The <a class="reference internal" href="ssh-config.html"><span class="std std-doc">shortcut</span></a> tells SSH <strong>where</strong> I want to log in and <strong>which account</strong> to use. I still have to prove that it’s my account!</p>
+<p>Some computing centers let me do this with an SSH key pair. Check with your center first. They may require a particular key type, their own registration process or multi-factor authentication (MFA). You can skip this page if you’re using their usual password and MFA login.</p>
 <section id="generate-keys">
-<h2><span class="section-number">3.1.3.1. </span>Generate Keys<a class="headerlink" href="#generate-keys" title="Link to this heading">#</a></h2>
-<p>Start on your local computer in your home directory.</p>
-<p>Use the command, <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code>, for authentication key generation, management and conversion:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span>
+<h2><span class="section-number">3.5.6.1. </span>Generate Keys<a class="headerlink" href="#generate-keys" title="Link to this heading">#</a></h2>
+<p>On <strong>my laptop</strong>, I check what I already have.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.ssh
+ls<span class="w"> </span>-la<span class="w"> </span>~/.ssh
 </pre></div>
 </div>
-<p>We include the options <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">rsa</span></code> to generate the key in RSA format. The RSA is compatible with most SSH clients and servers. The option, <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">4096</span></code>, specifies the number of bits in the key to create.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Do not set a passphrase when creating the key (Press enter 3 times).</strong></p>
-</div>
-<p>Create a <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> directory on the supercomputer from <strong>your local machine</strong>, without logging in.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>van@pete.hpc.okstate.edu<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>.ssh
+<p>If my center accepts RSA keys, here’s how I’d use <a class="reference internal" href="../01-commandline/commands/ssh-keygen.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></span></a> to make a 4096-bit RSA key pair. I’m calling mine <code class="docutils literal notranslate"><span class="pre">cluster_rsa</span></code>. If either of the filenames below already exists, pick a different name!! Don’t overwrite an existing key.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-f<span class="w"> </span>~/.ssh/cluster_rsa
 </pre></div>
 </div>
-<p>Now you can add your <strong>public key</strong>, <code class="docutils literal notranslate"><span class="pre">id_rsa.pub</span></code>, to the server (This will be the last time you enter your password.) with the following command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.ssh/id_rsa.pub<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span>van@pete.hpc.okstate.edu<span class="w"> </span><span class="s1">&#39;cat &gt;&gt; ~/.ssh/authorized_keys&#39;</span>
+<p>When prompted, enter a strong <strong>passphrase</strong> and confirm it. This protects the private key on your laptop. It’s separate from the password for your account on the cluster.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>What do I do with it?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">~/.ssh/cluster_rsa.pub</span></code></p></td>
+<td><p>Register this <strong>public key</strong> with the center.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~/.ssh/cluster_rsa</span></code></p></td>
+<td><p>Keep this <strong>private key</strong> on my laptop. Never send it to anyone!!</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="which-one-do-i-copy-again">
+<h2><span class="section-number">3.5.6.2. </span>Which one do I copy again??<a class="headerlink" href="#which-one-do-i-copy-again" title="Link to this heading">#</a></h2>
+<p>The one ending in <code class="docutils literal notranslate"><span class="pre">.pub</span></code>. If your computing center asks you to paste your public key into a form, copy the whole line printed by</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.ssh/cluster_rsa.pub
 </pre></div>
 </div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">~/.ssh/id_rsa.pub</span></code> reads the file and writes to your standard output</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">|</span></code> takes the standard output from the previous command and uses this as the input for the next command</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">van&#64;pete.hpc.okstate.edu</span> <span class="pre">'cat</span> <span class="pre">&gt;&gt;</span> <span class="pre">~/.ssh/authorized_keys'</span></code> executes the command in single quote over <code class="docutils literal notranslate"><span class="pre">ssh</span></code>, the command <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">&gt;&gt;</span> <span class="pre">~/.ssh/authorized_keys</span></code> appends the contents of <code class="docutils literal notranslate"><span class="pre">id_rsa.pub</span></code> to a list of authorized keys</p></li>
-</ul>
+<p>Follow your center’s instructions to finish registering it. When I log in, SSH uses my private key to sign a request. The server checks the signature with my registered public key. The private key stays on my laptop.</p>
+<p>Since I picked a custom filename, I tell SSH which key to use with <code class="docutils literal notranslate"><span class="pre">IdentityFile</span></code> in <a class="reference internal" href="ssh-config.html"><span class="std std-doc">my configuration file</span></a>.</p>
+</section>
+<section id="so-now-im-typing-a-passphrase-every-time">
+<h2><span class="section-number">3.5.6.3. </span>So now I’m typing a passphrase every time??<a class="headerlink" href="#so-now-im-typing-a-passphrase-every-time" title="Link to this heading">#</a></h2>
+<p>If I have an SSH agent running on my laptop, I can ask it to hold the key in memory for an hour. It can then sign requests for me during that time.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>-t<span class="w"> </span>1h<span class="w"> </span>~/.ssh/cluster_rsa
+ssh-add<span class="w"> </span>-l
+</pre></div>
+</div>
+<p>The first command prompts me for the passphrase. The second lists fingerprints of keys in the agent. I can try <a class="reference internal" href="ssh-login.html"><span class="std std-doc">logging in</span></a> again using my shortcut. The computing center might still ask me for another authentication factor.</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="ssh-identity.html"><span class="std std-doc">Permission denied</span></a> · <a class="reference external" href="https://man.openbsd.org/ssh-add"><code class="docutils literal notranslate"><span class="pre">ssh-add</span></code> options</a> · <a class="reference external" href="https://man.openbsd.org/ssh-keygen"><code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code> options</a></p>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -590,20 +583,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="ssh.html"
+       href="ssh-copy.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</p>
+        <p class="prev-next-title"><span class="section-number">3.5.5. </span>Transfer Data</p>
       </div>
     </a>
     <a class="right-next"
-       href="ssh-config.html"
+       href="ssh-identity.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.1.4. </span>Configuration File</p>
+        <p class="prev-next-title"><span class="section-number">3.5.7. </span>Permission denied (Identity file)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -619,12 +612,16 @@
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-keys">3.1.3.1. Generate Keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-keys">3.5.6.1. Generate Keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-one-do-i-copy-again">3.5.6.2. Which one do I copy again??</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#so-now-im-typing-a-passphrase-every-time">3.5.6.3. So now I’m typing a passphrase every time??</a></li>
 </ul>
   </nav></div>
 

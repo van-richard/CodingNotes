@@ -1,27 +1,26 @@
 # `ssh`: HPC Remote Access
 
-Two key points when using the supercomputer:
-
-1. We access the computers remotely with our terminal
-2. Slurm is used to manage jobs on the cluster
-
 ## What is `ssh`?
 
-To login remotely to a supercomputer, we use the command `ssh` on the terminal. This is short for secure shell protocol and can take a few arguments. The syntax is `ssh [username]@ssh.server.example.edu`.
+I have two terminal tabs open on my laptop. I type `ls` in one of them and see `ala.xyz`. I type `ls` in the other one and.... where the hell did my file go??
 
-First, open your terminal, and follow the directions for Oscer or Pete SSH. Change the `[username]` part, to the username you created!!
+In the second tab I used `ssh` (Secure Shell) to [log into the supercomputer](ssh-login.md). Now the two tabs are talking to two different computers!
+
+| What I type | First tab (my laptop) | Second tab (after `ssh`) |
+| --- | --- | --- |
+| `hostname` | My laptop's name | The login node's name |
+| `cd ~` | Go to my home directory here | Go to my home directory on the cluster |
+| `ls` | List my files here | List my files over there |
+
+I typed `cd ~` twice and ended up in two different places. `~` stands for my home directory **on the computer where my shell is running**. This is why we'll [copy our files over](ssh-copy.md).
 
 ## What is `Slurm`?
 
-Since high-performace computing centers are composed of many parts (CPU, GPU, RAM, SSD, HDD, etc.), involving many different users (biological science, machine learning, etc.) with different needs. They require a job scheduling and resource management system. One system is Slurm.
+If I'm already logged into the supercomputer, why can't I just start my simulation??
 
-Slurm is like a traffic cop for computers. It's a software system used in big computer clusters, like those in data centers or supercomputers. Slurm helps manage and allocate the computing resources, like processors and memory, to different tasks or jobs that people want to run on the cluster.
+We share the [login node](architecture.md). I use it to edit my input files, submit jobs and check on them. [Slurm](slurm.md) decides when and where my job runs on the **compute nodes**.
 
-Imagine a busy intersection where the traffic cop directs cars to different lanes or tells them when to go. Slurm does something similar but for computer tasks, making sure they don't crash into each other and efficiently use the available resources, so everything runs smoothly. It helps coordinate and schedule who gets to use the computers and when.
+Once Slurm accepts my batch job, I can type `exit` to log out and close my laptop. I'll log back in later to check the output.
 
-For us, the users, some key points when using Slurm are:
-
-1. Job Submission/Management
-2. Resource Allocation/Utilization
-3. Scripting and Automation
+**More notes** · [First login](ssh-login.md) · [SSH shortcuts](ssh-config.md) · [Transfer files](ssh-copy.md) · [Permission denied](ssh-identity.md)
 

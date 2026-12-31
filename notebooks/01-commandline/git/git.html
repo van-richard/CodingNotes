@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.3. git: Version Control &#8212; CodingNotes</title>
+    <title>2.9. Git for version control &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01-commandline/git/git';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/01-commandline/git/git.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2.3.4. Branching" href="git-branch.html" />
-    <link rel="prev" title="2.2.5. My dotfile" href="../vim/vi-vimrc.html" />
+    <link rel="next" title="2.9.4. Branching" href="git-branch.html" />
+    <link rel="prev" title="2.8.5. My dotfile" href="../vim/vi-vimrc.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,61 +437,24 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.1. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.1.6. Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.1.7. Loops</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.1.8. DotFiles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.7. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.7.8. Loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.7.9. Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.7.10. Dotfiles</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../vim/vi.html">2.2. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-9.html">2.2.4. install vim version 9+ on linux ubuntu 20+</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-vimrc.html">2.2.5. My dotfile</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../vim/vi.html">2.8. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vim/vi-9.html">2.8.4. Do I have Vim?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vim/vi-vimrc.html">2.8.5. My dotfile</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.3. <code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="git-branch.html">2.3.4. Branching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="git-ccats.html">2.3.5. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="git-pullpush.html">2.3.6. General Use Cases</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.9. Git for version control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="git-branch.html">2.9.4. Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git-pullpush.html">2.9.5. General Use Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git-ccats.html">2.9.6. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../commands/toc.html">2.4. Commands</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../commands/awk.html">2.4.1. <code class="docutils literal notranslate"><span class="pre">awk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cat.html">2.4.2. <code class="docutils literal notranslate"><span class="pre">cat</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cd.html">2.4.3. <code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/chsh.html">2.4.4. <code class="docutils literal notranslate"><span class="pre">chsh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cp.html">2.4.5. <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/echo.html">2.4.6. <code class="docutils literal notranslate"><span class="pre">echo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/grep.html">2.4.7. <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/head.html">2.4.8. <code class="docutils literal notranslate"><span class="pre">head</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/help.html">2.4.9. <code class="docutils literal notranslate"><span class="pre">help</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/less.html">2.4.10. <code class="docutils literal notranslate"><span class="pre">less</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ls.html">2.4.11. <code class="docutils literal notranslate"><span class="pre">ls</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lsblk.html">2.4.12. <code class="docutils literal notranslate"><span class="pre">lsblk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lscpu.html">2.4.13. <code class="docutils literal notranslate"><span class="pre">lscpu</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/man.html">2.4.14. <code class="docutils literal notranslate"><span class="pre">man</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mkdir.html">2.4.15. <code class="docutils literal notranslate"><span class="pre">mkdir</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/module.html">2.4.16. <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mount.html">2.4.17. <code class="docutils literal notranslate"><span class="pre">mount</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mv.html">2.4.18. <code class="docutils literal notranslate"><span class="pre">mv</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/pwd.html">2.4.19. <code class="docutils literal notranslate"><span class="pre">pwd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rm.html">2.4.20. <code class="docutils literal notranslate"><span class="pre">rm</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rsync.html">2.4.21. <code class="docutils literal notranslate"><span class="pre">rsync</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sbatch.html">2.4.22. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scancel.html">2.4.23. <code class="docutils literal notranslate"><span class="pre">scancel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scp.html">2.4.24. <code class="docutils literal notranslate"><span class="pre">scp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sed.html">2.4.25. <code class="docutils literal notranslate"><span class="pre">sed</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/seq.html">2.4.26. <code class="docutils literal notranslate"><span class="pre">seq</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/setfacl.html">2.4.27. <code class="docutils literal notranslate"><span class="pre">setfacl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sinfo.html">2.4.28. <code class="docutils literal notranslate"><span class="pre">sinfo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sort.html">2.4.29. <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh.html">2.4.30. <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh-keygen.html">2.4.31. <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tail.html">2.4.32. <code class="docutils literal notranslate"><span class="pre">tail</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tar.html">2.4.33. <code class="docutils literal notranslate"><span class="pre">tar</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/touch.html">2.4.34. <code class="docutils literal notranslate"><span class="pre">touch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/trap.html">2.4.35. <code class="docutils literal notranslate"><span class="pre">trap</span></code></a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../commands/toc.html">2.10. Commands</a></li>
 </ul>
 </div>
 </nav></div>
@@ -539,7 +498,7 @@
     
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">2. </span>command line</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.3. </span><code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.9. </span>Git for version control</span></li>
   </ul>
 </nav>
 </div>
@@ -556,80 +515,149 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="git-version-control">
-<h1><span class="section-number">2.3. </span><code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control<a class="headerlink" href="#git-version-control" title="Link to this heading">#</a></h1>
-<aside class="sidebar">
-<p>is it possible for anyone to really knows this…</p>
-</aside>
-<ul class="simple">
-<li><p>version control, i.e., helps manage code development</p></li>
-<li><p>collaborate with others on code</p></li>
-</ul>
-<blockquote>
-<div><p><a class="reference external" href="https://github.com">GitHub</a> is a cloud-based hosting service that lets you manage <code class="docutils literal notranslate"><span class="pre">git</span></code> repositories. If you have open-source projects that use <code class="docutils literal notranslate"><span class="pre">git</span></code>, then GitHub is designed to help you better manage them.</p>
-</div></blockquote>
-<section id="installation">
-<h2><span class="section-number">2.3.1. </span>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">git</span> <span class="c1"># linux</span>
-<span class="n">brew</span> <span class="n">install</span> <span class="n">git</span> <span class="c1"># mac</span>
-<span class="n">conda</span> <span class="n">install</span> <span class="o">-</span><span class="n">c</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="n">git</span>
+  <section class="tex2jax_ignore mathjax_ignore" id="git-for-version-control">
+<span id="git-version-control"></span><h1><span class="section-number">2.9. </span>Git for version control<a class="headerlink" href="#git-for-version-control" title="Link to this heading">#</a></h1>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>job.slurm
+job_final.slurm
+job_final2.slurm
+job_final2_USE_THIS_ONE.slurm
 </pre></div>
 </div>
+<section id="which-one-was-the-final-version-again">
+<h2><span class="section-number">2.9.1. </span>which one was the final version again??<a class="headerlink" href="#which-one-was-the-final-version-again" title="Link to this heading">#</a></h2>
+<p>…and what did I even change between <code class="docutils literal notranslate"><span class="pre">job_final.slurm</span></code> and <code class="docutils literal notranslate"><span class="pre">job_final2.slurm</span></code>??</p>
+<p>Let’s say my job was running just fine on the supercomputer, but I only asked for 5 minutes and it timed out. I want to change that to 15 minutes. I also want to remember what I changed and why.</p>
+<p>This is what I use <strong>Git</strong> for. I can keep the filename <code class="docutils literal notranslate"><span class="pre">job.slurm</span></code> and save both versions in the history of my project (my <em>repository</em>). Each time I save a snapshot with Git, I make a <strong>commit</strong>.</p>
+<p><a class="reference external" href="https://github.com/">GitHub</a> is one place I can share that repository. We can do this whole example on a laptop without a GitHub account or access to a supercomputer!</p>
 </section>
 <section id="setup">
-<h2><span class="section-number">2.3.2. </span>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Add github username</p></li>
-</ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">config</span> <span class="o">--</span><span class="k">global</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span> <span class="s2">&quot;van-richard&quot;</span>
+<span id="installation"></span><h2><span class="section-number">2.9.2. </span>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>Download a fresh copy of <a class="reference download internal" download="" href="../../../_downloads/ace7d239cea838322f34313b02ecd532/job.slurm"><code class="xref download docutils literal notranslate"><span class="pre">job.slurm</span></code></a>. I’m assuming your browser saved it in Downloads. If you already edited the file in <a class="reference internal" href="../vim/vi.html"><span class="std std-doc">Vim</span></a>, hang on to that copy and start here with the 5-minute version. We’re only changing the script. We won’t actually submit a job!</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="macos" for="sd-tab-item-0">
+macOS</label><div class="sd-tab-content docutils">
+<p>In Terminal, check whether you already have Git and go to Downloads.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
+<span class="nb">cd</span><span class="w"> </span>~/Downloads
+</pre></div>
+</div>
+<p>If you use Homebrew and need Git, you can install it with <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">git</span></code>.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="wsl" for="sd-tab-item-1">
+Windows/WSL</label><div class="sd-tab-content docutils">
+<p>Open your Linux terminal in WSL. Replace <code class="docutils literal notranslate"><span class="pre">van</span></code> with the name of your Windows user folder.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
+<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/mnt/c/Users/van/Downloads&quot;</span>
+</pre></div>
+</div>
+<p>If you need Git inside Ubuntu, you can install it there with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">git</span></code>.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="linux" for="sd-tab-item-2">
+Linux</label><div class="sd-tab-content docutils">
+<p>In your terminal, check whether you already have Git and go to Downloads.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
+<span class="nb">cd</span><span class="w"> </span>~/Downloads
+</pre></div>
+</div>
+<p>If you need Git, use your distribution’s package manager. On Ubuntu, I’d use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">git</span></code>.</p>
+</div>
+</div>
+<p>Check the filename and the time limit first.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls
+grep<span class="w"> </span>--<span class="w"> </span><span class="s1">&#39;--time&#39;</span><span class="w"> </span>job.slurm
+</pre></div>
+</div>
+<p>I get <code class="docutils literal notranslate"><span class="pre">#SBATCH</span> <span class="pre">--time=00:05:00</span></code>. If your browser added a number to the filename, use that name in the <code class="docutils literal notranslate"><span class="pre">grep</span></code> and <code class="docutils literal notranslate"><span class="pre">cp</span></code> commands, e.g., <code class="docutils literal notranslate"><span class="pre">&quot;job</span> <span class="pre">(1).slurm&quot;</span></code>. The <code class="docutils literal notranslate"><span class="pre">--</span></code> tells <code class="docutils literal notranslate"><span class="pre">grep</span></code> that <code class="docutils literal notranslate"><span class="pre">--time</span></code> is what I’m searching for.</p>
+<section id="make-a-repository">
+<h3><span class="section-number">2.9.2.1. </span>Make a repository<a class="headerlink" href="#make-a-repository" title="Link to this heading">#</a></h3>
+<p>I’m making a new folder called <code class="docutils literal notranslate"><span class="pre">git-ala</span></code> in my home directory. If you already have one, pick another name. The <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code> means I only run the next command if the previous one worked.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>~/git-ala<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cp<span class="w"> </span>job.slurm<span class="w"> </span>~/git-ala/job.slurm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/git-ala
+</pre></div>
+</div>
+<p>Once you’re in the new folder, tell Git to start keeping track of this project.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>init
+git<span class="w"> </span>status<span class="w"> </span>--short
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?? job.slurm
+</pre></div>
+</div>
+<p>Those question marks mean Git sees the file, but isn’t tracking it yet.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">First time using Git? Tell it who you are!</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Git puts a name and email address on your commits. Check what you have set.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p class="sd-card-text">If either one is missing, set it before you commit. Replace the example name and email with the ones you want on your commits. Anyone you share the history with can see these!</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Your Name&quot;</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;you@example.edu&quot;</span>
+</pre></div>
+</div>
+<p class="sd-card-text">These settings apply to this repository. Add <code class="docutils literal notranslate"><span class="pre">--global</span></code> after <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span></code> if you want a default for your other projects too. I also like to use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">core.editor</span> <span class="pre">vim</span></code> to set my editor.</p>
+</div>
+</details></section>
+<section id="save-the-5-minute-version">
+<h3><span class="section-number">2.9.2.2. </span>Save the 5-minute version<a class="headerlink" href="#save-the-5-minute-version" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>job.slurm
+git<span class="w"> </span>diff<span class="w"> </span>--staged
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Request 5 minutes for the alanine job&quot;</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Add github email</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> picks out what I want in the next commit. This is called <em>staging</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code> shows me what I’m about to commit. Since this is a new file, I see the whole script! If Git opens a scrollable view, press <code class="docutils literal notranslate"><span class="pre">q</span></code> to get back out.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> saves the staged version in the history. I use <code class="docutils literal notranslate"><span class="pre">-m</span></code> to leave myself a message.</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">config</span> <span class="o">--</span><span class="k">global</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span> <span class="s2">&quot;richard.scott.van@email.com&quot;</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Set your preferred text editor, I chose <code class="docutils literal notranslate"><span class="pre">vim</span></code></p></li>
-</ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">config</span> <span class="o">--</span><span class="k">global</span> <span class="n">core</span><span class="o">.</span><span class="n">editor</span> <span class="n">vim</span>
-</pre></div>
-</div>
 </section>
-<section id="ssh-connection-to-github">
-<h2><span class="section-number">2.3.3. </span>SSH Connection to GitHub<a class="headerlink" href="#ssh-connection-to-github" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../02-hpc/ssh-autologin.html"><span class="std std-doc">Make an SSH key, if you haven’t done so</span></a></p></li>
-<li><p>Check if SSH key is working</p></li>
-</ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">T</span> <span class="n">git</span><span class="nd">@github</span><span class="o">.</span><span class="n">com</span>
+</section>
+<section id="what-did-i-change">
+<h2><span class="section-number">2.9.3. </span>What did I change?<a class="headerlink" href="#what-did-i-change" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span>job.slurm
 </pre></div>
 </div>
+<p>Change <code class="docutils literal notranslate"><span class="pre">00:05:00</span></code> to <code class="docutils literal notranslate"><span class="pre">00:15:00</span></code>, save and quit. Need a reminder? <a class="reference internal" href="../vim/vi.html"><span class="std std-doc">Here’s how I do this in Vim</span></a>.</p>
+<p>Back at the prompt, check what changed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff
+</pre></div>
+</div>
+<p>Look for these two lines in the output. The <code class="docutils literal notranslate"><span class="pre">-</span></code> line is what I had before and the <code class="docutils literal notranslate"><span class="pre">+</span></code> line is what I just saved in Vim.</p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gd">-#SBATCH --time=00:05:00</span>
+<span class="gi">+#SBATCH --time=00:15:00</span>
+</pre></div>
+</div>
+<p>Now stage the change and look again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>job.slurm
+git<span class="w"> </span>diff
+git<span class="w"> </span>diff<span class="w"> </span>--staged
+</pre></div>
+</div>
+<p>Wait… why didn’t <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> print anything this time??</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/cli-git.svg"><img alt="Saving changes the time limit in the file from 5 to 15 minutes. Git add stages the change. Git commit saves it locally. Git push can then share the commit on GitHub." src="../../../_images/cli-git.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2.5 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> compares the file I’m editing to the staged copy. After <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> they match! <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code> compares the staged copy to the last commit, so I still see the change from 5 to 15 minutes.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>If I edit the file again before committing, I’ll need to <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> it again to include those edits.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Request 15 minutes after a timeout&quot;</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</pre></div>
+</div>
+<p>Two commits, one file!! To see what changed between the two commits, I can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD~1</span> <span class="pre">HEAD</span> <span class="pre">--</span> <span class="pre">job.slurm</span></code>. <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> is where I am now and <code class="docutils literal notranslate"><span class="pre">HEAD~1</span></code> is one commit back.</p>
+<p>What about <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> in the figure? That’s for <a class="reference internal" href="git-pullpush.html"><span class="std std-doc">sharing commits with a remote repository</span></a>. We haven’t connected this folder to GitHub, so we’re done here!</p>
+<p><strong id="ssh-connection-to-github">More notes</strong> · <a class="reference internal" href="git-branch.html"><span class="std std-doc">Branching</span></a> · <a class="reference internal" href="git-ccats.html"><span class="std std-doc">Our CC-ATS example</span></a> · <a class="reference internal" href="git-pullpush.html"><span class="std std-doc">GitHub and other Git commands</span></a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/01-commandline/git"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -646,7 +674,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">2.2.5. </span>My dotfile</p>
+        <p class="prev-next-title"><span class="section-number">2.8.5. </span>My dotfile</p>
       </div>
     </a>
     <a class="right-next"
@@ -654,7 +682,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">2.3.4. </span>Branching</p>
+        <p class="prev-next-title"><span class="section-number">2.9.4. </span>Branching</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -670,14 +698,20 @@
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">2.3.1. Installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">2.3.2. Setup</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ssh-connection-to-github">2.3.3. SSH Connection to GitHub</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-one-was-the-final-version-again">2.9.1. which one was the final version again??</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">2.9.2. Setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#make-a-repository">2.9.2.1. Make a repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#save-the-5-minute-version">2.9.2.2. Save the 5-minute version</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-did-i-change">2.9.3. What did I change?</a></li>
 </ul>
   </nav></div>
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.3.3. Export Dry Trajectory (no water) &#8212; CodingNotes</title>
+    <title>5.5.5. Export Dry Trajectory (no water) &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,21 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/tools/cpptraj-dry';</script>
+    <script defer="defer" src="../../../_static/scripts/amberassist.js?v=23b08f4c"></script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/04-simulation/tools/cpptraj-dry.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="5.3.4. parmchk2.sh" href="parmchk2.html" />
-    <link rel="prev" title="5.3.2. Antechamber" href="antechamber.html" />
+    <link rel="next" title="5.5.6. Root Mean Square Deviation (RMSD)" href="rmsd.html" />
+    <link rel="prev" title="5.5. Analysis" href="../analysis.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +171,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +348,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,33 +438,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.4. Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.5. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.5.5. Removing water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.5.6. RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -514,9 +511,9 @@
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.3. </span>Analysis</a></li>
+    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.5. </span>Analysis</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.3.3. </span>Export Dry Trajectory (no water)</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.5. </span>Export Dry Trajectory (no water)</span></li>
   </ul>
 </nav>
 </div>
@@ -534,64 +531,46 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="export-dry-trajectory-no-water">
-<h1><span class="section-number">5.3.3. </span>Export Dry Trajectory (no water)<a class="headerlink" href="#export-dry-trajectory-no-water" title="Link to this heading">#</a></h1>
-<p><a class="reference external" href="https://amberhub.chpc.utah.edu/combining-multiple-trajectory-files-into-a-single-trajectory-and-remove-water-molecules-to-save-space/">Original Example</a></p>
-<p>CPPTRAJ can be used to remove explicit water from the simulation. To do this, make 2 files: 1) Strip water from trajectory, and 2) save new topology file.</p>
-<ol class="arabic simple">
-<li><p>Strip water from trajectory (<code class="docutils literal notranslate"><span class="pre">traj1.in</span></code>)</p>
-<ul class="simple">
-<li><p>Load topology/trajectory files</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">autoimage</span></code> re-orients the solute in the water box</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">strip</span></code> removes the residues <code class="docutils literal notranslate"><span class="pre">WAT</span></code> and counterions</p></li>
-<li><p>Fit new trajectory to alpha carbons</p></li>
-<li><p>Save as <code class="docutils literal notranslate"><span class="pre">dry-prod.nc</span></code></p></li>
-</ul>
-</li>
-</ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parm<span class="w"> </span>step3_pbcsetup.parm7
-trajin<span class="w"> </span>prod.nc
+<h1><span class="section-number">5.5.5. </span>Export Dry Trajectory (no water)<a class="headerlink" href="#export-dry-trajectory-no-water" title="Link to this heading">#</a></h1>
+<p>I have 4,150 atoms in my <a class="reference internal" href="../simple.html"><span class="std std-doc">alanine dipeptide simulation</span></a>. How many of those belong to the molecule I actually want to watch?? <strong>22</strong>.</p>
+<p>I can hide the water in VMD, but I’m still loading all those coordinates. Here’s how I use CPPTRAJ to save a smaller copy. Keep the originals if you want to <a class="reference internal" href="rdf.html"><span class="std std-doc">look at the water</span></a> later!</p>
+<section id="make-a-matching-pair-of-files">
+<h2><span class="section-number">5.5.5.1. </span>Make a matching pair of files<a class="headerlink" href="#make-a-matching-pair-of-files" title="Link to this heading">#</a></h2>
+<p>Save this as <code class="docutils literal notranslate"><span class="pre">dry.in</span></code> in the <code class="docutils literal notranslate"><span class="pre">simple</span></code> folder.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>parm step3_pbcsetup.parm7
+trajin prod.nc
 autoimage
-strip<span class="w"> </span>:WAT,Na,Cl
-rms<span class="w"> </span>@CA
-trajout<span class="w"> </span>dry-prod.nc<span class="w"> </span>
-go
+strip :WAT nobox parmout dry-step3.parm7
+rms first :1-3&amp;!@H=
+trajout dry-prod.nc netcdf nobox
+run
 </pre></div>
 </div>
-<ol class="arabic simple" start="2">
-<li><p>Make a new topology file (<code class="docutils literal notranslate"><span class="pre">traj2.in</span></code>)</p></li>
-</ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parm<span class="w"> </span>step3_pbcsetup.parmm7
-parmstrip<span class="w"> </span>:WAT,Na,Cl<span class="w"> </span>
-parmwrite<span class="w"> </span>out<span class="w"> </span>dry-step3.parm7<span class="w"> </span>
-go
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">autoimage</span></code> puts the peptide back in the center of the periodic box.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strip</span> <span class="pre">:WAT</span></code> removes the water. <code class="docutils literal notranslate"><span class="pre">parmout</span></code> writes the matching topology and <code class="docutils literal notranslate"><span class="pre">nobox</span></code> leaves out the box information.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rms</span> <span class="pre">first</span></code> fits the non-hydrogen atoms of the peptide to the first frame. I still save all 22 atoms in <code class="docutils literal notranslate"><span class="pre">dry-prod.nc</span></code>.</p></li>
+</ul>
+<p>Run CPPTRAJ and check the number of frames in the new trajectory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cpptraj<span class="w"> </span>-i<span class="w"> </span>dry.in
+cpptraj<span class="w"> </span>-p<span class="w"> </span>dry-step3.parm7<span class="w"> </span>-y<span class="w"> </span>dry-prod.nc<span class="w"> </span>-tl
 </pre></div>
 </div>
-<p>Run these commands with CPPTRAJ</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cpptraj<span class="w"> </span>traj1.in
-cpptraj<span class="w"> </span>traj2.in
+<p>I still have <strong>500 frames</strong>. In VMD, load <code class="docutils literal notranslate"><span class="pre">dry-step3.parm7</span></code> first and add <code class="docutils literal notranslate"><span class="pre">dry-prod.nc</span></code> to that molecule. If you get an error about the number of atoms, did you accidentally open the original topology?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">I already stripped the water… can I just make the topology?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Sure! Save these lines as <code class="docutils literal notranslate"><span class="pre">traj2.in</span></code> and run <code class="docutils literal notranslate"><span class="pre">cpptraj</span> <span class="pre">-i</span> <span class="pre">traj2.in</span></code>. Use the same mask you used to strip your trajectory. For example, if you also removed sodium and chloride, your mask might be <code class="docutils literal notranslate"><span class="pre">:WAT,Na+,Cl-</span></code>. Check the residue names in your topology.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>parm step3_pbcsetup.parm7
+parmstrip :WAT
+parmwrite out dry-step3.parm7 nobox
 </pre></div>
 </div>
+</div>
+</details><p><a class="reference external" href="https://amberhub.chpc.utah.edu/combining-multiple-trajectory-files-into-a-single-trajectory-and-remove-water-molecules-to-save-space/">Original example on AMBER-hub</a></p>
+</section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation/tools"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -603,20 +582,20 @@ cpptraj<span class="w"> </span>traj2.in
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="antechamber.html"
+       href="../analysis.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.3.2. </span>Antechamber</p>
+        <p class="prev-next-title"><span class="section-number">5.5. </span>Analysis</p>
       </div>
     </a>
     <a class="right-next"
-       href="parmchk2.html"
+       href="rmsd.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.3.4. </span>parmchk2.sh</p>
+        <p class="prev-next-title"><span class="section-number">5.5.6. </span>Root Mean Square Deviation (RMSD)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -630,6 +609,18 @@ cpptraj<span class="w"> </span>traj2.in
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-a-matching-pair-of-files">5.5.5.1. Make a matching pair of files</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

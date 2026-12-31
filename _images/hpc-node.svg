@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="596" viewBox="0 0 840 596" role="img" aria-labelledby="title desc">
+  <title id="title">Inside one compute node</title>
+  <desc id="desc">Example cutaway of compute07 with eight CPU cores, two system memory sticks, a GPU with dedicated memory, a local disk and a network connection. Other nodes may have different hardware.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #152e47; font-size: 23px; text-anchor: middle }
+    .heading { font-size: 32px; font-weight: bold; text-anchor: start }
+    .name { font-size: 27px; font-weight: bold }
+    .trace { stroke: #7392a7; stroke-width: 4; fill: none; stroke-linejoin: round; stroke-linecap: round }
+    .edge { stroke: #1e4255; stroke-width: 3; stroke-linejoin: round }
+    .chip { fill: #183b52; stroke: #162f42; stroke-width: 2 }
+  </style>
+  <defs>
+    <rect id="core" width="41" height="41" rx="5" fill="#83dfcc"/>
+    <g id="ram">
+      <rect width="256" height="44" rx="5" class="edge" fill="#6fb6a9"/>
+      <path d="M9 42H93M102 42H248" stroke="#eabb66" stroke-width="6" stroke-dasharray="4 2"/>
+      <path stroke="#183b52" stroke-width="25" stroke-dasharray="22 8" d="M12 20H247"/>
+    </g>
+    <g id="pin">
+      <path stroke="#cb9d4c" stroke-width="10" stroke-dasharray="6 6" d="M0 0H214"/>
+    </g>
+    <g id="gpu-row">
+      <path stroke="#ffdc91" stroke-width="13" stroke-dasharray="13 5" d="M0 0H103"/>
+    </g>
+    <g id="screw" stroke="#809aad" stroke-width="2">
+      <circle r="7" fill="white"/><path d="M-4 0H4M0 -4V4"/>
+    </g>
+  </defs>
+  <rect width="840" height="596" rx="18" fill="#f6f9fc"/>
+  <text class="heading" x="27" y="46">Inside one compute node</text>
+  <text x="724" y="45" style="font: bold 23px 'DejaVu Sans Mono', monospace;fill:#006961">compute07</text>
+  <rect x="22" y="70" width="796" height="504" rx="18" fill="#e3edf5" stroke="#95adbd" stroke-width="2"/>
+  <use xlink:href="#screw" x="41" y="91"/><use xlink:href="#screw" x="799" y="91"/>
+  <use xlink:href="#screw" x="41" y="553"/><use xlink:href="#screw" x="799" y="553"/>
+  <!-- Traces join the components in this simplified view. -->
+  <path class="trace" d="M329 156H414L439 131H499 M329 170H418L442 194H499 M329 188H366L409 231V312H498 M340 216H358L392 250V350L343 399 M105 270V337L136 368V400"/>
+
+  <use xlink:href="#pin" x="109" y="121"/><use xlink:href="#pin" x="109" y="279"/>
+  <rect x="81" y="121" width="268" height="158" rx="14" class="edge" fill="#fff"/>
+  <rect x="101" y="137" width="228" height="125" rx="11" class="chip"/>
+  <g transform="translate(118 153)">
+    <use xlink:href="#core"/><use xlink:href="#core" x="51"/>
+    <use xlink:href="#core" x="102"/><use xlink:href="#core" x="153"/>
+    <use xlink:href="#core" y="51"/><use xlink:href="#core" x="51" y="51"/>
+    <use xlink:href="#core" x="102" y="51"/><use xlink:href="#core" x="153" y="51"/>
+  </g>
+  <text x="215" y="323" class="name">CPU</text>
+  <text x="215" y="353">8 cores</text>
+
+  <use xlink:href="#ram" x="497" y="110"/>
+  <use xlink:href="#ram" x="497" y="168"/>
+  <text x="625" y="252" class="name">System RAM</text>
+
+  <g transform="translate(467 286)">
+    <rect width="313" height="165" rx="12" fill="#f8d59d" class="edge"/>
+    <rect x="20" y="20" width="135" height="125" rx="10" class="chip"/>
+    <use xlink:href="#gpu-row" x="36" y="37"/><use xlink:href="#gpu-row" x="36" y="55"/>
+    <use xlink:href="#gpu-row" x="36" y="73"/><use xlink:href="#gpu-row" x="36" y="91"/>
+    <use xlink:href="#gpu-row" x="36" y="109"/><use xlink:href="#gpu-row" x="36" y="127"/>
+    <text x="233" y="48" class="name">GPU</text>
+    <path stroke="#854406" stroke-width="36" stroke-dasharray="22 7" d="M180 87H289"/>
+    <text x="234" y="133" style="font-size:21px">GPU RAM</text>
+  </g>
+  <text x="623" y="496" class="name">Graphics card</text>
+  <text x="623" y="529">Has its own memory</text>
+
+  <g transform="translate(64 400)">
+    <rect width="132" height="74" rx="9" class="edge" fill="#fff"/>
+    <circle cx="40" cy="37" r="26" fill="#c7dbe9" class="edge"/>
+    <circle cx="40" cy="37" r="7" class="chip"/>
+    <path d="M116 51H89M116 38H89M116 25H89" class="trace"/>
+  </g>
+  <text class="name" x="130" y="520">Local disk</text>
+  <g transform="translate(265 400)">
+    <rect width="147" height="74" rx="9" class="edge" fill="#fff"/>
+    <rect x="14" y="13" width="67" height="48" rx="6" class="chip"/>
+    <path d="M25 22H70V44H60V52H35V44H25Z" fill="#8bdcca"/>
+    <path d="M81 36H162V194" class="trace"/>
+    <circle cx="107" cy="21" r="5" fill="#006961"/>
+    <circle cx="123" cy="21" r="5" fill="#e5ac4b"/>
+  </g>
+  <text class="name" x="333" y="520">Network</text>
+  <path d="M417 583l10 10 10-10" class="trace"/>
+</svg>

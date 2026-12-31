@@ -1,278 +1,240 @@
 # bash
 
-- So far, we have used `bash` to interact with the CLI by typing single line commands
-- To automate repetitive tasks, we can combine those single lines commands to a file called a `bash` script
-- Typically, I name these scripts using the file format, `.sh` (shell) or `.in` (input)
+## How do I know if I'm using Bash?
 
+On my laptop I can open a terminal, log into a supercomputer, and open another shell once I'm there. All in the same window. So which shell is reading my commands??
 
-## Redirect Commands to a File with `EOF`
-
-- You can redirect command input and output (i.e., stdin, stdout, and stderr) with "redirection operators"
-- Unlike `|`, which passes the standard output (stdout) to the next command, a redirection operator has a command's input come from a file or stream, or sends its output to a file or stream
-
-Example: Read from stdin until `^EOF$` and overwrite `hello.py` with the lines between `EOF` (which are called a "here document"):
+Try this in your terminal.
 
 ```bash
-cat > hello.py << EOF
-#!/usr/bin/env python
-from __future__ import print_function
-import sys
-
-print("#stdout", file=sys.stdout)
-print("#stderr", file=sys.stderr)
-
-for line in sys.stdin:
-    print(line, file=sys.stdout)
-EOF
+echo "$SHELL"
+echo "$BASH_VERSION"
 ```
 
-- Variables will be expanded if the first "EOF" is not quoted
+- `$SHELL` usually tells me my **login shell**. It can still say `/bin/zsh` after I've started Bash.
+- In **Bash**, `$BASH_VERSION` gives me the version I'm using right now.
 
-Example: Run the `hello.py`  script with various stdin, stdout, and stderr redirections:
+If you're in Zsh on your Mac, type `bash` to follow along. On Windows, open your Linux terminal in WSL. On Linux, you may already be in Bash. Type `exit` to leave the extra shell when you're done. You don't need to change your login shell for this!
+
+## Search history
+
+Remember how I found the two oxygens in [`ala.xyz`](../toc.md)? Now I want the nitrogens. Am I going to type that whole thing again??
+
+If you just switched from Zsh to Bash, run the two `grep` commands from the previous page in Bash first. In the video, I type a literal caret (`^`) and a capital O to search for the pattern I used.
+
+<figure class="qs-video cli-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-history.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-history.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I press <kbd>Ctrl+R</kbd> and type <code>^O</code> to find my last search. Another <kbd>Ctrl+R</kbd> finds the earlier one without the pipe. I use the Right arrow to start editing, replace O with N, then press <kbd>Ctrl+E</kbd> and Enter.</figcaption>
+</figure>
 
 ```bash
-python hello.py < "input.in" # pass input.in as input to the script
-
-python hello.py > "output.out" # redirect output from the script to output.out
-
-python hello.py 2> "error.err" # redirect error output to error.err
-
-python hello.py > "output-and-error.log" 2>&1 # redirect both output and errors to output-and-error.log
-# &1 means file descriptor 1 (stdout), so 2>&1 redirects stderr (2) to the current
-# destination of stdout (1), which has been redirected to output-and-error.log.
-
-python hello.py > /dev/null 2>&1
-# redirect all output and errors to the black hole, /dev/null, i.e., no output
-
-# The output error will overwrite the file if it exists,
-# if you want to append instead, use ">>":
-python hello.py >> "output.out" 2>> "error.err"
-
-# Overwrite output.out, append to error.err, and count lines:
-info bash 'Basic Shell Features' 'Redirections' > output.out 2>> error.err
-wc -l output.out error.err
-
-# Run a command and print its file descriptor (e.g. /dev/fd/123)
-# see: man fd
-echo <(echo "#helloworld")
-
-# Overwrite output.out with "#helloworld":
-cat > output.out <(echo "#helloworld")
-echo "#helloworld" > output.out
-echo "#helloworld" | cat > output.out
-echo "#helloworld" | tee output.out >/dev/null
+grep -n '^N ' ala.xyz
 ```
+
+```text
+5:N         -2.20323        0.42630       -0.00959
+8:N          1.45796        1.17048       -0.29496
+```
+
+`Ctrl+R` searches commands I've typed in this shell's history. `grep` searches the contents of the file. If you find the wrong command, press `Ctrl+C` to start over. Check what's on the line before hitting Enter!!
+
+## What's with all the quotes?
+
+Let's give the filename a name. I know how stupid that sounds....
+
+```bash
+file=ala.xyz
+echo "$file"
+grep -n '^O ' "$file"
+```
+
+`file` is a *variable*. No spaces around the `=` when I assign it a value. I use `$file` when I want that value back.
+
+| What I type | What Bash does |
+| --- | --- |
+| `echo '$file'` | Prints the literal text `$file` |
+| `echo "$file"` | Prints `ala.xyz` |
+| `printf '%s\n' *.xyz` | Lists the matching XYZ filenames in this folder, one per line |
+| `printf '%s\n' '*.xyz'` | Prints the literal text `*.xyz` |
+
+If the file were called `alanine dipeptide.xyz`, I'd use `file="alanine dipeptide.xyz"`. The double quotes in `"$file"` keep that name together as one argument.
+
+`*` is a wildcard. By default, if Bash doesn't find a match, it leaves `*.xyz` as is. If I see that printed on the screen, first thing I do is check `pwd` and `ls`.
+
+## Where did my output go?
+
+Some programs read from a file, some read whatever I type, and some read the output of another program. Here are three terms you'll keep running into.
+
+| Name | Number | What it's for |
+| --- | --- | --- |
+| Standard input (`stdin`) | 0 | Input a program reads, e.g., from my keyboard |
+| Standard output (`stdout`) | 1 | Results, usually printed on my screen |
+| Standard error (`stderr`) | 2 | Messages such as errors, also usually printed on my screen |
+
+:::{figure} ../../../static/images/cli-pipes.svg
+:width: 100%
+:alt: grep reads ala.xyz. The matching lines can go through a pipe to wc -l or into oxygens.txt. Errors use a separate output stream.
+
+I can send the exact same two lines to another command or save them in a file. What happens if I misspell the filename? I'll still see the error on my screen.
+:::
+
+::::{tab-set}
+:::{tab-item} Pipe
+
+```bash
+grep '^O ' ala.xyz | wc -l
+```
+
+The `|` connects the standard output of `grep` to the standard input of `wc`. I get `2`.
+:::
+:::{tab-item} Write a file
+
+```bash
+grep '^O ' ala.xyz > oxygens.txt
+cat oxygens.txt
+```
+
+`>` creates the file or **overwrites it**. To add something at the end of an existing file, use `>>`. If I append the same two lines again I'll have four lines!
+:::
+:::{tab-item} Read a file
+
+```bash
+wc -l < ala.xyz
+```
+
+`<` feeds the entire file to `wc`. I get `24`. That's 22 atoms, the atom count and the blank comment line.
+:::
+::::
+
+:::{dropdown} What do `2>` and `2>&1` mean?
+
+Say I accidentally typed `alla.xyz`. Try these in a practice folder. Like `>`, `2>` replaces the contents of its destination file.
+
+```bash
+grep '^O ' alla.xyz > output.out 2> error.err
+cat error.err
+```
+
+I get a message about the missing file in `error.err`. Here's how I keep both streams together in one log.
+
+```bash
+grep '^O ' alla.xyz > run.log 2>&1
+```
+
+Read this from left to right. First I send standard output to `run.log`. Then I send standard error (`2`) to wherever standard output (`1`) is going. The order matters!
+
+- `2>> error.err` appends error messages.
+- `> /dev/null` discards standard output. Probably won't help you debug anything....
+- `grep '^O ' ala.xyz | tee oxygens.txt` lets me see the output and save it at the same time.
+:::
 
 ## Use Standard Output of Command in a Variable
 
-- Commands can be substituted within other commands or used in variables
-  - 2 notations can be used:
-    1. ``VAR=`COMMAND` ``
-    2. `VAR=$(COMMAND)`
-- Both notations declares the variable, `VAR`, to be the output of some, `COMMAND` (standard output of whatever command needed)
-
-````{admonition} Personally, I prefer the second notation (2)
-
-It is much easier to read, `VAR=$(COMMAND)`, than closing with the "`" 
-````
-  
-```bash
-# Declare variable, VAR, to be the stdout of the command, echo, which prints "Hello World!"
-VAR=$(echo "Hello World")
-echo $VAR # > Hello World
-
-# Use $VAR from previous, in new variable, N. Pipe stdout to command, tr, which transform spaces " " to new lines "\n"
-N=$(echo ${VAR} | awk '{print $2}')
-echo $N # > World
-```
-*Example: Displays the number of files and directories in the current directory.*
+Suppose I want to use the answer later on in my script.
 
 ```bash
-# ls, list items in directory and pipe the output as input, wc -l, to count total number of lines
-echo "There are $(ls | wc -l) items here." 
+file=ala.xyz
+num_oxygen=$(grep -c '^O ' "$file")
+echo "I found $num_oxygen oxygen atoms in $file"
 ```
 
-## Automating Repetitive Tasks with `bash` Loops
-
-- Suppose you have been doing a repetitive task running the same set of commands for a project
-- For example, you need to create 100 new directories numbered from 0 to 99
-  - You would need to run, `mkdir 0`, `mkdir 1`,.., all the way to `mkdir 99`
-- In this case, you can use something called `bash` loops
-  - Loops iterate a set of commands for as many arguments given
-    - The command in the previous scenario would be `mkdir NUMBER`, and arguments would be `NUMBER` (1 through 99)
-
-### Example: `for` Loops
-
-```bash
-# On command line, type each line below and hit enter
-mkdir test
-cd test
-for NUMBER in {1..99}; do # hit enter, NUMBER is the list 1 to 99 
-    mkdir -p $NUMBER # yours might not be tabbed, hit enter, to repeat make directory command
-done # end for loop, hit enter
+```text
+I found 2 oxygen atoms in ala.xyz
 ```
 
-- `ls` and you should see 100 folders made
-- Cleanup by `cd ../; rm -r test`
+`grep -c` counts the matching lines for me. Bash runs the command inside `$(...)` and puts its standard output, minus trailing newlines, in the variable. This is called *command substitution*. You might also see a pair of backticks around a command in older scripts. Personally, I find `$(...)` easier to read.
 
-*Example: "traditional for loop" way*
+## My first Bash script
 
-```bash
-for ((a=1; a <= 3; a++))
-do
-    echo $a
-done
-# => 1
-# => 2
-# => 3
-```
+I want to run this on more than one file, so I'll save the commands in a plain text file called `count-oxygen.sh`. You can use [Vim](../vim/vi.md) to make it.
 
-- They can also be used to act on files. This will run the command `cat` on file1 and file2.
+```{code-block} bash
+:caption: `count-oxygen.sh`
 
-```bash
-for Variable in file1 file2
-do
-    cat "$Variable"
-done
-```
-
-- or the output from a command, this will `cat` the output from `ls`.
-
-```bash
-for Output in $(ls)
-do
-    cat "$Output"
-done
-```
-
-- can also accept patterns, like this to `cat` all the Markdown files in current directory
-
-```bash
-for Output in ./*.markdown
-do
-    cat "$Output"
-done
-```
-
-### Example: `while` Loops
-
-```bash
-while [ true ]
-do
-    echo "loop body here..."
-    break
-done
-# => loop body here...
-```
-
-## Functions
-
-- You can also define functions
-
-```bash
-# Definition:
-function foo ()
-{
-    echo "Arguments work just like script arguments: $@"
-    echo "And: $1 $2..."
-    echo "This is a function"
-    returnValue=0    # Variable values can be returned
-    return $returnValue
-}
-# Call the function `foo` with two arguments, arg1 and arg2:
-foo arg1 arg2
-# => Arguments work just like script arguments: arg1 arg2
-# => And: arg1 arg2...
-# => This is a function
-```
-
-- More than 9 arguments are also possible by using braces, e.g. `${10}, ${11}, ...` or simply
-
-```bash
-bar ()
-{
-    echo "Another way to declare functions!"
-    return 0
-}
-```
-
-- Call the function `bar` with no arguments:
-
-```bash
-bar # => Another way to declare functions!
-```
-
-- Calling your function
-
-```bash
-foo "My name is" $Name
-```
-
-## Adding Choices (Options) to Script with `case` Statements
-
-- Simplify complex conditionals options for multiple different choices
-- Using the `case` statement instead of nested `if` statements will help your scripts to be readable and easier to maintain
-  
-```bash
-# General format starts with keyword, case, followed by some, EXPRESSION, i.e. string/variable
-case EXPRESSION in
-
-    PATTERN_1)  # some pattern terminated by, ')'
-        STATEMENTS # if EXPRESSION == PATTERN_1 do this
-    ;; # end 
-
-     PATTERN_2) # different pattern terminated by, ')'
-        STATEMENTS # if EXPRESSION == PATTERN_2 do this
-    ;; #end
-
-    PATTERN_N) # another pattern
-        STATEMENTS 
-    ;; #end
-
-    *) # default patter
-        STATEMENTS # usually "Usage:"
-    ;; # end
-esac # Ends with esac keyword (case backwards)
-```
-
-*Example: Script Checking File Formats in Current Directory*
-
-- Use `vi` to make a new script called, `fileformat.sh`
-- Copy the following lines to the new script using Insert Mode
-- Save the file with `:wq`
-- Run script by typing `bash fileformat.sh` in the terminal
-  
-```bash
 #!/bin/bash
-
-# For each item in stdout of, ls, command
-for file in $(ls); do
-    Extension=${file##*.} # Assign to variable, Extension
-    case "$Extension" in
-    sh) 
-        echo "Shell script: $file"
-    ;;
-    md) 
-        echo "A markdown file: $file"
-    ;;
-    png) 
-        echo "PNG image file: $file"
-    ;;
-    txt) 
-        echo "A text file: $file"
-    ;;
-    zip) 
-        echo "An archive: $file"
-    ;;
-    conf) 
-        echo "A configuration file: $file"
-    ;;
-    py) 
-        echo "A Python script: $file"
-    ;;
-    *) 
-        echo "Unknown file type: $file"
-    ;;
-    esac
+for file in "$@"; do
+    if [[ ! -f "$file" || ! -r "$file" ]]; then
+        echo "Can't read $file" >&2
+        continue
+    fi
+    count=$(grep -c '^O ' "$file")
+    echo "$file has $count oxygen atoms"
 done
 ```
+
+- The first line tells the computer which program to use when I run the file directly.
+- `"$@"` gives me all the filenames I passed to the script, keeping each one separate.
+- The [`for` loop](bash-loops.md) runs once for each file. The `if` statement skips anything that isn't a readable file.
+
+From the folder containing the script and `ala.xyz`, try the first example. The second one is for when you have a bunch of files in the same format.
+
+```bash
+bash count-oxygen.sh ala.xyz
+bash count-oxygen.sh *.xyz
+```
+
+This little script assumes I gave it XYZ files with the element at the beginning of each line, like the one in Quickstart. If I hand it the output from a simulation with 500 structures, it'll count every matching line in the whole file!
+
+:::{dropdown} Redirect commands to a file with `EOF`
+
+Sometimes in my notes you'll see me make a whole file from the command line. This is called a *here document*. Here's a shorter example that writes a new script called `hello.sh`. Check the name first because `>` will overwrite an existing file.
+
+```bash
+cat > hello.sh <<'EOF'
+#!/bin/bash
+echo "Hello $USER"
+EOF
+bash hello.sh
+```
+
+Bash keeps reading until I type `EOF` by itself at the beginning of a line. Quoting the first `'EOF'` keeps `$USER` in the file so it gets expanded when I **run** the script. Without those quotes, Bash substitutes my username when I **make** the file.
+:::
+
+:::{dropdown} Can I do the same thing with a Python script?
+
+Yup! Here's my little test for figuring out where `stdin`, `stdout` and `stderr` go. Try this in an empty folder if you have [Python](../../00-quickstart/04PythonConda.md) installed.
+
+```bash
+cat > hello.py <<'EOF'
+import sys
+
+print("Hello from stdout")
+print("Hello from stderr", file=sys.stderr)
+for line in sys.stdin:
+    print(line, end="")
+EOF
+
+echo "Here's my input" > input.in
+python3 hello.py < input.in > output.out 2> error.err
+cat output.out
+cat error.err
+```
+
+I see `Hello from stdout` and my input in `output.out`. The only line in `error.err` is `Hello from stderr`. I didn't actually have an error!!
+
+What if I don't want to make `input.in`? I can pipe the output of `echo` into Python. In Bash you might also see this written using *process substitution*, `<(...)`.
+
+```bash
+echo "Here's my input" | python3 hello.py
+python3 hello.py < <(echo "Here's my input")
+```
+
+Two `<` signs with a space in between?? The first one redirects input. Bash lets me read the output of the command inside `<(...)` just like a file. Try `echo <(echo "Hello")` to see what that filename looks like.
+:::
+
+## help.... I'm stuck
+
+| What I see | How I get out |
+| --- | --- |
+| A `>` prompt after I forgot to close a quote | `Ctrl+C` cancels the unfinished command. |
+| A long file in `less` or a manual page | `q` |
+| `-- INSERT --` in Vim | `Esc`, then `:wq` and Enter to save and quit. `:q!` discards unsaved edits. |
+| A command still running in the foreground | `Ctrl+C` asks it to stop. |
+| The supercomputer's prompt | `exit` leaves my SSH session. |
+
+Logging out doesn't cancel a batch job I submitted with `sbatch`. Check [`squeue`](../commands/squeue.md) and [`scancel`](../commands/scancel.md) for those!
+
+**More notes** · [Loops](bash-loops.md) · [Functions](bash-functions.md) · [My Bash configuration](bash-startup.md) · [Commands](../commands/toc.md)

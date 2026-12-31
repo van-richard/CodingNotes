@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="628" viewBox="0 0 840 628" role="img" aria-labelledby="title desc">
+  <title id="title">One folder, three nodes</title>
+  <desc id="desc">SSH connects the laptop to one of two login nodes. The Slurm scheduler assigns the job to compute07. All three nodes can access my_project over the cluster network. The local disk on compute07 is separate.</desc>
+  <style>
+    text { font: 23px Arial, Helvetica, sans-serif; fill: #152e47; text-anchor: middle }
+    .heading { font-weight: bold; font-size: 32px; text-anchor: start }
+    .label { font-size: 26px; font-weight: bold }
+    .code { font: bold 23px "DejaVu Sans Mono", monospace }
+    .teal { fill: #006961 }
+    .bus { stroke: #08766f; stroke-width: 5; fill: none }
+    .icon { stroke: #152e47; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+  </style>
+  <defs>
+    <g id="server" class="icon">
+      <rect width="47" height="30" rx="5" fill="white"/>
+      <circle cx="11" cy="15" r="4" stroke="none" fill="#08766f"/>
+      <path d="M23 11H37M23 19H37"/>
+    </g>
+    <g id="plug" fill="#fff" stroke="#08766f" stroke-width="4"><circle r="6"/></g>
+  </defs>
+  <rect width="840" height="628" rx="18" fill="#f6f9fc"/>
+  <text x="26" y="45" class="heading">One folder, three nodes</text>
+
+  <!-- The laptop reaches a login node over SSH. -->
+  <g class="icon" transform="translate(32 109)">
+    <rect x="7" y="0" width="114" height="78" rx="7" fill="#d3e5ed"/>
+    <rect x="16" y="9" width="96" height="60" rx="2" fill="#152e47"/>
+    <path d="M29 24l10 9-10 9m18 0h15" stroke="#80e4cf" stroke-width="4" fill="none"/>
+    <path d="M7 78h114l11 13H-4Z" fill="#91dacf"/>
+  </g>
+  <text class="label" x="96" y="239">My laptop</text>
+  <path class="bus" d="M172 157H254m-12-10 12 10-12 10"/>
+  <text class="code teal" x="212" y="139">ssh</text>
+
+  <rect x="265" y="77" width="218" height="175" rx="14" fill="#e0edf6"/>
+  <text x="374" y="115" class="label">Login nodes</text>
+  <use xlink:href="#server" x="287" y="137"/>
+  <use xlink:href="#server" x="287" y="194"/>
+  <text class="code" x="402" y="160">login01</text>
+  <text class="code" x="402" y="217">login02</text>
+  <path class="bus" d="M489 157H600m-12-10 12 10-12 10"/>
+  <text class="code teal" x="545" y="139">sbatch</text>
+
+  <rect x="610" y="77" width="207" height="175" rx="14" fill="#ffedca"/>
+  <text class="label" x="714" y="115">Slurm</text>
+  <rect x="636" y="140" width="144" height="48" rx="5" fill="#e1b975"/>
+  <rect x="642" y="134" width="144" height="48" rx="5" fill="#ffe4ac" stroke="#ae671e"/>
+  <rect x="648" y="128" width="144" height="48" rx="5" fill="white" stroke="#854406" stroke-width="2"/>
+  <text x="720" y="160" class="code" style="fill:#854406">12345</text>
+  <text x="714" y="227">Picks a node</text>
+
+  <path class="bus" d="M374 252V296M714 252V296M210 350V395M627 350V395"/>
+  <g>
+    <use xlink:href="#plug" x="374" y="252"/>
+    <use xlink:href="#plug" x="714" y="252"/>
+  </g>
+  <rect x="24" y="296" width="792" height="54" rx="11" fill="#152e47"/>
+  <path d="M53 323H242M598 323H787" stroke="#78d9c9" stroke-width="3" stroke-dasharray="8 6"/>
+  <text class="label" x="420" y="332" style="fill:white">Cluster network</text>
+
+  <!-- Shared files and local files have different lifetimes and visibility. -->
+  <rect x="24" y="395" width="372" height="210" rx="14" fill="#d0eee7"/>
+  <text class="label" x="210" y="435">Shared storage</text>
+  <path d="M61 490v-32h25l9 8h32v24Z" fill="#fff" stroke="#006961" stroke-width="3" stroke-linejoin="round"/>
+  <text class="code teal" x="244" y="486">my_project/</text>
+  <path d="M90 497v82h70m-70-33h70m-70-33h70" stroke="#006961" stroke-width="3" fill="none"/>
+  <text x="248" y="521" class="code">ala.xyz</text>
+  <text x="248" y="554" class="code">job.slurm</text>
+  <text x="248" y="587" class="code">12345.out</text>
+  <rect x="438" y="395" width="378" height="210" rx="14" fill="#e0edf6"/>
+  <text class="label" x="627" y="435">Compute node</text>
+  <use xlink:href="#server" x="527" y="456"/>
+  <text class="code" x="663" y="479">compute07</text>
+  <text x="627" y="521">Runs job 12345</text>
+  <rect x="465" y="544" width="324" height="44" rx="9" fill="#fff"/>
+  <text x="627" y="574">Local disk on this node</text>
+  <use xlink:href="#plug" x="210" y="395"/>
+  <use xlink:href="#plug" x="627" y="395"/>
+</svg>

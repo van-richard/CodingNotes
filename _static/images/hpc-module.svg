@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" role="img" aria-labelledby="title desc">
+  <title id="title">Which gcc am I using?</title>
+  <desc id="desc">Bash searches PATH from left to right. Before loading the module it finds /usr/bin/gcc. Loading gcc/12.2 adds /apps/gcc/12.2/bin at the front, so Bash finds /apps/gcc/12.2/bin/gcc first.</desc>
+  <style>
+    text { font-family: "Fira Sans", "Segoe UI", Arial, sans-serif; fill: #152e46; }
+    .heading { font-size: 34px; font-weight: bold; }
+    .note { font-size: 24px; fill: #3b5268; }
+    .label { font-size: 26px; font-weight: bold; }
+    .dir, .cmd, .output { font-family: "Fira Mono", "DejaVu Sans Mono", monospace; font-size: 24px; }
+    .dir, .cmd { text-anchor: middle; }
+    .cmd { fill: #f6f9fc; font-weight: bold; }
+    .new { fill: #065e58; font-weight: bold; }
+    .old { fill: #804501; font-weight: bold; }
+    .arrow { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; stroke: #49657e; }
+  </style>
+
+  <rect width="820" height="520" rx="20" fill="#f6f9fc"/>
+  <text x="30" y="48" class="heading">Which gcc am I using?</text>
+  <text x="30" y="84" class="note">Bash searches PATH from left to right. First match wins!</text>
+
+  <rect x="20" y="105" width="780" height="150" rx="16" fill="#fff"/>
+  <text x="42" y="162" class="label">Before</text>
+  <rect x="404" y="126" width="190" height="56" rx="10" fill="#ffedca" stroke="#ad620c" stroke-width="2"/>
+  <text x="499" y="163" class="dir old">/usr/bin</text>
+  <path d="M606 154h32m-10-9 10 9-10 9" class="arrow"/>
+  <rect x="650" y="126" width="128" height="56" rx="10" fill="#e5edf4"/>
+  <text x="714" y="163" class="dir">/bin</text>
+  <text x="42" y="227" class="output">command -v gcc</text>
+  <path d="M271 218h48m-10-9 10 9-10 9" class="arrow"/>
+  <text x="338" y="227" class="output old">/usr/bin/gcc</text>
+
+  <rect x="242" y="271" width="336" height="52" rx="10" fill="#152e46"/>
+  <text x="410" y="305" class="cmd">module load gcc/12.2</text>
+  <path d="M230 297h-57v39m-9-10 9 10 9-10" class="arrow"/>
+
+  <rect x="20" y="342" width="780" height="158" rx="16" fill="#fff"/>
+  <rect x="42" y="366" width="308" height="56" rx="10" fill="#daf3ee" stroke="#06776f" stroke-width="2"/>
+  <text x="196" y="403" class="dir new">/apps/gcc/12.2/bin</text>
+  <path d="M360 394h32m-10-9 10 9-10 9" class="arrow"/>
+  <rect x="404" y="366" width="190" height="56" rx="10" fill="#e5edf4"/>
+  <text x="499" y="403" class="dir">/usr/bin</text>
+  <path d="M606 394h32m-10-9 10 9-10 9" class="arrow"/>
+  <rect x="650" y="366" width="128" height="56" rx="10" fill="#e5edf4"/>
+  <text x="714" y="403" class="dir">/bin</text>
+  <text x="42" y="469" class="output">command -v gcc</text>
+  <path d="M271 460h48m-10-9 10 9-10 9" class="arrow"/>
+  <text x="338" y="469" class="output new">/apps/gcc/12.2/bin/gcc</text>
+</svg>

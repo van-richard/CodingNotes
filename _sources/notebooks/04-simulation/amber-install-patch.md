@@ -21,7 +21,7 @@ Using Amber22 and AmberTools23 on Pete.
 1. Create a `torchmd-net` conda environment, and load modules.
 
 ```bash
-conda create -f torchmd-net.yml
+conda env create -f torchmd-net.yml
 conda activate torchmd-net
 
 module load intel/2021.2.0
@@ -30,23 +30,28 @@ export MKLROOT=/opt/intel/oneapi/mkl/2021.2.0
 export LD_PRELOAD=$MKLROOT/lib/intel64/libmkl_core.so:$MKLROOT/lib/intel64/libmkl_sequential.so
 ```
 
-2. Clone repository to `Programs/` and change branch to torchnet-ext
+2. Clone the `tensornet-ext` branch of [TorchMD-Net](https://github.com/panxl/torchmd-net/tree/tensornet-ext) to `~/Programs/`
 
 ```bash
-git clone 
+cd ~/Programs
+git clone --branch tensornet-ext https://github.com/panxl/torchmd-net.git
 cd torchmd-net
 pip install .
 ```
-3. Clone [](https://github.com/panxl/qmhub) and [](https://github.com/andysim/helpme) to `Programs/`. We'll compile qmhub first.
+
+3. Clone [QMHub](https://github.com/panxl/qmhub) and [helpme](https://github.com/andysim/helpme) to `~/Programs/`. We'll compile qmhub first.
 
 ```bash
-git clone
-git clone
+cd ~/Programs
+git clone https://github.com/panxl/qmhub.git
+git clone https://github.com/andysim/helpme.git
 
 cd qmhub
 pip install .
 
 cd ../helpme
+mkdir -p build
+cd build
 CXX=icpc PKG_CONFIG_PATH=~/miniforge3/lib/pkgconfig cmake .. -DFFTW_INCLUDES=$MKLROOT/include/fftw -DFFTW_LIBRARIES=$MKLROOT/lib/intel64
 make helpmelib
 ```

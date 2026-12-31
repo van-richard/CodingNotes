@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.1.5. Transfer Data &#8212; CodingNotes</title>
+    <title>3.5.5. Transfer Data &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/ssh-copy';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/ssh-copy.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.1.6. Permission denied (Identify file)" href="ssh-identity.html" />
-    <link rel="prev" title="3.1.4. Configuration File" href="ssh-config.html" />
+    <link rel="next" title="3.5.6. SSH keys (optional)" href="ssh-autologin.html" />
+    <link rel="prev" title="3.5.4. SSH configuration file" href="ssh-config.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.1.4. Configuration File</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="ssh.html">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -501,9 +498,9 @@
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
     
-    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
+    <li class="breadcrumb-item"><a href="ssh.html" class="nav-link"><span class="section-number">3.5. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.1.5. </span>Transfer Data</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.5.5. </span>Transfer Data</span></li>
   </ul>
 </nav>
 </div>
@@ -521,80 +518,141 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="transfer-data">
-<h1><span class="section-number">3.1.5. </span>Transfer Data<a class="headerlink" href="#transfer-data" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p>Upload, Download, &amp; Extras</p></li>
-</ul>
+<h1><span class="section-number">3.5.5. </span>Transfer Data<a class="headerlink" href="#transfer-data" title="Link to this heading">#</a></h1>
 <section id="transferring-files-folders-remotely">
-<h2><span class="section-number">3.1.5.1. </span>Transferring Files/Folders Remotely<a class="headerlink" href="#transferring-files-folders-remotely" title="Link to this heading">#</a></h2>
-<p>Previously, we learned the linux commmands, <code class="docutils literal notranslate"><span class="pre">cp</span></code> and <code class="docutils literal notranslate"><span class="pre">mv</span></code>, to manage files locally in the <code class="docutils literal notranslate"><span class="pre">terminal</span></code>.</p>
-<p>To copy files through <code class="docutils literal notranslate"><span class="pre">ssh</span></code>, we need to use one of two commands:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rsync</span></code> remote (and local) copy</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">scp</span></code> - secure copy</p></li>
-</ol>
-<p>The format for them are:</p>
+<h2><span class="section-number">3.5.5.1. </span>Transferring Files/Folders Remotely<a class="headerlink" href="#transferring-files-folders-remotely" title="Link to this heading">#</a></h2>
+<p>Remember <a class="reference internal" href="../01-commandline/commands/cp.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">cp</span></code></span></a>? The original file (source) goes first, followed by the destination (where I want the copy). Same order with <a class="reference internal" href="../01-commandline/commands/scp.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">scp</span></code></span></a> and <a class="reference internal" href="../01-commandline/commands/rsync.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rsync</span></code></span></a>!</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/hpc-transfer.svg"><img alt="Upload ala.xyz and job.slurm from my laptop to my_project on the cluster. After the job finishes, download 12345.out to my laptop as ala-12345.out." src="../../_images/hpc-transfer.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.3 </span><span class="caption-text">I type <strong>both</strong> commands on my laptop. The <code class="docutils literal notranslate"><span class="pre">:</span></code> goes after the name of the remote computer. Watch which side it’s on when I copy the results back!!</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="upload-the-two-files">
+<h2><span class="section-number">3.5.5.2. </span>Upload the two files<a class="headerlink" href="#upload-the-two-files" title="Link to this heading">#</a></h2>
+<p>Here’s the <a class="reference download internal" download="" href="../../_downloads/5f0b757d01aba129e1744cca3047f403/ala.xyz"><code class="xref download docutils literal notranslate"><span class="pre">ala.xyz</span></code></a> file from Quickstart and the five-minute <a class="reference download internal" download="" href="../../_downloads/ace7d239cea838322f34313b02ecd532/job.slurm"><code class="xref download docutils literal notranslate"><span class="pre">job.slurm</span></code></a> script we edited in <a class="reference internal" href="../01-commandline/vim/vi.html"><span class="std std-doc">Vim</span></a>.</p>
+<p>On <strong>your laptop</strong>, open a <a class="reference internal" href="../01-commandline/toc.html"><span class="std std-doc">terminal in the folder with both files</span></a>. If you’re already logged into the cluster, open another local tab. Check the filenames first.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
+ls<span class="w"> </span>-l<span class="w"> </span>ala.xyz<span class="w"> </span>job.slurm
+</pre></div>
+</div>
+<p>I’m using <a class="reference internal" href="ssh-config.html"><span class="std std-doc">my SSH shortcuts</span></a> below. If you skipped that part, replace the nickname with your <a class="reference internal" href="ssh-login.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">username&#64;hostname</span></code></span></a> everywhere, including before the <code class="docutils literal notranslate"><span class="pre">:</span></code>.</p>
+<p>For this example, I’m assuming I can run this little job in a shared folder under my home directory on the cluster. Check <strong>where your center wants you to run jobs</strong> first. If it’s somewhere else, use that full path instead, e.g., <code class="docutils literal notranslate"><span class="pre">/path/to/my_project</span></code>.</p>
+<p>Run these one at a time. The first command makes a folder on the cluster, then returns me to my laptop. If <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> says the folder already exists, check what’s in it before copying anything!! <code class="docutils literal notranslate"><span class="pre">scp</span></code> can overwrite files.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-0">
-rsync</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>/path/to/source/<span class="w"> </span>/path/to/destination
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="sooner" for="sd-tab-item-0">
+OSCER/Sooner</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ou<span class="w"> </span>mkdir<span class="w"> </span>my_project
 </pre></div>
 </div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>ala.xyz<span class="w"> </span>job.slurm<span class="w"> </span>ou:my_project/
+</pre></div>
+</div>
+<p>For large transfers, check OSCER’s <a class="reference external" href="https://www.ou.edu/oscer/using-the-cluster/login-nodes">data mover instructions</a>.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-1">
-scp</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>/path/to/source<span class="w"> </span>/path/to/destination/
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="pete" for="sd-tab-item-1">
+Pete</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>osu<span class="w"> </span>mkdir<span class="w"> </span>my_project
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>ala.xyz<span class="w"> </span>job.slurm<span class="w"> </span>osu:my_project/
+</pre></div>
+</div>
+<p>For large transfers, see the Globus instructions in the <a class="reference external" href="https://hpcc.okstate.edu/pete-tutorial">Pete tutorial</a>.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="brandeis" for="sd-tab-item-2">
+Brandeis HPCC</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>hpcc<span class="w"> </span>mkdir<span class="w"> </span>my_project
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>ala.xyz<span class="w"> </span>job.slurm<span class="w"> </span>hpcc:my_project/
 </pre></div>
 </div>
 </div>
 </div>
-<p>Both require a <code class="docutils literal notranslate"><span class="pre">source</span></code> (original file) as the first option, followed by the <code class="docutils literal notranslate"><span class="pre">destination</span></code> (where you want the copy). This is similar to the syntax of <code class="docutils literal notranslate"><span class="pre">cp</span></code> and <code class="docutils literal notranslate"><span class="pre">mv</span></code>. The biggest difference is that you will need to include your HPC account:</p>
-<p><strong>Example</strong> If you’re copying a local file, to Oscer, it would be:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>/path/to/local/source<span class="w"> </span>username@schooner.oscer.ou.edu:/path/to/destination
-</pre></div>
-</div>
-<p>Copying the local file to Oscer with <code class="docutils literal notranslate"><span class="pre">scp</span></code> needs <code class="docutils literal notranslate"><span class="pre">username&#64;hostname:</span></code> followed by the absolute path to the <code class="docutils literal notranslate"><span class="pre">destination</span></code>. <strong>Note the <code class="docutils literal notranslate"><span class="pre">:</span></code></strong></p>
-<p>I recommend using <code class="docutils literal notranslate"><span class="pre">rsync</span></code> because this will check files sizes and modify timestamps of both files or folders. It will skip any further processing if they match. Additionally, if the destination file already exists, the transfer algorithm will make sure only differences between the files are sent over the wire.</p>
-<p>I won’t go further here, but you can find more information about <code class="docutils literal notranslate"><span class="pre">rsync</span></code> and <code class="docutils literal notranslate"><span class="pre">scp</span></code> later.</p>
-<hr class="docutils" />
-<p>One last thing about <code class="docutils literal notranslate"><span class="pre">ssh</span></code> is that, you can also run commands without going through the whole process of logging in.</p>
+<p>The second command copies <strong>both files</strong> into that folder. For example, <code class="docutils literal notranslate"><span class="pre">hpcc:my_project/</span></code> means <code class="docutils literal notranslate"><span class="pre">~/my_project/</span></code> on Brandeis HPCC. Leaving the path blank (<code class="docutils literal notranslate"><span class="pre">hpcc:</span></code>) copies the files into my remote home directory.</p>
+<figure class="qs-video cli-video hpc-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../_static/videos/hpc-ssh.mp4" type="video/mp4">
+    <a href="../../_static/videos/hpc-ssh.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>Simulated cluster session with the login prompts left out. I check my shortcut with <code>ssh -G hpcc</code>, copy both files to the folder I just made, then log in and check with <code>ls</code>. Watch the prompt change from <code>laptop</code> to <code>login01</code> and back when I type <code>exit</code>.</figcaption>
+</figure>
 </section>
 <section id="command-execution-with-ssh">
-<h2><span class="section-number">3.1.5.2. </span>Command Execution with <code class="docutils literal notranslate"><span class="pre">ssh</span></code><a class="headerlink" href="#command-execution-with-ssh" title="Link to this heading">#</a></h2>
-<p>What if the only thing you need to do over the SSH connection is execute a single quick command? You might not want to take the separate actions of connecting and authenticating, running the command, and then disconnecting. The <code class="docutils literal notranslate"><span class="pre">ssh</span></code> command allows us to execute command on remote machine without logging into that machine. Here is the general notation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>van@pete.hpc.okstate.edu<span class="w"> </span><span class="o">[</span>COMMAND<span class="o">]</span>
+<h2><span class="section-number">3.5.5.3. </span>Command Execution with <code class="docutils literal notranslate"><span class="pre">ssh</span></code><a class="headerlink" href="#command-execution-with-ssh" title="Link to this heading">#</a></h2>
+<p>Did my files make it there?? I could log in, type <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/my_project</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code>, then <code class="docutils literal notranslate"><span class="pre">exit</span></code>. Or I could do the whole thing from my laptop in one line.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="sooner" for="sd-tab-item-3">
+OSCER/Sooner</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>ou<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>my_project/
 </pre></div>
 </div>
-<p>Where <code class="docutils literal notranslate"><span class="pre">[COMMAND]</span></code> is some <code class="docutils literal notranslate"><span class="pre">bash</span></code> commands.</p>
-<p>Here is an example of making a new directory, <code class="docutils literal notranslate"><span class="pre">test</span></code>, without logging in:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>van@pete.hpc.okstate.edu<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nb">test</span>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="pete" for="sd-tab-item-4">
+Pete</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>osu<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>my_project/
 </pre></div>
 </div>
-<p>Log into the supercomputer, and list the contents of your home directory. You should see that you have a new <code class="docutils literal notranslate"><span class="pre">test/</span></code> directory.</p>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="brandeis" for="sd-tab-item-5">
+Brandeis HPCC</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>hpcc<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>my_project/
+</pre></div>
+</div>
+</div>
+</div>
+<p>I still have to authenticate. Once <code class="docutils literal notranslate"><span class="pre">ls</span></code> is done, I’m back at the prompt on my laptop. If I see <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code> and <code class="docutils literal notranslate"><span class="pre">job.slurm</span></code>, I’m ready to <a class="reference internal" href="slurm.html"><span class="std std-doc">submit my job</span></a>!</p>
+</section>
+<section id="download-the-results">
+<span id="hpc-download-results"></span><h2><span class="section-number">3.5.5.4. </span>Download the results<a class="headerlink" href="#download-the-results" title="Link to this heading">#</a></h2>
+<p>Come back to this part <strong>after the job finishes</strong>. Open a local terminal tab <strong>on your laptop</strong>. Say Slurm gave me job number <code class="docutils literal notranslate"><span class="pre">12345</span></code> and I have a file called <code class="docutils literal notranslate"><span class="pre">12345.out</span></code> in <code class="docutils literal notranslate"><span class="pre">my_project</span></code>. Use your own job number and pick a new filename on your laptop.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="sooner" for="sd-tab-item-6">
+OSCER/Sooner</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>ou:my_project/12345.out<span class="w"> </span>ala-12345.out
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="pete" for="sd-tab-item-7">
+Pete</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>osu:my_project/12345.out<span class="w"> </span>ala-12345.out
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="brandeis" for="sd-tab-item-8">
+Brandeis HPCC</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scp<span class="w"> </span>hpcc:my_project/12345.out<span class="w"> </span>ala-12345.out
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now I can type <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">ala-12345.out</span></code> on my laptop. The file on the cluster is still called <code class="docutils literal notranslate"><span class="pre">12345.out</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What if I have a whole folder of results?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">I usually use <code class="docutils literal notranslate"><span class="pre">rsync</span></code> for folders I copy over and over again. Say I want everything under <code class="docutils literal notranslate"><span class="pre">my_project/</span></code> on Brandeis HPCC. On my laptop I’d preview the transfer first.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-avni<span class="w"> </span>hpcc:my_project/<span class="w"> </span>results/
+</pre></div>
+</div>
+<p class="sd-card-text">Replace <code class="docutils literal notranslate"><span class="pre">hpcc</span></code> with <code class="docutils literal notranslate"><span class="pre">ou</span></code> or <code class="docutils literal notranslate"><span class="pre">osu</span></code> for the other clusters. The trailing slash on <code class="docutils literal notranslate"><span class="pre">my_project/</span></code> tells <code class="docutils literal notranslate"><span class="pre">rsync</span></code> to copy the <em>contents</em> into <code class="docutils literal notranslate"><span class="pre">results/</span></code>. The <code class="docutils literal notranslate"><span class="pre">n</span></code> means dry run. Nothing’s been copied yet!</p>
+<p class="sd-card-text">If the list looks right, remove the <code class="docutils literal notranslate"><span class="pre">n</span></code> and run <code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">-avi</span> <span class="pre">hpcc:my_project/</span> <span class="pre">results/</span></code>. This can overwrite local files. By default, <code class="docutils literal notranslate"><span class="pre">rsync</span></code> skips files whose sizes and modification times match.</p>
+</div>
+</details><p><strong>More notes</strong> · <a class="reference internal" href="ssh-config.html"><span class="std std-doc">SSH shortcuts</span></a> · <a class="reference internal" href="../01-commandline/commands/scp.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">scp</span></code></span></a> · <a class="reference internal" href="../01-commandline/commands/rsync.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">rsync</span></code></span></a> · <a class="reference internal" href="slurm.html"><span class="std std-doc">Slurm</span></a></p>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -611,15 +669,15 @@ scp</label><div class="sd-tab-content docutils">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3.1.4. </span>Configuration File</p>
+        <p class="prev-next-title"><span class="section-number">3.5.4. </span>SSH configuration file</p>
       </div>
     </a>
     <a class="right-next"
-       href="ssh-identity.html"
+       href="ssh-autologin.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.1.6. </span>Permission denied (Identify file)</p>
+        <p class="prev-next-title"><span class="section-number">3.5.6. </span>SSH keys (optional)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -635,13 +693,17 @@ scp</label><div class="sd-tab-content docutils">
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transferring-files-folders-remotely">3.1.5.1. Transferring Files/Folders Remotely</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-execution-with-ssh">3.1.5.2. Command Execution with <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transferring-files-folders-remotely">3.5.5.1. Transferring Files/Folders Remotely</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upload-the-two-files">3.5.5.2. Upload the two files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-execution-with-ssh">3.5.5.3. Command Execution with <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-results">3.5.5.4. Download the results</a></li>
 </ul>
   </nav></div>
 

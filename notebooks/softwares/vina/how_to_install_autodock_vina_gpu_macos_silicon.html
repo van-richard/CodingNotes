@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>6.7. How to install AutoDock-GPU on Apple silicon &#8212; CodingNotes</title>
+    <title>6.3. How to install AutoDock-GPU on Apple silicon &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,23 +47,20 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="prev" title="6.6. GNU Parallel" href="../gnu-parallel.html" />
+    <link rel="next" title="6.4. Apptainer" href="../apptainer/apptainer.html" />
+    <link rel="prev" title="6.2. Switching GCC versions on Linux" href="../linux-compilers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -173,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -350,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -440,36 +437,40 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../04-simulation/amber.html">6.1. Compile Notes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-cmake.html">6.1.1. run_cmake (sander only)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpme.html">6.1.2. Installing helpme</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpmelib.html">6.1.3. Compile <code class="docutils literal notranslate"><span class="pre">helpmelib</span></code> executable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-patch.html">6.1.4. Compiling Amber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub.html">6.1.5. Install QMHub</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.6. QMHub AmberTools 23 Patch Summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.7. <code class="docutils literal notranslate"><span class="pre">qmhub_at26.patch</span></code> summary and AT23 comparison</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.8. SQM and SINR AmberTools 26 patch summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-torchmdnet.html">6.1.9. TorchMDnet-ext Environment (CPU)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../04-simulation/amber.html">6.1. Amber</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-patch.html">6.1.1. Amber22 + QMHub on Pete (partial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-cmake.html">6.1.2. Sander26 + PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub.html">6.1.3. QMHub (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpme.html">6.1.4. helpme (Conda)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-helpmelib.html">6.1.5. helpmelib (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-torchmdnet.html">6.1.6. TorchMD-Net (CUDA 12.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.7. QMHub (AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.8. QMHub (AT26 vs. AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.9. SQM + SINR (AT26)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../apptainer/apptainer.html">6.2. apptainer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-build.html">6.2.1. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-run.html">6.2.2. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-shell.html">6.2.3. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-instance.html">6.2.4. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">instance</span> <span class="pre">start</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../linux-compilers.html">6.2. Linux compilers</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">6.3. AutoDock-GPU</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../apptainer/apptainer.html">6.4. Apptainer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-build.html">6.4.3. Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-run.html">6.4.4. Run &amp; exec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-shell.html">6.4.5. Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-bind-mount.html">6.4.6. Bind mounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-squashfs.html">6.4.7. SquashFS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apptainer/app-instance.html">6.4.8. Instances</a></li>
 </ul>
 </details></li>
-
-<li class="toctree-l1 has-children"><a class="reference internal" href="../chimerax/chimera.html">6.4. ChimeraX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-spin.html">6.4.1. Spin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-rock.html">6.4.2. Rocking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-fade.html">6.4.3. Fading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-morph.html">6.4.4. Morphing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chimerax/chimera.html">6.5. ChimeraX</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-cli-overview.html">6.5.2. Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-img-save.html">6.5.3. Saving images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-spin.html">6.5.4. Spin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-rock.html">6.5.5. Rock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-fade.html">6.5.6. Fade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chimerax/chimera-mov-morph.html">6.5.7. Morph</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../ffmpeg.html">6.5. <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>: Movies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../gnu-parallel.html">6.6. GNU Parallel</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">6.7. How to install AutoDock-GPU on Apple silicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ffmpeg.html">6.6. FFmpeg</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gnu-parallel.html">6.7. GNU Parallel</a></li>
 </ul>
 </div>
 </nav></div>
@@ -513,7 +514,7 @@
     
     <li class="breadcrumb-item"><a href="../../morenotes.html" class="nav-link"><span class="section-number">6. </span>More Notes !!</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">6.7. </span>How to install AutoDock-GPU on Apple silicon</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">6.3. </span>How to install AutoDock-GPU on Apple silicon</span></li>
   </ul>
 </nav>
 </div>
@@ -531,196 +532,149 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="how-to-install-autodock-gpu-on-apple-silicon">
-<h1><span class="section-number">6.7. </span>How to install AutoDock-GPU on Apple silicon<a class="headerlink" href="#how-to-install-autodock-gpu-on-apple-silicon" title="Link to this heading">#</a></h1>
-<blockquote>
-<div><p><strong>Note:</strong> The binary used here is from the Scripps <strong>AutoDock-GPU</strong> release, not the separate AutoDock Vina codebase. This guide follows the working installation path for the Apple Silicon OpenCL/OpenMP binary:</p>
-<p><code class="docutils literal notranslate"><span class="pre">adgpu-v1.6_omp_macos_aarch64_ocl_128wi</span></code></p>
-</div></blockquote>
-<p>This guide assumes you are installing on an Apple Silicon Mac, such as an M1, M2, M3, or newer Mac. The example below was tested on an M2 Pro Mac.</p>
-<hr class="docutils" />
+<h1><span class="section-number">6.3. </span>How to install AutoDock-GPU on Apple silicon<a class="headerlink" href="#how-to-install-autodock-gpu-on-apple-silicon" title="Link to this heading">#</a></h1>
+<div class="highlight-bash notranslate" id="index-0"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vina_gpu
+vina_gpu<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Wait… why did I call it <code class="docutils literal notranslate"><span class="pre">vina_gpu</span></code>??</p>
+<p>That’s the shortcut I made on my M2 Pro Mac for <strong>AutoDock-GPU v1.6</strong>. I also have notes on <a class="reference internal" href="../../03-python/python-conda-autodockvina.html"><span class="std std-doc">AutoDock Vina</span></a>, which is a different program. Check what your shortcut points to before using my commands!!</p>
+<section id="example-run-command">
+<span id="more-autodock-run"></span><h2><span class="section-number">6.3.1. </span>Example run command<a class="headerlink" href="#example-run-command" title="Link to this heading">#</a></h2>
+<p>From the folder with my AutoDock grid maps and ligand, I’d use</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ffile<span class="w"> </span>receptor.maps.fld<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--lfile<span class="w"> </span>ligand.pdbqt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nrun<span class="w"> </span><span class="m">20</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><a class="reference external" href="https://github.com/forlilab/AutoDock-GPU#usage">Option</a></p></th>
+<th class="head"><p>What I give it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--ffile</span></code> or <code class="docutils literal notranslate"><span class="pre">-M</span></code></p></td>
+<td><p>The grid map descriptor (<code class="docutils literal notranslate"><span class="pre">.maps.fld</span></code>). Keep the map files it references with it!</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--lfile</span></code> or <code class="docutils literal notranslate"><span class="pre">-L</span></code></p></td>
+<td><p>My ligand in PDBQT format</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--nrun</span></code> or <code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
+<td><p>Number of docking runs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="install-homebrew-if-needed">
-<h2><span class="section-number">6.7.1. </span>1. Install Homebrew if needed<a class="headerlink" href="#install-homebrew-if-needed" title="Link to this heading">#</a></h2>
-<p>If Homebrew is not already installed, install it from the command line:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="k">)</span><span class="s2">&quot;</span>
-</pre></div>
-</div>
-<p>After installation, make sure Homebrew is available in your shell. On Apple Silicon Macs, Homebrew is usually installed under <code class="docutils literal notranslate"><span class="pre">/opt/homebrew</span></code>.</p>
-<p>You can test it with:</p>
+<h2><span class="section-number">6.3.2. </span>Install Homebrew if needed<a class="headerlink" href="#install-homebrew-if-needed" title="Link to this heading">#</a></h2>
+<p>Here’s what I used for the <strong>OpenCL/OpenMP</strong> build on Apple silicon. If <code class="docutils literal notranslate"><span class="pre">brew</span></code> is missing, follow the <a class="reference external" href="https://brew.sh/">Homebrew installation instructions</a> first.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>--version
+brew<span class="w"> </span>--prefix
 </pre></div>
 </div>
+<p>On my Mac the prefix is <code class="docutils literal notranslate"><span class="pre">/opt/homebrew</span></code>.</p>
 </section>
-<hr class="docutils" />
 <section id="install-the-required-openmp-runtime">
-<h2><span class="section-number">6.7.2. </span>2. Install the required OpenMP runtime<a class="headerlink" href="#install-the-required-openmp-runtime" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">omp_macos</span></code> AutoDock-GPU binary expects <code class="docutils literal notranslate"><span class="pre">libomp.dylib</span></code> to be available from Homebrew LLVM.</p>
-<p>Install LLVM with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>llvm
+<h2><span class="section-number">6.3.3. </span>Install the required OpenMP runtime<a class="headerlink" href="#install-the-required-openmp-runtime" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>llvm<span class="w"> </span>libomp
+ls<span class="w"> </span>-l<span class="w"> </span>/opt/homebrew/opt/llvm/lib/libomp.dylib
 </pre></div>
 </div>
-<p>Install OpenMP:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>libomp
-</pre></div>
-</div>
-<p>Verify that the OpenMP library exists:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>/opt/homebrew/opt/llvm/lib/libomp.dylib
-</pre></div>
-</div>
-<p>If this file exists, the required runtime dependency is installed.</p>
+<p>That last line checks the exact path my executable looked for. If the library is missing, see <a class="reference internal" href="#more-autodock-errors"><span class="std std-ref">Troubleshooting</span></a> below.</p>
 </section>
-<hr class="docutils" />
 <section id="download-the-apple-silicon-autodock-gpu-binary">
-<h2><span class="section-number">6.7.3. </span>3. Download the Apple Silicon AutoDock-GPU binary<a class="headerlink" href="#download-the-apple-silicon-autodock-gpu-binary" title="Link to this heading">#</a></h2>
-<p>Download the Apple Silicon OpenCL/OpenMP binary from the official
-<a class="reference external" href="https://github.com/ccsb-scripps/AutoDock-GPU/releases">AutoDock-GPU GitHub releases page</a>:</p>
+<h2><span class="section-number">6.3.4. </span>Download the Apple silicon AutoDock-GPU binary<a class="headerlink" href="#download-the-apple-silicon-autodock-gpu-binary" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/forlilab/AutoDock-GPU/releases/tag/v1.6">v1.6 release</a> has several downloads. Here’s the filename I keep forgetting…</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>adgpu-v1.6_omp_macos_aarch64_ocl_128wi
 </pre></div>
 </div>
-<p>For example, the downloaded file may initially be in:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$HOME</span>/Downloads/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+<p>I picked <code class="docutils literal notranslate"><span class="pre">aarch64</span></code> for Apple silicon and <code class="docutils literal notranslate"><span class="pre">omp_macos</span></code> for the OpenMP build. I’m assuming the file went to Downloads. Run the next few commands in the same terminal.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">binary</span><span class="o">=</span>adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Downloads/</span><span class="nv">$binary</span><span class="s2">&quot;</span>
 </pre></div>
 </div>
 </section>
-<hr class="docutils" />
 <section id="create-a-program-directory-for-autodock-gpu">
-<h2><span class="section-number">6.7.4. </span>4. Create a program directory for AutoDock-GPU<a class="headerlink" href="#create-a-program-directory-for-autodock-gpu" title="Link to this heading">#</a></h2>
-<p>Create a dedicated directory under <code class="docutils literal notranslate"><span class="pre">$HOME/Programs</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</span>/Programs/autodock
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</span>/Programs/bin
+<h2><span class="section-number">6.3.5. </span>Create a program directory for AutoDock-GPU<a class="headerlink" href="#create-a-program-directory-for-autodock-gpu" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/autodock&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin&quot;</span>
 </pre></div>
 </div>
 </section>
-<hr class="docutils" />
 <section id="move-the-downloaded-binary-into-place">
-<h2><span class="section-number">6.7.5. </span>5. Move the downloaded binary into place<a class="headerlink" href="#move-the-downloaded-binary-into-place" title="Link to this heading">#</a></h2>
-<p>Move the downloaded file into the AutoDock program directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mv<span class="w"> </span><span class="nv">$HOME</span>/Downloads/adgpu-v1.6_omp_macos_aarch64_ocl_128wi<span class="w"> </span><span class="se">\</span>
-<span class="w">   </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
+<h2><span class="section-number">6.3.6. </span>Move the downloaded binary into place<a class="headerlink" href="#move-the-downloaded-binary-into-place" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mv<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Downloads/</span><span class="nv">$binary</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/autodock/&quot;</span>
+chmod<span class="w"> </span>u+x<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/autodock/</span><span class="nv">$binary</span><span class="s2">&quot;</span>
 </pre></div>
 </div>
-<p>Make the binary executable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-</pre></div>
-</div>
-<p>Remove the macOS quarantine attribute if the file was downloaded through a browser:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xattr<span class="w"> </span>-d<span class="w"> </span>com.apple.quarantine<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
-</pre></div>
-</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-i</span></code> asks before overwriting an existing file. If I already have a copy, I check which one I’m keeping before going any further.</p>
 </section>
-<hr class="docutils" />
 <section id="create-a-convenient-command-line-symlink">
-<h2><span class="section-number">6.7.6. </span>6. Create a convenient command-line symlink<a class="headerlink" href="#create-a-convenient-command-line-symlink" title="Link to this heading">#</a></h2>
-<p>Go to your personal binary directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$HOME</span>/Programs/bin
+<h2><span class="section-number">6.3.7. </span>Create a convenient command-line symlink<a class="headerlink" href="#create-a-convenient-command-line-symlink" title="Link to this heading">#</a></h2>
+<p>Do I want to type that entire filename every time I run a calculation? Absolutely not.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;../autodock/</span><span class="nv">$binary</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin/vina_gpu&quot;</span>
+ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin/vina_gpu&quot;</span>
 </pre></div>
 </div>
-<p>Create a symbolic link named <code class="docutils literal notranslate"><span class="pre">vina_gpu</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ln<span class="w"> </span>-sf<span class="w"> </span>../autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi<span class="w"> </span>vina_gpu
-</pre></div>
-</div>
-<p>This allows you to run the AutoDock-GPU binary using the shorter command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu
-</pre></div>
-</div>
+<p>The relative path starts in <code class="docutils literal notranslate"><span class="pre">~/Programs/bin</span></code>, where the link lives. If <code class="docutils literal notranslate"><span class="pre">vina_gpu</span></code> already exists, check where it points before changing anything.</p>
 </section>
-<hr class="docutils" />
 <section id="add-home-programs-bin-to-your-path">
-<h2><span class="section-number">6.7.7. </span>7. Add <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> to your PATH<a class="headerlink" href="#add-home-programs-bin-to-your-path" title="Link to this heading">#</a></h2>
-<p>If <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> is not already in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, add it to your shell startup file.</p>
-<p>For the default macOS <code class="docutils literal notranslate"><span class="pre">zsh</span></code> shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=&quot;$HOME/Programs/bin:$PATH&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nv">$HOME</span>/.zshrc
-<span class="nb">source</span><span class="w"> </span><span class="nv">$HOME</span>/.zshrc
+<h2><span class="section-number">6.3.8. </span>Add <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> to your PATH<a class="headerlink" href="#add-home-programs-bin-to-your-path" title="Link to this heading">#</a></h2>
+<p>If it’s missing, add this line once to <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code> for Zsh or your <a class="reference internal" href="../../01-commandline/bash/bash-startup.html"><span class="std std-doc">Bash startup file</span></a> for Bash.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
 </pre></div>
 </div>
-<p>Confirm that the command is found:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>vina_gpu
-</pre></div>
-</div>
-<p>The output should be similar to:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/YOUR_USERNAME/Programs/bin/vina_gpu
-</pre></div>
-</div>
+<p>I can also type that line directly in my terminal to try it out.</p>
 </section>
-<hr class="docutils" />
 <section id="test-the-installation">
-<h2><span class="section-number">6.7.8. </span>8. Test the installation<a class="headerlink" href="#test-the-installation" title="Link to this heading">#</a></h2>
-<p>Run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu<span class="w"> </span>--help
+<h2><span class="section-number">6.3.9. </span>Test the installation<a class="headerlink" href="#test-the-installation" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vina_gpu
+vina_gpu<span class="w"> </span>--help
 </pre></div>
 </div>
-<p>or:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu
-</pre></div>
-</div>
-<p>If the installation worked, AutoDock-GPU should print its usage information or command-line options.</p>
+<p>I expect the first line to give me <code class="docutils literal notranslate"><span class="pre">/Users/YOUR_USERNAME/Programs/bin/vina_gpu</span></code> with my username. The second should print the AutoDock-GPU options. Now I can try the <a class="reference internal" href="#more-autodock-run"><span class="std std-ref">example run</span></a>.</p>
 </section>
-<hr class="docutils" />
-<section id="example-run-command">
-<h2><span class="section-number">6.7.9. </span>9. Example run command<a class="headerlink" href="#example-run-command" title="Link to this heading">#</a></h2>
-<p>A typical AutoDock-GPU command uses an AutoDock grid map descriptor file and a ligand PDBQT file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--ffile<span class="w"> </span>receptor.maps.fld<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lfile<span class="w"> </span>ligand.pdbqt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--nrun<span class="w"> </span><span class="m">20</span>
-</pre></div>
-</div>
-<p>The key required inputs are:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--ffile</span></code> or <code class="docutils literal notranslate"><span class="pre">-M</span></code>: the AutoDock grid map field file, usually ending in <code class="docutils literal notranslate"><span class="pre">.maps.fld</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--lfile</span></code> or <code class="docutils literal notranslate"><span class="pre">-L</span></code>: the ligand file in <code class="docutils literal notranslate"><span class="pre">.pdbqt</span></code> format</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--nrun</span></code>: the number of docking runs to perform</p></li>
-</ul>
-</section>
-<hr class="docutils" />
 <section id="troubleshooting">
-<h2><span class="section-number">6.7.10. </span>10. Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
-<section id="error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib">
-<h3><span class="section-number">6.7.10.1. </span>Error: <code class="docutils literal notranslate"><span class="pre">Library</span> <span class="pre">not</span> <span class="pre">loaded:</span> <span class="pre">/opt/homebrew/opt/llvm/lib/libomp.dylib</span></code><a class="headerlink" href="#error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib" title="Link to this heading">#</a></h3>
-<p>Install LLVM with Homebrew:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>llvm
+<span id="more-autodock-errors"></span><h2><span class="section-number">6.3.10. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Library not loaded… where’s libomp.dylib?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>--prefix<span class="w"> </span>llvm
+brew<span class="w"> </span>--prefix<span class="w"> </span>libomp
+ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>llvm<span class="k">)</span><span class="s2">/lib/libomp.dylib&quot;</span>
+ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>brew<span class="w"> </span>--prefix<span class="w"> </span>libomp<span class="k">)</span><span class="s2">/lib/libomp.dylib&quot;</span>
 </pre></div>
 </div>
-<p>Then verify:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>/opt/homebrew/opt/llvm/lib/libomp.dylib
+<p class="sd-card-text">Having <code class="docutils literal notranslate"><span class="pre">libomp.dylib</span></code> somewhere on my Mac doesn’t mean the executable can find it! Compare the paths with the one in the error message. Check the <a class="reference external" href="https://formulae.brew.sh/formula/llvm">LLVM</a> and <a class="reference external" href="https://formulae.brew.sh/formula/libomp">libomp</a> installations. If the expected path is unavailable, the release also includes a macOS build without OpenMP.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="error-permission-denied">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Permission denied</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Check the link and its target. Did I forget to make the downloaded file executable?</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin/vina_gpu&quot;</span>
+ls<span class="w"> </span>-l<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi&quot;</span>
 </pre></div>
 </div>
-<p>Try again:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu<span class="w"> </span>--help
+<p class="sd-card-text">For the verified binary, see the <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">u+x</span></code> command above.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="error-macos-says-the-file-cannot-be-opened">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">macOS says the file cannot be opened</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Check where you downloaded the file and read <a class="reference external" href="https://support.apple.com/en-us/102445">Apple’s explanation of the warning</a>. If you can’t verify the download or macOS reports malware, stop there.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="check-what-libraries-the-binary-needs">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Check what libraries the binary needs</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>otool<span class="w"> </span>-L<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin/vina_gpu&quot;</span>
+otool<span class="w"> </span>-L<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/Programs/bin/vina_gpu&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>omp
 </pre></div>
 </div>
-</section>
-<section id="error-permission-denied">
-<h3><span class="section-number">6.7.10.2. </span>Error: permission denied<a class="headerlink" href="#error-permission-denied" title="Link to this heading">#</a></h3>
-<p>Make sure the binary is executable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span>+x<span class="w"> </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-</pre></div>
 </div>
-</section>
-<section id="error-macos-says-the-file-cannot-be-opened">
-<h3><span class="section-number">6.7.10.3. </span>Error: macOS says the file cannot be opened<a class="headerlink" href="#error-macos-says-the-file-cannot-be-opened" title="Link to this heading">#</a></h3>
-<p>Remove the quarantine attribute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xattr<span class="w"> </span>-d<span class="w"> </span>com.apple.quarantine<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
-</pre></div>
-</div>
-</section>
-<section id="check-what-libraries-the-binary-needs">
-<h3><span class="section-number">6.7.10.4. </span>Check what libraries the binary needs<a class="headerlink" href="#check-what-libraries-the-binary-needs" title="Link to this heading">#</a></h3>
-<p>Use <code class="docutils literal notranslate"><span class="pre">otool</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>otool<span class="w"> </span>-L<span class="w"> </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
-</pre></div>
-</div>
-<p>To specifically check OpenMP linkage:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>otool<span class="w"> </span>-L<span class="w"> </span><span class="nv">$HOME</span>/Programs/autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>omp
-</pre></div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
+</details></section>
 <section id="final-installed-layout">
-<h2><span class="section-number">6.7.11. </span>Final installed layout<a class="headerlink" href="#final-installed-layout" title="Link to this heading">#</a></h2>
-<p>After following this guide, the installation should look like this:</p>
+<h2><span class="section-number">6.3.11. </span>Final installed layout<a class="headerlink" href="#final-installed-layout" title="Link to this heading">#</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$HOME/Programs/
 ├── autodock/
 │   └── adgpu-v1.6_omp_macos_aarch64_ocl_128wi
@@ -728,32 +682,9 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</s
     └── vina_gpu -&gt; ../autodock/adgpu-v1.6_omp_macos_aarch64_ocl_128wi
 </pre></div>
 </div>
-<p>You can then run AutoDock-GPU from anywhere using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vina_gpu
-</pre></div>
-</div>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/softwares/vina"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -765,13 +696,22 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</s
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../gnu-parallel.html"
+       href="../linux-compilers.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">6.6. </span>GNU Parallel</p>
+        <p class="prev-next-title"><span class="section-number">6.2. </span>Switching GCC versions on Linux</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../apptainer/apptainer.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">6.4. </span>Apptainer</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -785,28 +725,24 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</s
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-homebrew-if-needed">6.7.1. 1. Install Homebrew if needed</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-required-openmp-runtime">6.7.2. 2. Install the required OpenMP runtime</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-apple-silicon-autodock-gpu-binary">6.7.3. 3. Download the Apple Silicon AutoDock-GPU binary</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-program-directory-for-autodock-gpu">6.7.4. 4. Create a program directory for AutoDock-GPU</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#move-the-downloaded-binary-into-place">6.7.5. 5. Move the downloaded binary into place</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-convenient-command-line-symlink">6.7.6. 6. Create a convenient command-line symlink</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-home-programs-bin-to-your-path">6.7.7. 7. Add <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> to your PATH</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-the-installation">6.7.8. 8. Test the installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-run-command">6.7.9. 9. Example run command</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">6.7.10. 10. Troubleshooting</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib">6.7.10.1. Error: <code class="docutils literal notranslate"><span class="pre">Library</span> <span class="pre">not</span> <span class="pre">loaded:</span> <span class="pre">/opt/homebrew/opt/llvm/lib/libomp.dylib</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-permission-denied">6.7.10.2. Error: permission denied</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-macos-says-the-file-cannot-be-opened">6.7.10.3. Error: macOS says the file cannot be opened</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-what-libraries-the-binary-needs">6.7.10.4. Check what libraries the binary needs</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-installed-layout">6.7.11. Final installed layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-run-command">6.3.1. Example run command</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-homebrew-if-needed">6.3.2. Install Homebrew if needed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-required-openmp-runtime">6.3.3. Install the required OpenMP runtime</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-the-apple-silicon-autodock-gpu-binary">6.3.4. Download the Apple silicon AutoDock-GPU binary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-program-directory-for-autodock-gpu">6.3.5. Create a program directory for AutoDock-GPU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#move-the-downloaded-binary-into-place">6.3.6. Move the downloaded binary into place</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-convenient-command-line-symlink">6.3.7. Create a convenient command-line symlink</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-home-programs-bin-to-your-path">6.3.8. Add <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> to your PATH</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-the-installation">6.3.9. Test the installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">6.3.10. Troubleshooting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-installed-layout">6.3.11. Final installed layout</a></li>
 </ul>
   </nav></div>
 

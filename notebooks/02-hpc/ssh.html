@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.1. ssh: HPC Remote Access &#8212; CodingNotes</title>
+    <title>3.5. ssh: HPC Remote Access &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/ssh';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/ssh.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.1.3. Automate Login (No Password)" href="ssh-autologin.html" />
-    <link rel="prev" title="3. HPC" href="toc.html" />
+    <link rel="next" title="3.5.3. Accessing the HPC" href="ssh-login.html" />
+    <link rel="prev" title="3.4. Cluster architecture" href="architecture.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.1.4. Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -500,7 +497,7 @@
     
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.5. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</span></li>
   </ul>
 </nav>
 </div>
@@ -518,52 +515,47 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="ssh-hpc-remote-access">
-<h1><span class="section-number">3.1. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access<a class="headerlink" href="#ssh-hpc-remote-access" title="Link to this heading">#</a></h1>
-<p>Two key points when using the supercomputer:</p>
-<ol class="arabic simple">
-<li><p>We access the computers remotely with our terminal</p></li>
-<li><p>Slurm is used to manage jobs on the cluster</p></li>
-</ol>
+<h1><span class="section-number">3.5. </span><code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access<a class="headerlink" href="#ssh-hpc-remote-access" title="Link to this heading">#</a></h1>
 <section id="what-is-ssh">
-<h2><span class="section-number">3.1.1. </span>What is <code class="docutils literal notranslate"><span class="pre">ssh</span></code>?<a class="headerlink" href="#what-is-ssh" title="Link to this heading">#</a></h2>
-<p>To login remotely to a supercomputer, we use the command <code class="docutils literal notranslate"><span class="pre">ssh</span></code> on the terminal. This is short for secure shell protocol and can take a few arguments. The syntax is <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">[username]&#64;ssh.server.example.edu</span></code>.</p>
-<p>First, open your terminal, and follow the directions for Oscer or Pete SSH. Change the <code class="docutils literal notranslate"><span class="pre">[username]</span></code> part, to the username you created!!</p>
+<h2><span class="section-number">3.5.1. </span>What is <code class="docutils literal notranslate"><span class="pre">ssh</span></code>?<a class="headerlink" href="#what-is-ssh" title="Link to this heading">#</a></h2>
+<p>I have two terminal tabs open on my laptop. I type <code class="docutils literal notranslate"><span class="pre">ls</span></code> in one of them and see <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code>. I type <code class="docutils literal notranslate"><span class="pre">ls</span></code> in the other one and… where the hell did my file go??</p>
+<p>In the second tab I used <code class="docutils literal notranslate"><span class="pre">ssh</span></code> (Secure Shell) to <a class="reference internal" href="ssh-login.html"><span class="std std-doc">log into the supercomputer</span></a>. Now the two tabs are talking to two different computers!</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I type</p></th>
+<th class="head"><p>First tab (my laptop)</p></th>
+<th class="head"><p>Second tab (after <code class="docutils literal notranslate"><span class="pre">ssh</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
+<td><p>My laptop’s name</p></td>
+<td><p>The login node’s name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code></p></td>
+<td><p>Go to my home directory here</p></td>
+<td><p>Go to my home directory on the cluster</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code></p></td>
+<td><p>List my files here</p></td>
+<td><p>List my files over there</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I typed <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code> twice and ended up in two different places. <code class="docutils literal notranslate"><span class="pre">~</span></code> stands for my home directory <strong>on the computer where my shell is running</strong>. This is why we’ll <a class="reference internal" href="ssh-copy.html"><span class="std std-doc">copy our files over</span></a>.</p>
 </section>
 <section id="what-is-slurm">
-<h2><span class="section-number">3.1.2. </span>What is <code class="docutils literal notranslate"><span class="pre">Slurm</span></code>?<a class="headerlink" href="#what-is-slurm" title="Link to this heading">#</a></h2>
-<p>Since high-performace computing centers are composed of many parts (CPU, GPU, RAM, SSD, HDD, etc.), involving many different users (biological science, machine learning, etc.) with different needs. They require a job scheduling and resource management system. One system is Slurm.</p>
-<p>Slurm is like a traffic cop for computers. It’s a software system used in big computer clusters, like those in data centers or supercomputers. Slurm helps manage and allocate the computing resources, like processors and memory, to different tasks or jobs that people want to run on the cluster.</p>
-<p>Imagine a busy intersection where the traffic cop directs cars to different lanes or tells them when to go. Slurm does something similar but for computer tasks, making sure they don’t crash into each other and efficiently use the available resources, so everything runs smoothly. It helps coordinate and schedule who gets to use the computers and when.</p>
-<p>For us, the users, some key points when using Slurm are:</p>
-<ol class="arabic simple">
-<li><p>Job Submission/Management</p></li>
-<li><p>Resource Allocation/Utilization</p></li>
-<li><p>Scripting and Automation</p></li>
-</ol>
+<h2><span class="section-number">3.5.2. </span>What is <code class="docutils literal notranslate"><span class="pre">Slurm</span></code>?<a class="headerlink" href="#what-is-slurm" title="Link to this heading">#</a></h2>
+<p>If I’m already logged into the supercomputer, why can’t I just start my simulation??</p>
+<p>We share the <a class="reference internal" href="architecture.html"><span class="std std-doc">login node</span></a>. I use it to edit my input files, submit jobs and check on them. <a class="reference internal" href="slurm.html"><span class="std std-doc">Slurm</span></a> decides when and where my job runs on the <strong>compute nodes</strong>.</p>
+<p>Once Slurm accepts my batch job, I can type <code class="docutils literal notranslate"><span class="pre">exit</span></code> to log out and close my laptop. I’ll log back in later to check the output.</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="ssh-login.html"><span class="std std-doc">First login</span></a> · <a class="reference internal" href="ssh-config.html"><span class="std std-doc">SSH shortcuts</span></a> · <a class="reference internal" href="ssh-copy.html"><span class="std std-doc">Transfer files</span></a> · <a class="reference internal" href="ssh-identity.html"><span class="std std-doc">Permission denied</span></a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -575,20 +567,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="toc.html"
+       href="architecture.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3. </span>HPC</p>
+        <p class="prev-next-title"><span class="section-number">3.4. </span>Cluster architecture</p>
       </div>
     </a>
     <a class="right-next"
-       href="ssh-autologin.html"
+       href="ssh-login.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.1.3. </span>Automate Login (No Password)</p>
+        <p class="prev-next-title"><span class="section-number">3.5.3. </span>Accessing the HPC</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -604,13 +596,15 @@
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-ssh">3.1.1. What is <code class="docutils literal notranslate"><span class="pre">ssh</span></code>?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-slurm">3.1.2. What is <code class="docutils literal notranslate"><span class="pre">Slurm</span></code>?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-ssh">3.5.1. What is <code class="docutils literal notranslate"><span class="pre">ssh</span></code>?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-slurm">3.5.2. What is <code class="docutils literal notranslate"><span class="pre">Slurm</span></code>?</a></li>
 </ul>
   </nav></div>
 

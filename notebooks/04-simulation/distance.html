@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.2.2. Applying Distance Restraints in Classical MD Simulations &#8212; CodingNotes</title>
+    <title>5.4.5. Applying Distance Restraints in Classical MD Simulations &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/distance';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/04-simulation/distance.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction" href="claisen.html" />
-    <link rel="prev" title="5.2.1. Simple MD Tutorial of Alanine Dipeptide" href="simple.html" />
+    <link rel="next" title="5.4.6. QM/MM Simulation of the Claisen Rearrangement Reaction" href="claisen.html" />
+    <link rel="prev" title="5.4.4. Simple MD Tutorial of Alanine Dipeptide" href="simple.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,33 +437,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="tutorial.html">5.4. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="analysis.html">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="tools/2drmsd.html">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/cpptraj-dry.html">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/parmchk2.html">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rmsd.html">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="analysis.html">5.5. Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="tools/cpptraj-dry.html">5.5.5. Removing water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rmsd.html">5.5.6. RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/2drmsd.html">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/parmchk2.html">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -514,9 +510,9 @@
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
     
-    <li class="breadcrumb-item"><a href="tutorial.html" class="nav-link"><span class="section-number">5.2. </span>Tutorial</a></li>
+    <li class="breadcrumb-item"><a href="tutorial.html" class="nav-link"><span class="section-number">5.4. </span>Tutorial</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.2.2. </span>Applying Distance Restraints in Classical MD Simulations</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.4.5. </span>Applying Distance Restraints in Classical MD Simulations</span></li>
   </ul>
 </nav>
 </div>
@@ -534,67 +530,66 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="applying-distance-restraints-in-classical-md-simulations">
-<h1><span class="section-number">5.2.2. </span>Applying Distance Restraints in Classical MD Simulations<a class="headerlink" href="#applying-distance-restraints-in-classical-md-simulations" title="Link to this heading">#</a></h1>
-<p>We can apply restraints to atoms or residues if we are interested in modelling a specific process such as diffusion or binding.</p>
-<p>Building on from the <code class="docutils literal notranslate"><span class="pre">simple</span></code> tutorial, the goal here is to simulate the process of 2 Alanine Dipeptide molecules slowly diffusing away from each other using <code class="docutils literal notranslate"><span class="pre">sander</span></code> in the <code class="docutils literal notranslate"><span class="pre">ambertools</span></code> conda environment.</p>
-<figure class="align-center">
-  <video controls playsinline preload="metadata" style="max-width: 50%; height: auto;">
+<h1><span class="section-number">5.4.5. </span>Applying Distance Restraints in Classical MD Simulations<a class="headerlink" href="#applying-distance-restraints-in-classical-md-simulations" title="Link to this heading">#</a></h1>
+<p>In the <a class="reference internal" href="simple.html"><span class="std std-doc">first tutorial</span></a>, we measured the distance between two oxygens in alanine dipeptide. What if I put <strong>two</strong> alanine dipeptides in the same box of water and asked you how far apart they were??</p>
+<p>Which atoms would you pick?</p>
+<p>I’ll use all 22 atoms in each molecule to find its <strong>center of mass</strong> (COM). Now I have two points and I can measure the distance between them.</p>
+<figure class="qs-video">
+  <video controls playsinline preload="metadata">
     <source src="../../_static/videos/distance.mp4" type="video/mp4">
-    Your browser does not support the video tag.
+    <a href="../../_static/videos/distance.mp4">Download the video (MP4)</a>
   </video>
-  <figcaption>MD trajectories of 2 Alanine Dipeptide molecules (<em>shown as ball-and-stick</em>), solvated in water (<em>shown as line</em>) as viewed on VMD. Resrtrains were placed on the center-of-mass between both molecules starting from a distance of 4 Å and gradually increased to 15 Å.</figcaption>
+  <figcaption>Two alanine dipeptides (balls and sticks) solvated in water (lines) in VMD. I changed the target distance between their centers of mass from 4 Å to 15 Å in several steps.</figcaption>
 </figure>
-<p>In this tutorial, we will:</p>
-<ul class="simple">
-<li><p>Add a new project folder (<code class="docutils literal notranslate"><span class="pre">~/Tutorials/distance</span></code>)</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">tleap</span></code> to make the molecule (in Amber format)</p></li>
-<li><p>Prepare inputs for MD simulations</p></li>
-<li><p>Prepare restraint files <code class="docutils literal notranslate"><span class="pre">cv.rst</span></code></p></li>
-<li><p>Run MD simulations with <code class="docutils literal notranslate"><span class="pre">sander</span></code></p></li>
-<li><p>Analyze the trajectory</p></li>
-</ul>
-<p><strong>This assumes you have already installed some form of conda, and made the conda environment “ambertools”.</strong></p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<ul class="simple">
-<li><p>This tutorial can be perform on your local computer</p></li>
-<li><p>Download my files for reference: <a class="reference external" href="https://github.com/van-richard/CodingNotes/blob/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/distance.tar.xz" title="download">distance.tar.bz2</a></p></li>
-</ul>
-</div>
+<p>Did they just diffuse away from each other that quickly?? Well… I helped them along a little bit :-)</p>
+<p>I used a <strong>distance restraint</strong>. Think of a spring connecting the two centers of mass. I can change the length the spring prefers and the molecules can still move around. Let’s do this with <code class="docutils literal notranslate"><span class="pre">sander</span></code> and see how close we get to each distance we ask for.</p>
 <section id="prepare-files-folders">
-<h2><span class="section-number">5.2.2.1. </span>Prepare Files &amp; Folders<a class="headerlink" href="#prepare-files-folders" title="Link to this heading">#</a></h2>
-<p>Make a project folder, called “distance” in the <code class="docutils literal notranslate"><span class="pre">~/Tutorials</span></code> directory, and change to that directory. <em>Optionally, if you downloaded the reference file, we will move <code class="docutils literal notranslate"><span class="pre">distance.tar.bz2</span></code> into the reference folder.</em></p>
+<h2><span class="section-number">5.4.5.1. </span>Prepare Files &amp; Folders<a class="headerlink" href="#prepare-files-folders" title="Link to this heading">#</a></h2>
+<p>You can do this on your laptop. Activate the same <a class="reference internal" href="tutorial.html#ambertools-setup"><span class="std std-ref">AmberTools environment</span></a> you used for <code class="docutils literal notranslate"><span class="pre">simple</span></code>. Replace <code class="docutils literal notranslate"><span class="pre">ambertools</span></code> with the name you picked.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>ambertools
+</pre></div>
+</div>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-0">
-Skip Reference File</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/Tutorials<span class="w"> </span><span class="c1"># Go to $HOME/Tutorials</span>
-mkdir<span class="w"> </span>distance<span class="w"> </span><span class="c1"># Make &quot;distance&quot; folder</span>
-<span class="nb">cd</span><span class="w"> </span>distance<span class="w">    </span><span class="c1"># Go to &quot;distance&quot; folder</span>
+Run the simulations</label><div class="sd-tab-content docutils">
+<p>Make a new project folder. We’ll use <code class="docutils literal notranslate"><span class="pre">.mdin</span></code> for the MD inputs and go to <strong>16 Å</strong>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Tutorials/distance
+<span class="nb">cd</span><span class="w"> </span>~/Tutorials/distance
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-1">
-Download Reference File</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/Tutorials/references<span class="w"> </span><span class="c1"># Go to $HOME/reference (Made in simple tutorial)</span>
-<span class="c1"># I use curl on my Macbook</span>
-curl<span class="w"> </span>-O<span class="w"> </span>
-tar<span class="w"> </span>xvfj<span class="w"> </span>distance.tar.bz2<span class="w"> </span><span class="c1"># Extract file with tar</span>
-<span class="nb">cd</span><span class="w"> </span>../<span class="w">                    </span><span class="c1"># Go back one directory level</span>
-mkdir<span class="w"> </span>distance<span class="w">            </span><span class="c1"># Make &quot;distance&quot; folder </span>
-<span class="nb">cd</span><span class="w"> </span>distance<span class="w">               </span><span class="c1"># Go to &quot;distance&quot; folder</span>
+Use my results</label><div class="sd-tab-content docutils">
+<p>Download <a class="reference download internal" download="" href="../../_downloads/550f746571834324e9eaba83897bfa1a/distance.tar.xz"><code class="xref download docutils literal notranslate"><span class="pre">distance.tar.xz</span></code></a>. From the folder where you saved it, unpack my files and skip ahead to <a class="reference internal" href="#distance-analysis"><span class="std std-ref">the analysis</span></a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Tutorials/references
+tar<span class="w"> </span>-xJf<span class="w"> </span>distance.tar.xz<span class="w"> </span>-C<span class="w"> </span>~/Tutorials/references
+<span class="nb">cd</span><span class="w"> </span>~/Tutorials/references/distance
 </pre></div>
 </div>
+<p>My files use <code class="docutils literal notranslate"><span class="pre">.in</span></code> for the MD inputs and end at <strong>15 Å</strong>, as in the video.</p>
 </div>
 </div>
-</section>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Can I get the reference files from the command line too?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If you haven’t downloaded them yet, here’s how I’d get them with <code class="docutils literal notranslate"><span class="pre">curl</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/Tutorials/references
+<span class="nb">cd</span><span class="w"> </span>~/Tutorials/references
+curl<span class="w"> </span>-fLO<span class="w"> </span>https://raw.githubusercontent.com/van-richard/CodingNotes/79059b233ce24e12ba779f981d50726ea5ec528c/assets/tar/distance.tar.xz
+tar<span class="w"> </span>-xJf<span class="w"> </span>distance.tar.xz
+<span class="nb">cd</span><span class="w"> </span>distance
+</pre></div>
+</div>
+<p class="sd-card-text">My results are in <code class="docutils literal notranslate"><span class="pre">~/Tutorials/references/distance</span></code>. If you’re running the simulations yourself, go back to <strong>your</strong> project folder with <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Tutorials/distance</span></code> before moving on.</p>
+</div>
+</details></section>
 <section id="make-topology-and-coordinate-files">
-<h2><span class="section-number">5.2.2.2. </span>Make Topology and Coordinate Files<a class="headerlink" href="#make-topology-and-coordinate-files" title="Link to this heading">#</a></h2>
-<p>Similar to the <code class="docutils literal notranslate"><span class="pre">simple</span></code> tutorial. We use <code class="docutils literal notranslate"><span class="pre">leap</span></code> to prepare our Amber topology and coordinate file. Since Alanine Dipeptide is still an amino acid, we can use <code class="docutils literal notranslate"><span class="pre">tleap</span></code> to generate the topology (<code class="docutils literal notranslate"><span class="pre">.parm7</span></code>) and coordinate files(<code class="docutils literal notranslate"><span class="pre">.rst7</span></code>). The <code class="docutils literal notranslate"><span class="pre">tleap</span></code> program contains reference coordinates for standard residues to generate  missing atoms, this function is base on the residue name.</p>
-<p>Give <code class="docutils literal notranslate"><span class="pre">tleap</span></code> instructions by making a file called “<a class="reference external" href="http://tleap.in">tleap.in</a>” containing:</p>
+<h2><span class="section-number">5.4.5.2. </span>Make Topology and Coordinate Files<a class="headerlink" href="#make-topology-and-coordinate-files" title="Link to this heading">#</a></h2>
+<p>Remember <code class="docutils literal notranslate"><span class="pre">sequence</span> <span class="pre">{</span> <span class="pre">ACE</span> <span class="pre">ALA</span> <span class="pre">NME</span> <span class="pre">}</span></code>? We’ll use it twice in <code class="docutils literal notranslate"><span class="pre">tleap.in</span></code>.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>leaprc.protein.ff19SB
-<span class="nb">source</span><span class="w"> </span>leaprc.water.TIP3P
+<span class="nb">source</span><span class="w"> </span>leaprc.water.tip3p
 
 <span class="nv">sys1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>sequence<span class="w"> </span><span class="o">{</span><span class="w"> </span>ACE<span class="w"> </span>ALA<span class="w"> </span>NME<span class="w"> </span><span class="o">}</span>
 <span class="nv">sys2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>sequence<span class="w"> </span><span class="o">{</span><span class="w"> </span>ACE<span class="w"> </span>ALA<span class="w"> </span>NME<span class="w"> </span><span class="o">}</span>
@@ -609,50 +604,54 @@ savepdb<span class="w"> </span>system<span class="w"> </span>step3_pbcsetup.pdb
 quit
 </pre></div>
 </div>
-<p>This is almost the same as the <code class="docutils literal notranslate"><span class="pre">tleap</span></code> file we made in the <code class="docutils literal notranslate"><span class="pre">simple</span></code> tutorial. Here is an explanation for what each line does:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> line tell Amber which force field parameters we want for our molecules, this is always at the top of the file</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">leaprc.protein.ff19SB</span></code> contains protein parameters</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">leaprc.water.TIP3P</span></code> has the water parameters</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sys1</span></code> is one molecular unit of Alanine Dipeptide</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sys2</span></code> is another molecular unit of Alanine Dipeptide</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">sys2</span> <span class="pre">{</span> <span class="pre">5</span> <span class="pre">0</span> <span class="pre">0</span> <span class="pre">}</span></code> shifts the second molecular unit by 5 Å in the x-direction</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">system</span> <span class="pre">=</span> <span class="pre">combine</span> <span class="pre">{</span> <span class="pre">sys1</span> <span class="pre">sys2</span> <span class="pre">}</span></code> merges both units to one unit, <code class="docutils literal notranslate"><span class="pre">system</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">solvatebox</span> <span class="pre">system</span> <span class="pre">TIP3PBOX</span> <span class="pre">12.0</span> <span class="pre">iso</span> <span class="pre">0.8</span></code> line create a a water box around the <code class="docutils literal notranslate"><span class="pre">system</span></code>, such that the minimum distance between any atom in <code class="docutils literal notranslate"><span class="pre">system</span></code> and the edge of the periodic box <code class="docutils literal notranslate"><span class="pre">12.0</span></code> Å.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">iso</span></code> rotates the <code class="docutils literal notranslate"><span class="pre">system</span></code> to orient the principal axes</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">0.8</span></code> is how close a solvent atom can be to the system atoms</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">saveamberparm</span> <span class="pre">system</span> <span class="pre">step3_pbcsetup.parm7</span> <span class="pre">step3_pbcsetup.rst7</span></code> line saves <code class="docutils literal notranslate"><span class="pre">system</span></code> as Amber topology (<code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.parm7</span></code>) and coordinate (<code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.rst7</span></code>) files</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">savepdb</span> <span class="pre">system</span> <span class="pre">step3_pbcsetup.pdb</span></code> saves the unit as a PDB file</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">quit</span></code> line exits the tleap program.</p></li>
-</ul>
-<p>Run <code class="docutils literal notranslate"><span class="pre">tleap</span></code>, check if you have the 3 new files, and visualize them!</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.parm7</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.rst7</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.pdb</span></code></p></li>
-</ol>
+<p>If I stopped after making <code class="docutils literal notranslate"><span class="pre">sys2</span></code>, the two molecules would be right on top of each other!! <code class="docutils literal notranslate"><span class="pre">translate</span></code> moves the second one 5 Å along the x-axis. <code class="docutils literal notranslate"><span class="pre">combine</span></code> puts them in the same system without making a bond between them. Now we can solvate both molecules at once.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">tleap</span></code>, check for errors and open the topology (<code class="docutils literal notranslate"><span class="pre">.parm7</span></code>) and coordinates (<code class="docutils literal notranslate"><span class="pre">.rst7</span></code>) in VMD. I also saved a <a class="reference internal" href="../00-quickstart/06PDBFiles.html"><span class="std std-doc">PDB file</span></a> so we can check the atom numbers.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tleap<span class="w"> </span>-sf<span class="w"> </span>tleap.in
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>step3_pbcsetup.pdb
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>We made 2 molecule of alanine dipeptide, where one unit is <code class="docutils literal notranslate"><span class="pre">sys1</span></code>, and the other unit is <code class="docutils literal notranslate"><span class="pre">sys2</span></code>. <code class="docutils literal notranslate"><span class="pre">tleap</span></code> will automatically place both units in the center of the water box. We changed this by using <code class="docutils literal notranslate"><span class="pre">translate</span></code> and move <code class="docutils literal notranslate"><span class="pre">sys2</span></code> 5 Å away in the x-direction. Next, we need to combine both units, solvate the system with water, and save the topology/coordinate files, as well as a new PDB file.</p>
-<p><strong>The PDB file will help us with identifing atom/residue indexes for the restraint file!!</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Which molecule?</p></th>
+<th class="head"><p>Residue numbers</p></th>
+<th class="head"><p>Atom numbers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>First <code class="docutils literal notranslate"><span class="pre">ACE</span> <span class="pre">ALA</span> <span class="pre">NME</span></code></p></td>
+<td><p>1–3</p></td>
+<td><p>1–22</p></td>
+</tr>
+<tr class="row-odd"><td><p>Second <code class="docutils literal notranslate"><span class="pre">ACE</span> <span class="pre">ALA</span> <span class="pre">NME</span></code></p></td>
+<td><p>4–6</p></td>
+<td><p>23–44</p></td>
+</tr>
+<tr class="row-even"><td><p>First water (<code class="docutils literal notranslate"><span class="pre">WAT</span></code>)</p></td>
+<td><p>7</p></td>
+<td><p>45–47</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-</section>
+<p>See the <code class="docutils literal notranslate"><span class="pre">TER</span></code> lines? Use the number beside <code class="docutils literal notranslate"><span class="pre">ATOM</span></code> for the restraint file. Counting lines with <code class="docutils literal notranslate"><span class="pre">head</span></code> would include the header and those <code class="docutils literal notranslate"><span class="pre">TER</span></code> lines too!</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/simulation-centers.svg"><img alt="Two alanine dipeptides with white hydrogens. Their centers of mass are 4.048 angstroms apart in prod0.nc and 14.869 angstroms apart in prod3.nc." src="../../_images/simulation-centers.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">Which atom is that orange dot?? It doesn’t have an atom number! I marked the center of mass of each molecule. I took frame 8 from each of these two trajectories in my download and hid the water in ChimeraX. Both snapshots are at the same scale and include all 12 hydrogens on each molecule.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Can I keep moving the molecules farther apart?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Look at the <code class="docutils literal notranslate"><span class="pre">CRYST1</span></code> line. My shortest box length is about 41.5 Å. With periodic boundaries there’s another copy of my system on the other side of each face of the box. If the two molecules were 30 Å apart along that short axis, the nearest copy of the second molecule would only be 11.5 Å from the first!</p>
+<p class="sd-card-text">For this exercise, I keep the targets well below half the shortest box length. For a larger separation I’d also check the size of the molecules and how close their atoms get to the neighboring copies.</p>
+</div>
+</details></section>
 <section id="prepare-md-inputs-simulation-settings">
-<h2><span class="section-number">5.2.2.3. </span>Prepare MD Inputs - Simulation Settings<a class="headerlink" href="#prepare-md-inputs-simulation-settings" title="Link to this heading">#</a></h2>
-<p>Prepare 2 MD input files, <code class="docutils literal notranslate"><span class="pre">min.mdin</span></code>, and <code class="docutils literal notranslate"><span class="pre">heat.mdin</span></code>. These files contain the settings for the first stage of the simulations.</p>
-<ol class="arabic simple">
-<li><p>Minimization</p></li>
-<li><p>Heating (for 10 ps at 300 K)</p></li>
-</ol>
+<h2><span class="section-number">5.4.5.3. </span>Prepare MD Inputs - Simulation Settings<a class="headerlink" href="#prepare-md-inputs-simulation-settings" title="Link to this heading">#</a></h2>
+<p>Make <code class="docutils literal notranslate"><span class="pre">min.mdin</span></code> and <code class="docutils literal notranslate"><span class="pre">heat.mdin</span></code>. We’ll minimize the system and then run 10 ps with the thermostat set to 300 K.</p>
+<p>There’s already a restraint in <code class="docutils literal notranslate"><span class="pre">heat.mdin</span></code>!! <code class="docutils literal notranslate"><span class="pre">ntr=1</span></code> turns on <strong>positional restraints</strong>. I’ll use the minimized coordinates as a reference (<code class="docutils literal notranslate"><span class="pre">-ref</span> <span class="pre">min.ncrst</span></code>) to keep the atoms in residues 1–6 near their starting positions while the water moves around.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
@@ -660,39 +659,39 @@ min.mdin</label><div class="sd-tab-content docutils">
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Minimization<span class="w"> </span>input<span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>explicit<span class="w"> </span>solvent
 <span class="w"> </span><span class="p">&amp;</span>cntrl
 <span class="w">  </span>!<span class="w"> </span>Minimization<span class="w"> </span>options
-<span class="w">  </span><span class="nv">imin</span><span class="o">=</span><span class="m">1</span><span class="w">         </span>!<span class="w"> </span>Turn<span class="w"> </span>on<span class="w"> </span>minimization
-<span class="w">  </span><span class="nv">maxcyc</span><span class="o">=</span><span class="m">2000</span>,<span class="w">   </span>!<span class="w">  </span>Maximum<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>minimization<span class="w"> </span>cycles
-<span class="w">  </span><span class="nv">ncyc</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Steepest-descent<span class="w"> </span>steps,<span class="w"> </span>better<span class="w"> </span><span class="k">for</span><span class="w"> </span>strained<span class="w"> </span>systems<span class="w">       </span>
+<span class="w">  </span><span class="nv">imin</span><span class="o">=</span><span class="m">1</span>,<span class="w">        </span>!<span class="w"> </span>Turn<span class="w"> </span>on<span class="w"> </span>minimization
+<span class="w">  </span><span class="nv">maxcyc</span><span class="o">=</span><span class="m">2000</span>,<span class="w">   </span>!<span class="w"> </span>Maximum<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>minimization<span class="w"> </span>cycles
+<span class="w">  </span><span class="nv">ncyc</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Steepest-descent<span class="w"> </span>steps,<span class="w"> </span>better<span class="w"> </span><span class="k">for</span><span class="w"> </span>strained<span class="w"> </span>systems
 
 <span class="w">  </span>!<span class="w"> </span>Potential<span class="w"> </span>energy<span class="w"> </span><span class="k">function</span><span class="w"> </span>options
 <span class="w">  </span><span class="nv">cut</span><span class="o">=</span><span class="m">8</span>.0,<span class="w">       </span>!<span class="w"> </span>nonbonded<span class="w"> </span>cutoff,<span class="w"> </span><span class="k">in</span><span class="w"> </span>angstroms
-<span class="w"> </span>
+
 <span class="w">  </span>!<span class="w"> </span>Control<span class="w"> </span>how<span class="w"> </span>often<span class="w"> </span>information<span class="w"> </span>is<span class="w"> </span>printed<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>file
 <span class="w">  </span><span class="nv">ntpr</span><span class="o">=</span><span class="m">100</span>,<span class="w">      </span>!<span class="w"> </span>Print<span class="w"> </span>energies<span class="w"> </span>every<span class="w"> </span><span class="m">100</span><span class="w"> </span>steps
 <span class="w"> </span>/
-<span class="w"> </span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-3">
 heat.mdin</label><div class="sd-tab-content docutils">
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>A<span class="w"> </span>NVT<span class="w"> </span>simulation<span class="w"> </span><span class="k">for</span><span class="w"> </span>common<span class="w"> </span>production-level<span class="w"> </span>simulations
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Heating<span class="w"> </span>with<span class="w"> </span>positional<span class="w"> </span>restraints
 <span class="w"> </span><span class="p">&amp;</span>cntrl
 <span class="w">    </span><span class="nv">imin</span><span class="o">=</span><span class="m">0</span>,<span class="w">        </span>!<span class="w"> </span>No<span class="w"> </span>minimization
-<span class="w">    </span><span class="nv">irest</span><span class="o">=</span><span class="m">0</span>,<span class="w">       </span>!<span class="w"> </span>This<span class="w"> </span>is<span class="w"> </span>NOT<span class="w"> </span>a<span class="w"> </span>restart<span class="w"> </span>of<span class="w"> </span>an<span class="w"> </span>old<span class="w"> </span>MD<span class="w"> </span>simulation
-<span class="w">    </span><span class="nv">ntx</span><span class="o">=</span><span class="m">1</span>,<span class="w">         </span>!<span class="w"> </span>So<span class="w"> </span>our<span class="w"> </span>inpcrd<span class="w"> </span>file<span class="w"> </span>has<span class="w"> </span>no<span class="w"> </span>velocities
+<span class="w">    </span><span class="nv">irest</span><span class="o">=</span><span class="m">0</span>,<span class="w">       </span>!<span class="w"> </span>Start<span class="w"> </span>a<span class="w"> </span>new<span class="w"> </span>MD<span class="w"> </span>simulation
+<span class="w">    </span><span class="nv">ntx</span><span class="o">=</span><span class="m">1</span>,<span class="w">         </span>!<span class="w"> </span>Read<span class="w"> </span>coordinates<span class="w"> </span>without<span class="w"> </span>velocities
+<span class="w">    </span><span class="nv">ntb</span><span class="o">=</span><span class="m">1</span>,<span class="w">         </span>!<span class="w"> </span>Periodic<span class="w"> </span>box,<span class="w"> </span>constant<span class="w"> </span>volume
 
 <span class="w">    </span>!<span class="w"> </span>Temperature<span class="w"> </span>control
 <span class="w">    </span><span class="nv">ntt</span><span class="o">=</span><span class="m">3</span>,<span class="w">         </span>!<span class="w"> </span>Langevin<span class="w"> </span>dynamics
 <span class="w">    </span><span class="nv">gamma_ln</span><span class="o">=</span><span class="m">1</span>.0,<span class="w">  </span>!<span class="w"> </span>Friction<span class="w"> </span>coefficient<span class="w"> </span><span class="o">(</span>ps^-1<span class="o">)</span>
-<span class="w">    </span><span class="nv">temp0</span><span class="o">=</span><span class="m">300</span>,<span class="w">     </span>!<span class="w"> </span>Target<span class="w"> </span>temperature
+<span class="w">    </span><span class="nv">temp0</span><span class="o">=</span><span class="m">300</span>,<span class="w">     </span>!<span class="w"> </span>Target<span class="w"> </span>temperature<span class="w"> </span><span class="o">(</span>K<span class="o">)</span>
 
 <span class="w">    </span>!<span class="w"> </span>Potential<span class="w"> </span>energy<span class="w"> </span>control
 <span class="w">    </span><span class="nv">cut</span><span class="o">=</span><span class="m">9</span>.0,<span class="w">       </span>!<span class="w"> </span>nonbonded<span class="w"> </span>cutoff,<span class="w"> </span><span class="k">in</span><span class="w"> </span>angstroms
 
 <span class="w">    </span>!<span class="w"> </span>MD<span class="w"> </span>settings
-<span class="w">    </span><span class="nv">nstlim</span><span class="o">=</span><span class="m">10000</span>,<span class="w">  </span>!<span class="w"> </span>10K<span class="w"> </span>steps,<span class="w"> </span><span class="m">10</span><span class="w"> </span>ps<span class="w"> </span>total
+<span class="w">    </span><span class="nv">nstlim</span><span class="o">=</span><span class="m">10000</span>,<span class="w">  </span>!<span class="w"> </span><span class="m">10</span>,000<span class="w"> </span>steps,<span class="w"> </span><span class="m">10</span><span class="w"> </span>ps<span class="w"> </span>total
 <span class="w">    </span><span class="nv">dt</span><span class="o">=</span><span class="m">0</span>.001,<span class="w">      </span>!<span class="w"> </span><span class="nb">time</span><span class="w"> </span>step<span class="w"> </span><span class="o">(</span>ps<span class="o">)</span>
 
 <span class="w">    </span>!<span class="w"> </span>SHAKE
@@ -701,77 +700,79 @@ heat.mdin</label><div class="sd-tab-content docutils">
 
 <span class="w">    </span>!<span class="w"> </span>Control<span class="w"> </span>how<span class="w"> </span>often<span class="w"> </span>information<span class="w"> </span>is<span class="w"> </span>printed
 <span class="w">    </span><span class="nv">ntpr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>energies<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
-<span class="w">    </span><span class="nv">ntwx</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>coordinates<span class="w"> </span>every<span class="w"> </span><span class="m">5000</span><span class="w"> </span>steps<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>trajectory
-<span class="w">    </span><span class="nv">ntwr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>a<span class="w"> </span>restart<span class="w"> </span>file<span class="w"> </span>every<span class="w"> </span>10K<span class="w"> </span>steps<span class="w"> </span><span class="o">(</span>can<span class="w"> </span>be<span class="w"> </span>less<span class="w"> </span>frequent<span class="o">)</span>
-<span class="w">    </span><span class="nv">ntxo</span><span class="o">=</span><span class="m">2</span>,<span class="w">        </span>!<span class="w"> </span>Write<span class="w"> </span>NetCDF<span class="w"> </span>format
-<span class="w">    </span><span class="nv">ioutfm</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>Write<span class="w"> </span>NetCDF<span class="w"> </span>format<span class="w"> </span><span class="o">(</span>always<span class="w"> </span><span class="k">do</span><span class="w"> </span>this!<span class="o">)</span>
-
-<span class="w">    </span>!<span class="w"> </span>Wrap<span class="w"> </span>coordinates<span class="w"> </span>when<span class="w"> </span>printing<span class="w"> </span>them<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>unit<span class="w"> </span>cell
-<span class="w">    </span><span class="nv">iwrap</span><span class="o">=</span><span class="m">1</span>,
+<span class="w">    </span><span class="nv">ntwx</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Save<span class="w"> </span>coordinates<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
+<span class="w">    </span><span class="nv">ntwr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Update<span class="w"> </span>the<span class="w"> </span>restart<span class="w"> </span>file<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
+<span class="w">    </span><span class="nv">ntxo</span><span class="o">=</span><span class="m">2</span>,<span class="w">        </span>!<span class="w"> </span>NetCDF<span class="w"> </span>restart
+<span class="w">    </span><span class="nv">ioutfm</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>NetCDF<span class="w"> </span>trajectory
 
 <span class="w">    </span>!<span class="w"> </span>Restraint<span class="w"> </span>options
 <span class="w">    </span><span class="nv">ntr</span><span class="o">=</span><span class="m">1</span>,
 <span class="w">    </span><span class="nv">restraint_wt</span><span class="o">=</span><span class="m">5</span>,
-<span class="w">    </span><span class="nv">restraintmask</span><span class="o">=</span><span class="s1">&#39;:1-6&#39;</span>,<span class="w"> </span>!<span class="w"> </span>Apply<span class="w"> </span>weak<span class="w"> </span>positional<span class="w"> </span>restraint<span class="w"> </span>on<span class="w"> </span>residues
+<span class="w">    </span><span class="nv">restraintmask</span><span class="o">=</span><span class="s1">&#39;:1-6&#39;</span>,<span class="w"> </span>!<span class="w"> </span>Both<span class="w"> </span>molecules,<span class="w"> </span>including<span class="w"> </span>their<span class="w"> </span>caps
 <span class="w"> </span>/
 </pre></div>
 </div>
 </div>
 </div>
+</section>
 <section id="restraint-files">
-<h3><span class="section-number">5.2.2.3.1. </span>Restraint Files<a class="headerlink" href="#restraint-files" title="Link to this heading">#</a></h3>
-<p>To apply a distance restraint, I typically use the Umbrella Sampling approach. If I avoid all the gritty details, the setup only requires 1 additional restraint file (<code class="docutils literal notranslate"><span class="pre">cv.rst</span></code>) for each restraint value.</p>
-<p>If our initial distance between the 2 molecules is 5 Å, and the goal is to observe some property of the system when the distance is 15 Å. Then I want to sample some distances &lt; 5 Å and increment that distance at some value until I reach 15 Å. The increment between distance will depend on the system and property you’re studying.</p>
-<p>Since this is a simple example, we will start with a restraint value of 4 Å and increment this by 4, until we reach 16 Å (i.e.,** our restraint values are 4, 8, 12,and 16 Å**)</p>
-<p>The files we need to make are, <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code> and  <code class="docutils literal notranslate"><span class="pre">cv.rst</span></code>, but each file must have a restraint value of 4, 8, 12, or 16. To keep files organized, I recommend sequentially ordering the files like:</p>
+<h2><span class="section-number">5.4.5.4. </span>Restraint Files<a class="headerlink" href="#restraint-files" title="Link to this heading">#</a></h2>
+<p>Now I want the two molecules to be able to move around too. I’ll remove the positional restraints and put a <strong>distance restraint</strong> between the two groups of atoms we found in the PDB file.</p>
+<p>When I set up an umbrella sampling calculation, I run separate simulations at different target values of the quantity I’m interested in. Here my <strong>collective variable</strong> (CV) is the COM distance. Let’s practice setting up four of these simulations, called <strong>windows</strong>, for 10 ps each.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Produdction MD File</p></th>
-<th class="head"><p>Restraint File</p></th>
-<th class="head"><p>Restraint Value (Å)</p></th>
+<tr class="row-odd"><th class="head"><p>MD input</p></th>
+<th class="head"><p>Read the restraint from</p></th>
+<th class="head"><p>Target (Å)</p></th>
+<th class="head"><p>Write the measured distance to</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>prod0.mdin</p></td>
-<td><p>cv0.rst</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prod0.mdin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv0.rst</span></code></p></td>
 <td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prod0.cv</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>prod1.mdin</p></td>
-<td><p>cv1.rst</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prod1.mdin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv1.rst</span></code></p></td>
 <td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prod1.cv</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>prod2.mdin</p></td>
-<td><p>cv3.rst</p></td>
-<td><p>15</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prod2.mdin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv2.rst</span></code></p></td>
+<td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prod2.cv</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>prod3.mdin</p></td>
-<td><p>cv4.rst</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prod3.mdin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cv3.rst</span></code></p></td>
 <td><p>16</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prod3.cv</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The following is a template for preparing the 4 copies of <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code> and <code class="docutils literal notranslate"><span class="pre">cv.rst</span></code>:</p>
+<p>I really don’t want to type out eight files. Save these two templates as <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code> and <code class="docutils literal notranslate"><span class="pre">cv.rst</span></code>. Leave <code class="docutils literal notranslate"><span class="pre">__NUMBER__</span></code> and <code class="docutils literal notranslate"><span class="pre">__VALUE__</span></code> in there for now!</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-4">
-Template for “prod.mdin”</label><div class="sd-tab-content docutils">
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>A<span class="w"> </span>NVT<span class="w"> </span>simulation<span class="w"> </span><span class="k">for</span><span class="w"> </span>common<span class="w"> </span>production-level<span class="w"> </span>simulations
+prod.mdin</label><div class="sd-tab-content docutils">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>NVT<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>distance<span class="w"> </span>restraint
 <span class="w"> </span><span class="p">&amp;</span>cntrl
 <span class="w">    </span><span class="nv">imin</span><span class="o">=</span><span class="m">0</span>,<span class="w">        </span>!<span class="w"> </span>No<span class="w"> </span>minimization
-<span class="w">    </span><span class="nv">irest</span><span class="o">=</span><span class="m">1</span>,<span class="w">       </span>!<span class="w"> </span>This<span class="w"> </span>IS<span class="w"> </span>a<span class="w"> </span>restart<span class="w"> </span>of<span class="w"> </span>an<span class="w"> </span>old<span class="w"> </span>MD<span class="w"> </span>simulation
-<span class="w">    </span><span class="nv">ntx</span><span class="o">=</span><span class="m">5</span>,<span class="w">         </span>!<span class="w"> </span>So<span class="w"> </span>our<span class="w"> </span>inpcrd<span class="w"> </span>file<span class="w"> </span>has<span class="w"> </span>velocities
+<span class="w">    </span><span class="nv">irest</span><span class="o">=</span><span class="m">1</span>,<span class="w">       </span>!<span class="w"> </span>Continue<span class="w"> </span>the<span class="w"> </span>previous<span class="w"> </span>simulation
+<span class="w">    </span><span class="nv">ntx</span><span class="o">=</span><span class="m">5</span>,<span class="w">         </span>!<span class="w"> </span>Read<span class="w"> </span>coordinates<span class="w"> </span>and<span class="w"> </span>velocities
+<span class="w">    </span><span class="nv">ntb</span><span class="o">=</span><span class="m">1</span>,<span class="w">         </span>!<span class="w"> </span>Periodic<span class="w"> </span>box,<span class="w"> </span>constant<span class="w"> </span>volume
 
 <span class="w">    </span>!<span class="w"> </span>Temperature<span class="w"> </span>control
 <span class="w">    </span><span class="nv">ntt</span><span class="o">=</span><span class="m">3</span>,<span class="w">         </span>!<span class="w"> </span>Langevin<span class="w"> </span>dynamics
 <span class="w">    </span><span class="nv">gamma_ln</span><span class="o">=</span><span class="m">1</span>.0,<span class="w">  </span>!<span class="w"> </span>Friction<span class="w"> </span>coefficient<span class="w"> </span><span class="o">(</span>ps^-1<span class="o">)</span>
-<span class="w">    </span><span class="nv">temp0</span><span class="o">=</span><span class="m">300</span>,<span class="w">   </span>!<span class="w"> </span>Target<span class="w"> </span>temperature
+<span class="w">    </span><span class="nv">temp0</span><span class="o">=</span><span class="m">300</span>,<span class="w">     </span>!<span class="w"> </span>Target<span class="w"> </span>temperature<span class="w"> </span><span class="o">(</span>K<span class="o">)</span>
 
 <span class="w">    </span>!<span class="w"> </span>Potential<span class="w"> </span>energy<span class="w"> </span>control
-<span class="w">    </span><span class="nv">cut</span><span class="o">=</span><span class="m">9</span>.0,<span class="w">       </span>!<span class="w"> </span>nonbonded<span class="w"> </span>cutoff,<span class="w"> </span><span class="k">in</span><span class="w"> </span>Angstroms
+<span class="w">    </span><span class="nv">cut</span><span class="o">=</span><span class="m">9</span>.0,<span class="w">       </span>!<span class="w"> </span>nonbonded<span class="w"> </span>cutoff,<span class="w"> </span><span class="k">in</span><span class="w"> </span>angstroms
 
 <span class="w">    </span>!<span class="w"> </span>MD<span class="w"> </span>settings
-<span class="w">    </span><span class="nv">nstlim</span><span class="o">=</span><span class="m">10000</span>,<span class="w">  </span>!<span class="w"> </span>&lt;span<span class="w"> </span><span class="nv">style</span><span class="o">=</span><span class="s2">&quot;font-size:1.5em;&quot;</span>&gt;**Options<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>cv.rst<span class="sb">`</span>**&lt;/span&gt;MD<span class="w"> </span>steps
+<span class="w">    </span><span class="nv">nstlim</span><span class="o">=</span><span class="m">10000</span>,<span class="w">  </span>!<span class="w"> </span><span class="m">10</span>,000<span class="w"> </span>steps,<span class="w"> </span><span class="m">10</span><span class="w"> </span>ps<span class="w"> </span>total
 <span class="w">    </span><span class="nv">dt</span><span class="o">=</span><span class="m">0</span>.001,<span class="w">      </span>!<span class="w"> </span><span class="nb">time</span><span class="w"> </span>step<span class="w"> </span><span class="o">(</span>ps<span class="o">)</span>
 
 <span class="w">    </span>!<span class="w"> </span>SHAKE
@@ -779,135 +780,155 @@ Template for “prod.mdin”</label><div class="sd-tab-content docutils">
 <span class="w">    </span><span class="nv">ntf</span><span class="o">=</span><span class="m">2</span>,<span class="w">         </span>!<span class="w"> </span>Do<span class="w"> </span>not<span class="w"> </span>calculate<span class="w"> </span>forces<span class="w"> </span>of<span class="w"> </span>bonds<span class="w"> </span>containing<span class="w"> </span>hydrogen
 
 <span class="w">    </span>!<span class="w"> </span>Control<span class="w"> </span>how<span class="w"> </span>often<span class="w"> </span>information<span class="w"> </span>is<span class="w"> </span>printed
-<span class="w">    </span><span class="nv">ntpr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>energies<span class="w"> </span>every<span class="w"> </span>ntpr<span class="w"> </span>steps
-<span class="w">    </span><span class="nv">ntwx</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>coordinates<span class="w"> </span>every<span class="w"> </span>ntwx<span class="w"> </span>steps<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>trajectory
-<span class="w">    </span><span class="nv">ntwr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>a<span class="w"> </span>restart<span class="w"> </span>file<span class="w"> </span>every<span class="w"> </span>10K<span class="w"> </span>steps<span class="w"> </span><span class="o">(</span>can<span class="w"> </span>be<span class="w"> </span>less<span class="w"> </span>frequent<span class="o">)</span>
-<span class="w">    </span><span class="nv">ntxo</span><span class="o">=</span><span class="m">2</span>,<span class="w">        </span>!<span class="w"> </span>Write<span class="w"> </span>NetCDF<span class="w"> </span>format
-<span class="w">    </span><span class="nv">ioutfm</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>Write<span class="w"> </span>NetCDF<span class="w"> </span>format<span class="w"> </span><span class="o">(</span>always<span class="w"> </span><span class="k">do</span><span class="w"> </span>this!<span class="o">)</span>
+<span class="w">    </span><span class="nv">ntpr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Print<span class="w"> </span>energies<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
+<span class="w">    </span><span class="nv">ntwx</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Save<span class="w"> </span>coordinates<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
+<span class="w">    </span><span class="nv">ntwr</span><span class="o">=</span><span class="m">1000</span>,<span class="w">     </span>!<span class="w"> </span>Update<span class="w"> </span>the<span class="w"> </span>restart<span class="w"> </span>file<span class="w"> </span>every<span class="w"> </span><span class="m">1000</span><span class="w"> </span>steps
+<span class="w">    </span><span class="nv">ntxo</span><span class="o">=</span><span class="m">2</span>,<span class="w">        </span>!<span class="w"> </span>NetCDF<span class="w"> </span>restart
+<span class="w">    </span><span class="nv">ioutfm</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>NetCDF<span class="w"> </span>trajectory
 
-<span class="w">    </span>!<span class="w"> </span>Wrap<span class="w"> </span>coordinates<span class="w"> </span>when<span class="w"> </span>printing<span class="w"> </span>them<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>unit<span class="w"> </span>cell
-<span class="w">    </span><span class="nv">iwrap</span><span class="o">=</span><span class="m">1</span>,
-<span class="w">        </span>
 <span class="w">    </span>!<span class="w"> </span>Restraints
-<span class="w">    </span><span class="nv">nmropt</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>Turn<span class="w"> </span>on<span class="w"> </span>restraints
-
+<span class="w">    </span><span class="nv">nmropt</span><span class="o">=</span><span class="m">1</span>,
 <span class="w"> </span>/
-<span class="w"> </span>
-<span class="w"> </span><span class="p">&amp;</span>wt<span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s1">&#39;DUMPFREQ&#39;</span>,<span class="w"> </span><span class="nv">istep1</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>/<span class="w"> </span>!<span class="w"> </span>Print<span class="w"> </span>restraint<span class="w"> </span>value<span class="w"> </span>every<span class="w"> </span><span class="m">10</span><span class="w"> </span>steps
+<span class="w"> </span><span class="p">&amp;</span>wt<span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s1">&#39;DUMPFREQ&#39;</span>,<span class="w"> </span><span class="nv">istep1</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>/
 <span class="w"> </span><span class="p">&amp;</span>wt<span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s1">&#39;END&#39;</span><span class="w"> </span>/
-<span class="w"> </span><span class="nv">DISANG</span><span class="o">=</span>cv__NUMBER__.rst<span class="w">  </span>
-<span class="w"> </span><span class="nv">DUMPAVE</span><span class="o">=</span>prod__NUMBER__.cv<span class="w"> </span>
-
-<span class="w"> </span>/
+<span class="w"> </span><span class="nv">DISANG</span><span class="o">=</span>cv__NUMBER__.rst
+<span class="w"> </span><span class="nv">DUMPAVE</span><span class="o">=</span>prod__NUMBER__.cv
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-5">
-Template for “cv.rst”</label><div class="sd-tab-content docutils">
-<div class="docutils">
+cv.rst</label><div class="sd-tab-content docutils">
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span><span class="p">&amp;</span>rst
 <span class="w">  </span><span class="nv">iat</span><span class="o">=</span>-1,-1,
 <span class="w">  </span><span class="nv">iresid</span><span class="o">=</span><span class="m">0</span>,
 <span class="w">  </span><span class="nv">igr1</span><span class="o">=</span><span class="m">1</span>,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,
 <span class="w">  </span><span class="nv">igr2</span><span class="o">=</span><span class="m">23</span>,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,
-<span class="w">  </span><span class="nv">r1</span><span class="o">=</span>-20,<span class="w"> </span><span class="nv">r2</span><span class="o">=</span>__VALUE,<span class="w"> </span><span class="nv">r3</span><span class="o">=</span>__VALUE__,<span class="w"> </span><span class="nv">r4</span><span class="o">=</span><span class="m">20</span>,<span class="w"> </span>
+<span class="w">  </span><span class="nv">r1</span><span class="o">=</span>-20,<span class="w"> </span><span class="nv">r2</span><span class="o">=</span>__VALUE__,<span class="w"> </span><span class="nv">r3</span><span class="o">=</span>__VALUE__,<span class="w"> </span><span class="nv">r4</span><span class="o">=</span><span class="m">20</span>,
 <span class="w">  </span><span class="nv">rk2</span><span class="o">=</span><span class="m">10</span>.0,<span class="w"> </span><span class="nv">rk3</span><span class="o">=</span><span class="m">10</span>.0,
-<span class="w"> </span><span class="p">&amp;</span>end
+<span class="w"> </span>/
 </pre></div>
 </div>
 </div>
 </div>
+<section id="which-number-goes-where">
+<h3><span class="section-number">5.4.5.4.1. </span>Which number goes where??<a class="headerlink" href="#which-number-goes-where" title="Link to this heading">#</a></h3>
+<p>Remember those <a class="reference internal" href="../01-commandline/bash/bash-loops.html"><span class="std std-doc">Bash loops</span></a>? We’ll use one to replace <code class="docutils literal notranslate"><span class="pre">__NUMBER__</span></code> with the window number and <code class="docutils literal notranslate"><span class="pre">__VALUE__</span></code> with the target distance. The <code class="docutils literal notranslate"><span class="pre">g</span></code> in the second <code class="docutils literal notranslate"><span class="pre">sed</span></code> command is important. We have <strong>two</strong> values to replace on the same line!</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>number<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">value</span><span class="o">=</span><span class="k">$((</span><span class="m">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">(</span><span class="nv">number</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="o">)</span>
+<span class="w">    </span>sed<span class="w"> </span><span class="s2">&quot;s/__NUMBER__/</span><span class="nv">$number</span><span class="s2">/g&quot;</span><span class="w"> </span>prod.mdin<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;prod</span><span class="nv">$number</span><span class="s2">.mdin&quot;</span>
+<span class="w">    </span>sed<span class="w"> </span><span class="s2">&quot;s/__VALUE__/</span><span class="nv">$value</span><span class="s2">/g&quot;</span><span class="w"> </span>cv.rst<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;cv</span><span class="nv">$number</span><span class="s2">.rst&quot;</span>
+<span class="k">done</span>
+</pre></div>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>CHANGE THE FOLLOWING PATTERNS:</strong></p>
+<p>Take a look at window 1 before running anything.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;DISANG|DUMPAVE&#39;</span><span class="w"> </span>prod1.mdin
+grep<span class="w"> </span><span class="s1">&#39; r2=&#39;</span><span class="w"> </span>cv1.rst
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> DISANG=cv1.rst
+ DUMPAVE=prod1.cv
+  r1=-20, r2=8, r3=8, r4=20,
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What did I just tell sander to do?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ul class="simple">
-<li><p>“__VALUE__” is the restraint VALUE… 4, 8, 12, or 16</p></li>
-<li><p>“__NUMBER__” with corresponding run… 0, 1, 2, or 3</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">nmropt=1</span></code> turns on Amber’s NMR restraint options. <code class="docutils literal notranslate"><span class="pre">DISANG</span></code> tells <code class="docutils literal notranslate"><span class="pre">sander</span></code> where to read the restraint. <code class="docutils literal notranslate"><span class="pre">DUMPAVE</span></code> tells it where to write the measurements.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">iat=-1,-1</span></code> tells <code class="docutils literal notranslate"><span class="pre">sander</span></code> to use two groups. With <code class="docutils literal notranslate"><span class="pre">iresid=0</span></code>, <code class="docutils literal notranslate"><span class="pre">igr1</span></code> and <code class="docutils literal notranslate"><span class="pre">igr2</span></code> list <strong>atom numbers</strong> for each molecule.</p></li>
+<li><p class="sd-card-text">Setting <code class="docutils literal notranslate"><span class="pre">r2</span></code> and <code class="docutils literal notranslate"><span class="pre">r3</span></code> to 8 gives the spring a single preferred distance of 8 Å. <code class="docutils literal notranslate"><span class="pre">rk2</span></code> and <code class="docutils literal notranslate"><span class="pre">rk3</span></code> control how stiff it is on either side (kcal/mol/Å²). <code class="docutils literal notranslate"><span class="pre">r1</span></code> and <code class="docutils literal notranslate"><span class="pre">r4</span></code> mark where the quadratic potential changes to a linear one. We can’t actually have a distance of −20 Å!</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">DUMPFREQ</span></code> is set to 10 steps. We save a frame every 1,000 steps (<code class="docutils literal notranslate"><span class="pre">ntwx</span></code>), so we’ll have 100 times as many distance measurements as frames.</p></li>
 </ul>
 </div>
-<p>Since this simulation will take some time, we will start the job first and then look into the details of the files.</p>
+</details></section>
 </section>
-</section>
-<section id="run-md-with-bash-script">
-<h2><span class="section-number">5.2.2.4. </span>Run MD with Bash Script<a class="headerlink" href="#run-md-with-bash-script" title="Link to this heading">#</a></h2>
-<p>Instead of running each simulation one command at a time (like we did in the <code class="docutils literal notranslate"><span class="pre">simple</span></code> tutorial), we can write a script to run it for us! Make a file called, <code class="docutils literal notranslate"><span class="pre">vi</span> <span class="pre">runmd.sh</span></code> with:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<section id="run-md-with-a-bash-script">
+<span id="run-md-with-bash-script"></span><h2><span class="section-number">5.4.5.5. </span>Run MD with a Bash Script<a class="headerlink" href="#run-md-with-a-bash-script" title="Link to this heading">#</a></h2>
+<p>Instead of running each simulation one command at a time (like we did in <code class="docutils literal notranslate"><span class="pre">simple</span></code>), make a file called <code class="docutils literal notranslate"><span class="pre">runmd.sh</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="nb">set</span><span class="w"> </span>-e
 
-date
+<span class="nv">top</span><span class="o">=</span>step3_pbcsetup.parm7
+sander<span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>min.mdin<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$top</span><span class="s2">&quot;</span><span class="w"> </span>-c<span class="w"> </span>step3_pbcsetup.rst7<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>min.mdout<span class="w"> </span>-r<span class="w"> </span>min.ncrst<span class="w"> </span>-inf<span class="w"> </span>min.mdinfo
 
-<span class="nv">sander</span><span class="o">=</span><span class="s2">&quot;sander&quot;</span>
+sander<span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>heat.mdin<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$top</span><span class="s2">&quot;</span><span class="w"> </span>-c<span class="w"> </span>min.ncrst<span class="w"> </span>-ref<span class="w"> </span>min.ncrst<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span>heat.mdout<span class="w"> </span>-r<span class="w"> </span>heat.ncrst<span class="w"> </span>-inf<span class="w"> </span>heat.mdinfo<span class="w"> </span>-x<span class="w"> </span>heat.nc
 
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>min.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>step3_pbcsetup.rst7<span class="w"> </span>-o<span class="w"> </span>min.mdout<span class="w"> </span>-r<span class="w"> </span>min.ncrst<span class="w"> </span>-inf<span class="w"> </span>min.mdinfo
-
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>heat.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>min.ncrst<span class="w"> </span>-o<span class="w"> </span>heat.mdout<span class="w"> </span>-r<span class="w"> </span>heat.ncrst<span class="w"> </span>-inf<span class="w"> </span>heat.mdinfo<span class="w"> </span>-ref<span class="w"> </span>min.ncrst<span class="w"> </span>-x<span class="w"> </span>heat.nc
-
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>prod0.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>heat.ncrst<span class="w"> </span>-o<span class="w"> </span>prod0.mdout<span class="w"> </span>-r<span class="w"> </span>prod0.ncrst<span class="w"> </span>-inf<span class="w"> </span>prod0.mdinfo<span class="w"> </span>-x<span class="w"> </span>prod0.nc
-
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>prod1.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>prod0.ncrst<span class="w"> </span>-o<span class="w"> </span>prod1.mdout<span class="w"> </span>-r<span class="w"> </span>prod1.ncrst<span class="w"> </span>-inf<span class="w"> </span>prod1.mdinfo<span class="w"> </span>-x<span class="w"> </span>prod1.nc
-
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>prod2.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>prod1.ncrst<span class="w"> </span>-o<span class="w"> </span>prod2.mdout<span class="w"> </span>-r<span class="w"> </span>prod2.ncrst<span class="w"> </span>-inf<span class="w"> </span>prod2.mdinfo<span class="w"> </span>-x<span class="w"> </span>prod2.nc
-
-<span class="nv">$sander</span><span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span>prod3.mdin<span class="w"> </span>-p<span class="w"> </span>step3_pbcsetup.parm7<span class="w"> </span>-c<span class="w"> </span>prod2.ncrst<span class="w"> </span>-o<span class="w"> </span>prod3.mdout<span class="w"> </span>-r<span class="w"> </span>prod3.ncrst<span class="w"> </span>-inf<span class="w"> </span>prod3.mdinfo<span class="w"> </span>-x<span class="w"> </span>prod3.nc
-
-date
+<span class="nv">restart</span><span class="o">=</span>heat.ncrst
+<span class="k">for</span><span class="w"> </span>number<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">run</span><span class="o">=</span><span class="s2">&quot;prod</span><span class="nv">$number</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Starting </span><span class="nv">$run</span><span class="s2"> from </span><span class="nv">$restart</span><span class="s2">&quot;</span>
+<span class="w">    </span>sander<span class="w"> </span>-O<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.mdin&quot;</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$top</span><span class="s2">&quot;</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$restart</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-o<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.mdout&quot;</span><span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.ncrst&quot;</span><span class="w"> </span>-inf<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.mdinfo&quot;</span><span class="w"> </span>-x<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.nc&quot;</span>
+<span class="w">    </span><span class="nv">restart</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$run</span><span class="s2">.ncrst&quot;</span>
+<span class="k">done</span>
 </pre></div>
 </div>
-<p>After saving the file, run the script in as a background process with the <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> symbol:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>runmd.sh<span class="w"> </span><span class="p">&amp;</span>
+<p>The first window starts with <code class="docutils literal notranslate"><span class="pre">heat.ncrst</span></code>. The next one starts with <code class="docutils literal notranslate"><span class="pre">prod0.ncrst</span></code>, etc. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">-e</span></code> stops this script if a command returns an error. The <code class="docutils literal notranslate"><span class="pre">-O</span></code> option lets <code class="docutils literal notranslate"><span class="pre">sander</span></code> overwrite files, so make sure you’re in your new project folder!</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
+bash<span class="w"> </span>runmd.sh
 </pre></div>
 </div>
-<p>While we wait for this job to run, we can look at file we made.</p>
-<p><span style="font-size:1.5em;"><strong>Options in <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code></strong></span></p>
-<p>The last 10 lines of <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code> are:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w">    </span>!<span class="w"> </span>Restraints
-<span class="w">    </span><span class="nv">nmropt</span><span class="o">=</span><span class="m">1</span>,<span class="w">      </span>!<span class="w"> </span>Turn<span class="w"> </span>on<span class="w"> </span>restraints
-
-<span class="w"> </span>/
-<span class="w"> </span>
-<span class="w"> </span><span class="p">&amp;</span>wt<span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s1">&#39;DUMPFREQ&#39;</span>,<span class="w"> </span><span class="nv">istep1</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>/<span class="w"> </span>!<span class="w"> </span>Print<span class="w"> </span>restraint<span class="w"> </span>value<span class="w"> </span>every<span class="w"> </span><span class="m">10</span><span class="w"> </span>steps
-<span class="w"> </span><span class="p">&amp;</span>wt<span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="s1">&#39;END&#39;</span><span class="w"> </span>/
-<span class="w"> </span><span class="nv">DISANG</span><span class="o">=</span>cv__NUMBER__.rst<span class="w">  </span>
-<span class="w"> </span><span class="nv">DUMPAVE</span><span class="o">=</span>prod__NUMBER__.cv<span class="w"> </span>
-
-<span class="w"> </span>/
+<p>You can follow along in a second terminal with <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">~/Tutorials/distance/heat.mdout</span></code>. Change the filename as the script moves on.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Can I keep using the same terminal?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If you haven’t started the script yet, you can run it in the background with <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">runmd.sh</span> <span class="pre">&amp;</span></code>. Use <code class="docutils literal notranslate"><span class="pre">jobs</span></code> to check on it and <code class="docutils literal notranslate"><span class="pre">wait</span></code> to wait for your background jobs to finish. Keep the terminal open and don’t start a second copy!!</p>
+</div>
+</details><p>Once it’s done, check that all four windows made it to step 10,000. I use <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">1</span></code> to get just the first match in each file so I can skip the averages printed at the end.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s1">&#39;NSTEP.*= *10000 &#39;</span><span class="w"> </span>prod<span class="o">[</span><span class="m">0</span>-3<span class="o">]</span>.mdout
 </pre></div>
 </div>
-<p><span style="font-size:1.5em;"><strong>Options in <code class="docutils literal notranslate"><span class="pre">cv.rst</span></code></strong></span></p>
-<p>This file follows:</p>
-<p><code class="docutils literal notranslate"><span class="pre">iresid</span></code> - <code class="docutils literal notranslate"><span class="pre">iresid=0</span></code> Use atom numbering (Turning this on, <code class="docutils literal notranslate"><span class="pre">resid=1</span></code>, seems to not work on my laptop which is why we use atom numbering).
-<code class="docutils literal notranslate"><span class="pre">igr1</span></code> - Center of mass (COM) of the first residue.
-<code class="docutils literal notranslate"><span class="pre">igr2</span></code> - Center of mass (COM) of the second residue.
-<code class="docutils literal notranslate"><span class="pre">r1..r4</span></code> - The shape of the potential.
-<code class="docutils literal notranslate"><span class="pre">rk2..rk3</span></code> - Restraint force constant (kcal/mol)</p>
-<p><strong>PHEWWWW</strong>*, that was kind of confusing, huh?</p>
 </section>
-<section id="visualize-and-analysis">
-<h2><span class="section-number">5.2.2.5. </span>Visualize and Analysis<a class="headerlink" href="#visualize-and-analysis" title="Link to this heading">#</a></h2>
-<p>Now you can visual the results with VMD or Chimera, and perform some analysis.</p>
+<section id="did-my-restraint-work">
+<span id="distance-analysis"></span><span id="visualize-and-analysis"></span><h2><span class="section-number">5.4.5.6. </span>Did my restraint work??<a class="headerlink" href="#did-my-restraint-work" title="Link to this heading">#</a></h2>
+<p>If you’re following along with my files, <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/Tutorials/references/distance</span></code>. Otherwise, stay in <code class="docutils literal notranslate"><span class="pre">~/Tutorials/distance</span></code>. Load <code class="docutils literal notranslate"><span class="pre">step3_pbcsetup.parm7</span></code> in VMD and add <code class="docutils literal notranslate"><span class="pre">prod0.nc</span></code> through <code class="docutils literal notranslate"><span class="pre">prod3.nc</span></code> in order to the same molecule. Try hiding the water with the selection <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">water</span></code>.</p>
+<p>I asked for <strong>8 Å</strong> in window 1. Let’s see what I got. The first column is the step within this window and the second is the distance in Å. Your numbers will probably be a little different.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>prod1.cv
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>prod1.cv
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>       0     4.050
+      10     4.077
+      20     4.156
+    9970     8.053
+    9980     8.056
+    9990     8.062
+</pre></div>
+</div>
+<p>Wait… why does the first line say <strong>4.050 Å</strong>?? Look at the restart file we used! We just finished the 4 Å window. Changing the restraint doesn’t instantly put the molecules 8 Å apart.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_images/simulation-restraints.svg"><img alt="The measured center-of-mass distance fluctuates around each target after a short adjustment when the target changes from 4 to 8, 12 and finally 15 angstroms." src="../../_images/simulation-restraints.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.4 </span><span class="caption-text">I plotted the distances from my four reference files. Each window starts from the last structure of the previous run. My last target was <strong>15 Å</strong>. If you used the loop above, yours is <strong>16 Å</strong>.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Can I get the same distance from the trajectory?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Save this as <code class="docutils literal notranslate"><span class="pre">distance.in</span></code>. By default, CPPTRAJ calculates the distance between the centers of mass of the two atom selections. Here I’ve selected each molecule by <strong>residue number</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>parm step3_pbcsetup.parm7
+trajin prod1.nc
+distance com :1-3 :4-6 out compare.dat
+run
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cpptraj<span class="w"> </span>-i<span class="w"> </span>distance.in
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span>compare.dat
+awk<span class="w"> </span><span class="s1">&#39;$1 == 1000&#39;</span><span class="w"> </span>prod1.cv
+</pre></div>
+</div>
+<p class="sd-card-text">The first column in <code class="docutils literal notranslate"><span class="pre">compare.dat</span></code> is the <strong>frame</strong>. The first column in <code class="docutils literal notranslate"><span class="pre">prod1.cv</span></code> is the <strong>step</strong> within this window. Frame 1 was saved at step 1,000 (1 ps). In my files I get 8.1580 Å from the trajectory and 8.158 Å from <code class="docutils literal notranslate"><span class="pre">prod1.cv</span></code>. Compare the two values from your own run!</p>
+</div>
+</details><p><strong>PHEWWWW</strong>, that was kind of confusing, huh?</p>
+<p>We can see that the molecules respond to the restraint. I wouldn’t use these four short runs to measure how fast the molecules diffuse apart or calculate a binding free energy. For an umbrella sampling calculation I’d first equilibrate the water density, let each window settle, collect more data and check that neighboring windows sample overlapping distances.</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="simple.html"><span class="std std-doc">Alanine dipeptide in water</span></a> · <a class="reference internal" href="claisen.html"><span class="std std-doc">Claisen rearrangement</span></a> · <a class="reference internal" href="analysis.html"><span class="std std-doc">Analysis</span></a></p>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -924,7 +945,7 @@ date
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.2.1. </span>Simple MD Tutorial of Alanine Dipeptide</p>
+        <p class="prev-next-title"><span class="section-number">5.4.4. </span>Simple MD Tutorial of Alanine Dipeptide</p>
       </div>
     </a>
     <a class="right-next"
@@ -932,7 +953,7 @@ date
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.2.3. </span>QM/MM Simulation of the Claisen Rearrangment Reaction</p>
+        <p class="prev-next-title"><span class="section-number">5.4.6. </span>QM/MM Simulation of the Claisen Rearrangement Reaction</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -948,19 +969,22 @@ date
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-files-folders">5.2.2.1. Prepare Files &amp; Folders</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-topology-and-coordinate-files">5.2.2.2. Make Topology and Coordinate Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-md-inputs-simulation-settings">5.2.2.3. Prepare MD Inputs - Simulation Settings</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restraint-files">5.2.2.3.1. Restraint Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-files-folders">5.4.5.1. Prepare Files &amp; Folders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-topology-and-coordinate-files">5.4.5.2. Make Topology and Coordinate Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-md-inputs-simulation-settings">5.4.5.3. Prepare MD Inputs - Simulation Settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restraint-files">5.4.5.4. Restraint Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-number-goes-where">5.4.5.4.1. Which number goes where??</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-md-with-bash-script">5.2.2.4. Run MD with Bash Script</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-and-analysis">5.2.2.5. Visualize and Analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-md-with-a-bash-script">5.4.5.5. Run MD with a Bash Script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-my-restraint-work">5.4.5.6. Did my restraint work??</a></li>
 </ul>
   </nav></div>
 

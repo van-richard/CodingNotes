@@ -1,44 +1,29 @@
-# `rm`
+# rm
 
-`rm` permanently removes files or directories.
-
-## Common `rm` usage
-
-```{caution}
-This command permanently deletes files and folders. There is no trash can to recover accidental deletions.
-```
-
-- Use `rm` (Remove) to delete files/folders.
-
-```bash
-# Delete file1.txt
-rm file1.txt
-```
-
-### Deleting Multiple Files
-
-```bash
-# Deleting 2 files named, file1.txt and file2.txt
-rm file1.txt file2.txt
-```
-
-### Deleting Folders
-
-- Like `cp`, you need the option `-r` to delete a folder
-- `-f` can force delete
-
-```bash
-# Delete entire folder called directory/
-rm -r directory/
-
-# Force delete all contents with `-f`
-rm -rf directory/
-```
-
-:::{code} bash
-rm file.txt
+:::{index} ! delete file
 :::
 
-:::{code} bash
-rm -r directory/
+## Delete a file
+
+:::{caution}
+`rm` skips the Trash. I double check which folder I'm in AND which files I'm about to delete. Especially on a supercomputer!!
 :::
+
+Say I made a scratch copy called `ala-test.xyz`. Before I remove it, I check where I am and look at the file details.
+
+```bash
+pwd
+ls -l ala-test.xyz
+```
+
+If this is the copy I meant to delete, I'd use `rm -i ala-test.xyz`. The `-i` option asks for confirmation. Type `n` and press `Enter` to keep the file.
+
+What if I made two copies?? I can give `rm -i` both filenames. It'll ask me about each file separately.
+
+## Remove a directory
+
+- For an empty directory, I use `rmdir`. It'll complain if there's anything inside.
+- `rm -r` also deletes the contents, including hidden files and subfolders.
+- `-f` skips confirmation prompts. Be careful with commands copied from somebody else's notes (including mine...).
+
+**More notes** · [Commands](toc.md) · [List hidden files](ls.md) · [Move a file](mv.md) · [Keep a copy](cp.md)

@@ -1,79 +1,124 @@
-# My dotfile 
+# My dotfile
 
-- Create a `.vimrc` file by `vi ~/.vimrc` 
+Every time I open a file I want to see the line numbers. Am I supposed to type `:set number` every single time??
+
+Try it once inside [Vim](vi.md).
+
+```vim
+:set number
+```
+
+Now quit Vim and open it again. Where did my numbers go??
+
+If I want Vim to remember a setting, I put it in a text file called `.vimrc` in my home directory. From my **terminal**, I use
 
 ```bash
-" line numbers
+vim ~/.vimrc
+```
+
+If you already have a `.vimrc`, take a look at what's in it before changing anything. Here are a few lines I'd start with.
+
+```vim
+" Show line numbers
 set number
 
-" syntax highlight
+" Color the code according to the type of file I'm editing
 syntax on
 
-" ignore case in search
+" Show matches as I type my search
+set incsearch
+```
+
+Notice there's no `:` in front of `set` in the file. Lines starting with `"` are comments. Save and quit with `Esc`, `:wq` and `Enter`. The next time I start Vim it'll read those settings.
+
+If you use Vim on the supercomputer, it reads the `.vimrc` in your home directory **on the supercomputer**. Same idea as the [Bash dotfiles](../bash/bash-startup.md).
+
+## A few more things in my `.vimrc`
+
+Some of these might drive you crazy. Pick and choose what works for you!!
+
+:::{dropdown} Searching
+
+```vim
 set ignorecase
 set smartcase
 set incsearch
+set nohlsearch
 set lazyredraw
 set magic
 set showmatch
-set mat=2
+set matchtime=2
+```
 
-" Disable highlight when <leader><cr> is pressed
-" "map <silent> <leader><cr> :noh<cr>
-set nohlsearch
+With `ignorecase` and `smartcase`, `/ala` finds both `ala` and `ALA`. If I search for `/ALA`, Vim pays attention to capitalization. `nohlsearch` turns off persistent highlighting after my search.
+:::
 
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"""" file management       
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+:::{dropdown} Tabs, indentation and wrapping
 
-" start at last positoin
-au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
-
-
-" text/tab/index
-set expandtab           " use spaces
-set shiftwidth=4        " 1 tab = 4 spaces
+```vim
+set expandtab
+set shiftwidth=4
 set tabstop=4
-set softtabstop=4       " 
-set lbr
-set tw=500              " line break @ 500 characters
-set ai " auto indent 
-set si " smart indent
-set wrap " wrap lines
-
-" filetype plugins
+set softtabstop=4
+set linebreak
+set textwidth=500
+set autoindent
+set smartindent
+set wrap
 filetype plugin indent on
-
-" correct backspace
 set backspace=eol,start,indent
 set whichwrap+=<,>,h,l
+```
 
-" auto update
+I use spaces for indentation. `wrap` lets a long line continue on the screen. `textwidth` can actually insert a newline while I'm typing, so check this setting if your input file requires one long line.
+:::
+
+:::{dropdown} Remember my position and check for changes
+
+```vim
 set autoread
-au FocusGained, BufEnter * silent? checktime
+augroup my_files
+    autocmd!
+    autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | execute "normal! g'\"" | endif
+    autocmd FocusGained,BufEnter * checktime
+augroup END
+```
 
-" spell check
-map <leader>ss :setlocal spell!<cr>
+When I open a file again, I like to start on the line where I left off. I also have Vim check whether the file changed outside the editor. `autoread` reloads it automatically if I don't have unsaved edits.
 
-" files/backup/undo
-set noswapfile
-" set nobackup
-set nowb
+In my older settings I had `set noswapfile` and `set nowritebackup`. Those turn off the swap file and the temporary backup Vim can make while writing. I'd leave the defaults alone when starting out, especially if your SSH connection drops in the middle of editing a file!
+:::
 
-" auto close 
-inoremap " ""<left>
-inoremap ' ''<left>
-inoremap ( ()<left>
-inoremap [ []<left>
-inoremap { {}<left>
-inoremap {<CR> {<CR>}<ESC>O
-inoremap {;<CR> {<CR>};<ESC>O
+:::{dropdown} Spell check, closing brackets and quotes
 
-" turn off sound
+```vim
+nnoremap <leader>ss :setlocal spell!<CR>
+
+inoremap " ""<Left>
+inoremap ' ''<Left>
+inoremap ( ()<Left>
+inoremap [ []<Left>
+inoremap { {}<Left>
+inoremap {<CR> {<CR>}<Esc>O
+inoremap {;<CR> {<CR>};<Esc>O
+```
+
+With the default leader key, typing `\ss` in Normal mode toggles spell checking. In Insert mode, if I type `(`, Vim gives me the closing parenthesis too and puts the cursor between them. If you're wondering why my cursor keeps jumping around.... this is probably why.
+:::
+
+:::{dropdown} Turn off the bell
+
+```vim
 set noerrorbells
 set novisualbell
 set t_vb=
-set tm=500
+set timeoutlen=500
 if has("gui_macvim")
-        autocmd GUIEnter * set vb t_vb=
+    autocmd GUIEnter * set visualbell t_vb=
 endif
+```
+
+The last part is specific to MacVim. `timeoutlen` is how long Vim waits, in milliseconds, for the rest of a key mapping.
+:::
+
+**More notes** · [My Vim cheat sheet](vi.md) · [Bash startup files](../bash/bash-startup.md) · [Keep track of changes with Git](../git/git.md)

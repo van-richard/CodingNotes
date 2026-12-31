@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.4.21. rsync &#8212; CodingNotes</title>
+    <title>rsync &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,18 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01-commandline/commands/rsync';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/01-commandline/commands/rsync.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2.4.22. sbatch" href="sbatch.html" />
-    <link rel="prev" title="2.4.20. rm" href="rm.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -158,7 +152,7 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../toc.html">
     command line
   </a>
@@ -174,7 +168,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -312,8 +306,10 @@
       
       
       
+        
+      
       <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -335,7 +331,7 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../toc.html">
     command line
   </a>
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -435,72 +431,6 @@
     
   </div>
   
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-<nav class="bd-docs-nav bd-links"
-     aria-label="Section Navigation">
-  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.1. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.1.6. Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.1.7. Loops</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.1.8. DotFiles</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../vim/vi.html">2.2. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-9.html">2.2.4. install vim version 9+ on linux ubuntu 20+</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-vimrc.html">2.2.5. My dotfile</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.3. <code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.3.4. Branching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.3.5. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.3.6. General Use Cases</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="toc.html">2.4. Commands</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="awk.html">2.4.1. <code class="docutils literal notranslate"><span class="pre">awk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="cat.html">2.4.2. <code class="docutils literal notranslate"><span class="pre">cat</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="cd.html">2.4.3. <code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="chsh.html">2.4.4. <code class="docutils literal notranslate"><span class="pre">chsh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="cp.html">2.4.5. <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="echo.html">2.4.6. <code class="docutils literal notranslate"><span class="pre">echo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="grep.html">2.4.7. <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="head.html">2.4.8. <code class="docutils literal notranslate"><span class="pre">head</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="help.html">2.4.9. <code class="docutils literal notranslate"><span class="pre">help</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="less.html">2.4.10. <code class="docutils literal notranslate"><span class="pre">less</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="ls.html">2.4.11. <code class="docutils literal notranslate"><span class="pre">ls</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="lsblk.html">2.4.12. <code class="docutils literal notranslate"><span class="pre">lsblk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="lscpu.html">2.4.13. <code class="docutils literal notranslate"><span class="pre">lscpu</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="man.html">2.4.14. <code class="docutils literal notranslate"><span class="pre">man</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="mkdir.html">2.4.15. <code class="docutils literal notranslate"><span class="pre">mkdir</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="module.html">2.4.16. <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="mount.html">2.4.17. <code class="docutils literal notranslate"><span class="pre">mount</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="mv.html">2.4.18. <code class="docutils literal notranslate"><span class="pre">mv</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="pwd.html">2.4.19. <code class="docutils literal notranslate"><span class="pre">pwd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="rm.html">2.4.20. <code class="docutils literal notranslate"><span class="pre">rm</span></code></a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.4.21. <code class="docutils literal notranslate"><span class="pre">rsync</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="sbatch.html">2.4.22. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="scancel.html">2.4.23. <code class="docutils literal notranslate"><span class="pre">scancel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="scp.html">2.4.24. <code class="docutils literal notranslate"><span class="pre">scp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="sed.html">2.4.25. <code class="docutils literal notranslate"><span class="pre">sed</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="seq.html">2.4.26. <code class="docutils literal notranslate"><span class="pre">seq</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="setfacl.html">2.4.27. <code class="docutils literal notranslate"><span class="pre">setfacl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="sinfo.html">2.4.28. <code class="docutils literal notranslate"><span class="pre">sinfo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="sort.html">2.4.29. <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh.html">2.4.30. <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-keygen.html">2.4.31. <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="tail.html">2.4.32. <code class="docutils literal notranslate"><span class="pre">tail</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="tar.html">2.4.33. <code class="docutils literal notranslate"><span class="pre">tar</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="touch.html">2.4.34. <code class="docutils literal notranslate"><span class="pre">touch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="trap.html">2.4.35. <code class="docutils literal notranslate"><span class="pre">trap</span></code></a></li>
-</ul>
-</details></li>
-</ul>
-</div>
-</nav></div>
-    </div>
-  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -536,13 +466,7 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
-    
-    <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">2. </span>command line</a></li>
-    
-    
-    <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">2.4. </span>Commands</a></li>
-    
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.4.21. </span><code class="docutils literal notranslate"><span class="pre">rsync</span></code></span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">rsync</span></li>
   </ul>
 </nav>
 </div>
@@ -560,84 +484,82 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="rsync">
-<h1><span class="section-number">2.4.21. </span><code class="docutils literal notranslate"><span class="pre">rsync</span></code><a class="headerlink" href="#rsync" title="Link to this heading">#</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">rsync</span></code> synchronizes files and directories between locations.</p>
-<section id="common-rsync-usage">
-<h2><span class="section-number">2.4.21.1. </span>Common <code class="docutils literal notranslate"><span class="pre">rsync</span></code> usage<a class="headerlink" href="#common-rsync-usage" title="Link to this heading">#</a></h2>
-<p>Since I typically use <code class="docutils literal notranslate"><span class="pre">rsync</span></code> to transfer folders, I will not cover using this command for transferring files. You can use <code class="docutils literal notranslate"><span class="pre">scp</span></code> for that.</p>
-<p>The notation for <code class="docutils literal notranslate"><span class="pre">rsync</span></code> looks like:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span><span class="o">[</span>source<span class="o">]</span>/<span class="w"> </span><span class="o">[</span>destination<span class="o">]</span>
+<h1>rsync<a class="headerlink" href="#rsync" title="Link to this heading">#</a></h1>
+<section id="upload-a-folder-to-a-supercomputer">
+<span id="index-0"></span><span id="common-rsync-usage"></span><h2>Upload a folder to a supercomputer<a class="headerlink" href="#upload-a-folder-to-a-supercomputer" title="Link to this heading">#</a></h2>
+<p>I usually use <code class="docutils literal notranslate"><span class="pre">scp</span></code> to send a single file. If I’m copying the same folder over and over again, I’d rather skip the files that haven’t changed!</p>
+<p>I’m using Brandeis HPCC. Change <code class="docutils literal notranslate"><span class="pre">username</span></code> to yours and use <a class="reference internal" href="../../02-hpc/ssh-login.html"><span class="std std-doc">your cluster’s address</span></a>. If you set up <a class="reference internal" href="../../02-hpc/ssh-config.html"><span class="std std-doc">SSH shortcuts</span></a>, you can shorten <code class="docutils literal notranslate"><span class="pre">username&#64;hpcc.brandeis.edu</span></code> to <code class="docutils literal notranslate"><span class="pre">hpcc</span></code>.</p>
+<p>From my <strong>laptop</strong>, I preview the changes with a dry run (<code class="docutils literal notranslate"><span class="pre">-n</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-avni<span class="w"> </span>inputs/<span class="w"> </span>username@hpcc.brandeis.edu:inputs/
 </pre></div>
 </div>
-<p>Where <code class="docutils literal notranslate"><span class="pre">[source]</span></code> is the reference folder, and <code class="docutils literal notranslate"><span class="pre">[destination]</span></code> is the folder you want <strong>updated</strong>  (i.e., to match the reference folder). Some examples of syncing directories from:</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-0">
-Local to Server</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-avuim<span class="w"> </span>directory/<span class="w"> </span>van@pete.hpc.okstate.edu:/path/to/directory<span class="w"> </span>
+<p>If the list looks right, I remove the <code class="docutils literal notranslate"><span class="pre">n</span></code> and run <code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">-avi</span> <span class="pre">inputs/</span> <span class="pre">username&#64;hpcc.brandeis.edu:inputs/</span></code>. This can overwrite files at the destination.</p>
+</section>
+<section id="download-results-to-my-laptop">
+<h2>Download results to my laptop<a class="headerlink" href="#download-results-to-my-laptop" title="Link to this heading">#</a></h2>
+<p>Now I put the remote folder first. I want a copy of the results in <code class="docutils literal notranslate"><span class="pre">runs/</span></code> on the cluster. I’m still typing on my laptop!</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-avni<span class="w"> </span>username@hpcc.brandeis.edu:runs/<span class="w"> </span>runs/
 </pre></div>
 </div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-1">
-Server to Local</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rsync<span class="w"> </span>-avuim<span class="w"> </span>van@pete.hpc.okstate.edu:/path/to/directory/<span class="w"> </span>directory<span class="w">  </span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>I included the options, <code class="docutils literal notranslate"><span class="pre">-avuim</span></code>, where:</p>
+<p>Again, this is a preview. Drop the <code class="docutils literal notranslate"><span class="pre">n</span></code> when you’re ready to copy.</p>
+</section>
+<section id="why-did-i-get-a-folder-inside-a-folder">
+<h2>Why did I get a folder inside a folder??<a class="headerlink" href="#why-did-i-get-a-folder-inside-a-folder" title="Link to this heading">#</a></h2>
+<p>Say I have <code class="docutils literal notranslate"><span class="pre">inputs/ala.xyz</span></code> and an empty folder called <code class="docutils literal notranslate"><span class="pre">backup</span></code> on my laptop.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Option</p></th>
-<th class="head"><p>Meaning</p></th>
+<tr class="row-odd"><th class="head"><p>Source and destination</p></th>
+<th class="head"><p>Where <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code> ends up</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>-a</p></td>
-<td><p><em>archive</em>, only sync the <code class="docutils literal notranslate"><span class="pre">[source]</span></code> and <code class="docutils literal notranslate"><span class="pre">[destination]</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inputs/</span> <span class="pre">backup/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">backup/ala.xyz</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>-v</p></td>
-<td><p><em>verbose</em>, print sync information on screen</p></td>
-</tr>
-<tr class="row-even"><td><p>-u</p></td>
-<td><p><em>update</em>,  skip files that are newer on the receiver</p></td>
-</tr>
-<tr class="row-odd"><td><p>-i</p></td>
-<td><p><em>inline</em>, update destination files in-place</p></td>
-</tr>
-<tr class="row-even"><td><p>-m</p></td>
-<td><p><em>prune</em> empty directory chains from file-list</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inputs</span> <span class="pre">backup/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">backup/inputs/ala.xyz</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>In the example where I sync from “Local to Server”, the <code class="docutils literal notranslate"><span class="pre">[source]</span></code> (from general notation) is <code class="docutils literal notranslate"><span class="pre">directory/</span></code>, you might have noticed it includes a <code class="docutils literal notranslate"><span class="pre">/</span></code>, whereas the <code class="docutils literal notranslate"><span class="pre">[destination]</span></code> does not. This trailing <code class="docutils literal notranslate"><span class="pre">/</span></code> means all contents (files and folders) from  the <code class="docutils literal notranslate"><span class="pre">[source]</span></code> (i.e. <code class="docutils literal notranslate"><span class="pre">directory/</span></code>). Without the trailing <code class="docutils literal notranslate"><span class="pre">/</span></code>, the <code class="docutils literal notranslate"><span class="pre">[source]</span></code> would be placed within <code class="docutils literal notranslate"><span class="pre">[destination]</span></code>. In other words, you made another copy of the <code class="docutils literal notranslate"><span class="pre">[source]</span></code> folder inside the destination folder rather than syncing the 2 (i.e. making <code class="docutils literal notranslate"><span class="pre">/path/to/directory/directory</span></code>)</p>
+<p>The trailing slash on the <strong>source</strong> tells <code class="docutils literal notranslate"><span class="pre">rsync</span></code> to copy the <em>contents</em> of that folder.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What do the options mean?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">Option</p></th>
+<th class="head"><p class="sd-card-text">Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-a</span></code></p></td>
+<td><p class="sd-card-text">Archive mode. Copy recursively and preserve attributes such as modification times</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
+<td><p class="sd-card-text">Verbose output</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
+<td><p class="sd-card-text">Dry run. Preview the transfer</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-i</span></code></p></td>
+<td><p class="sd-card-text">Itemize changes for each file</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-u</span></code></p></td>
+<td><p class="sd-card-text">Skip files that are newer at the destination</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">-m</span></code></p></td>
+<td><p class="sd-card-text">Prune empty directories from the transfer list</p></td>
+</tr>
+</tbody>
+</table>
 </div>
+<p class="sd-card-text">By default, <code class="docutils literal notranslate"><span class="pre">rsync</span></code> compares file sizes and modification times to decide what to skip. The commands above leave extra files at the destination alone.</p>
+</div>
+</details><p><strong>More notes</strong> · <a class="reference internal" href="toc.html"><span class="std std-doc">Commands</span></a> · <a class="reference internal" href="scp.html"><span class="std std-doc">Copy one file</span></a> · <a class="reference internal" href="../../02-hpc/ssh-copy.html"><span class="std std-doc">Transfer files</span></a></p>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/01-commandline/commands"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -648,24 +570,6 @@ Server to Local</label><div class="sd-tab-content docutils">
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
-    <a class="left-prev"
-       href="rm.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">2.4.20. </span><code class="docutils literal notranslate"><span class="pre">rm</span></code></p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="sbatch.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">2.4.22. </span><code class="docutils literal notranslate"><span class="pre">sbatch</span></code></p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
 </div>
                 </footer>
               
@@ -678,12 +582,16 @@ Server to Local</label><div class="sd-tab-content docutils">
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-rsync-usage">2.4.21.1. Common <code class="docutils literal notranslate"><span class="pre">rsync</span></code> usage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upload-a-folder-to-a-supercomputer">Upload a folder to a supercomputer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-results-to-my-laptop">Download results to my laptop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-did-i-get-a-folder-inside-a-folder">Why did I get a folder inside a folder??</a></li>
 </ul>
   </nav></div>
 

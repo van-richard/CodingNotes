@@ -1,35 +1,28 @@
-# `tar`
+# tar
 
-`tar` creates and extracts archive files.
+## Create a compressed archive
 
-## Common `tar` usage
+If I'm sending you an entire project, it's a lot easier to give you one file. `tar` stands for *tape archive*. I still use it even though I don't have any tapes...
 
-`tar` stands for tape archive. Archive files collect multiple files into one file for easier portability and storage.
-
-Example of opening `tar` files:
+From the folder **containing** `simple/`, I can create a new archive.
 
 ```bash
-tar xvf file.tar
+tar -czvf simple.tar.gz simple/
 ```
 
-Example of creating `tar` files:
+`c` creates the archive, `z` uses gzip, `v` prints the filenames and `f` tells `tar` the name of the archive. Pick a new name so you don't overwrite an existing archive!
 
-```bash
-tar cvf file.tar file
-```
+## List and extract files
 
-`gzip` compression on the `tar` Archive
+I like to check what's inside an archive **before** unpacking it. `t` lists the contents and `x` extracts them. Extract into an empty folder so you don't overwrite your own files.
 
-```bash
-tar cvzf folder.tar.gz folder # Creating tar
+| Archive | List contents | Extract files |
+| --- | --- | --- |
+| `.tar` | `tar -tf file.tar` | `tar -xf file.tar` |
+| `.tar.gz` | `tar -tzf file.tar.gz` | `tar -xzf file.tar.gz` |
+| `.tar.bz2` | `tar -tjf file.tar.bz2` | `tar -xjf file.tar.bz2` |
+| `.tar.xz` | `tar -tJf file.tar.xz` | `tar -xJf file.tar.xz` |
 
-tar xvzf folder.tar.gz # Extract tar 
-```
+See that last one? That's the format I used for `simple.tar.xz` in the [alanine dipeptide tutorial](../../04-simulation/simple.md).
 
-`bzip2` compression on `tar` Archive
-
-```bash
-tar cfvj folder.tar.bz2 folder # Creating tar
-
-tar xvjf folder.tar.bz2 # Extract tar
-```
+**More notes** · [Commands](toc.md) · [Transfer files](scp.md) · [Make a folder](mkdir.md)

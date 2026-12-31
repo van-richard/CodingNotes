@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,17 +47,13 @@
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
@@ -175,7 +171,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -354,7 +350,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="notebooks/03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -469,114 +465,90 @@
   <section class="tex2jax_ignore mathjax_ignore" id="preface">
 <h1>Preface<a class="headerlink" href="#preface" title="Link to this heading">#</a></h1>
 <p><em>dedicated to my one and only brain cell. Kudos.</em></p>
+<p>I spent an entire month figuring out how to get something to work. Surely I’ll remember how I did it…</p>
+<p>yeah, I forgot.<br />
+yeah, I wrote it down.<br />
+yeah, I also forgot where I wrote it down.</p>
+<p>Anyways… these are my computational chemistry notes :-)</p>
+<section id="what-did-i-forget">
+<span id="the-objective-here-and-stuff"></span><h2>what did I forget??<a class="headerlink" href="#what-did-i-forget" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What was I trying to do?</p></th>
+<th class="head"><p>Where I put it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>How do I log in without typing that ridiculously long hostname?</p></td>
+<td><p><a class="reference internal" href="notebooks/02-hpc/ssh-config.html"><span class="std std-doc">SSH config</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Where did my job go??</p></td>
+<td><p><a class="reference internal" href="notebooks/02-hpc/slurm.html#slurm-commands"><span class="std std-ref">Slurm commands</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>How did I compile Amber again?</p></td>
+<td><p><a class="reference internal" href="notebooks/04-simulation/amber.html"><span class="std std-doc">Amber builds</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How many simulations can I run at once?</p></td>
+<td><p><a class="reference internal" href="notebooks/softwares/gnu-parallel.html#more-parallel-cpus"><span class="std std-ref">GNU Parallel</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>How do I get rid of the white background behind my protein?</p></td>
+<td><p><a class="reference internal" href="notebooks/softwares/chimerax/chimera-img-save.html"><span class="std std-doc">ChimeraX</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How do I turn 300 pictures into a movie?</p></td>
+<td><p><a href="notebooks/softwares/ffmpeg.html?convert=frames">FFmpeg</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Press <code class="docutils literal notranslate"><span class="pre">Ctrl+K</span></code> (<code class="docutils literal notranslate"><span class="pre">Command+K</span></code> on a Mac) to search these notes. Sometimes I remember the command, e.g., <code class="docutils literal notranslate"><span class="pre">grep</span></code>. Other times all I remember is <code class="docutils literal notranslate"><span class="pre">transparent</span> <span class="pre">PNG</span></code>…</p>
+</section>
+<section id="for-you-probably">
+<h2>For you (probably)<a class="headerlink" href="#for-you-probably" title="Link to this heading">#</a></h2>
+<p><strong>If you just joined the lab</strong>, skim through <a class="reference internal" href="notebooks/00-quickstart/00_overview.html"><span class="std std-doc">quickstart</span></a> first. You don’t have to install everything!!</p>
+<p>I joined a computational chemistry lab with absolutely no prior experience in coding.</p>
+<p>yeah, nothing made sense.<br />
+yeah, I <s>cried too</s> cry all the time.</p>
+<p>Ask questions when you’re confused !!! <em>Google sucks when you don’t know what to Google.</em></p>
+<p>Also, stay hydrated !!!</p>
+</section>
+<section id="helpful-links-and-stuff">
+<h2>helpful links … and stuff<a class="headerlink" href="#helpful-links-and-stuff" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>got some questions?</p>
-<ul>
-<li><p>yeah, I also joined a computational lab with no prior experiences in coding</p></li>
-<li><p>yeah, the learning process was super miserable at the beginning</p></li>
-<li><p>yeah, nothing makes sense</p></li>
-<li><p>yeah, you might pick up (arguably) bad habits because you spend a month debugging code</p></li>
-<li><p>yeah, I <s>cried too</s> cry all the time</p></li>
-<li><p>no, it doesn’t get better. You just get stronger :-)</p></li>
+<li><p><a class="reference external" href="https://vergil.chemistry.gatech.edu/resources">The Sherrill Group’s notes</a></p></li>
+<li><p><a class="reference external" href="https://brandonrohrer.com/blog.html">Brandon Rohrer’s machine learning notes</a></p></li>
+<li><p><a class="reference external" href="https://learnxinyminutes.com">Learn X in Y Minutes</a></p></li>
+<li><p><a class="reference external" href="https://www.youtube.com/&#64;3blue1brown">3Blue1Brown</a></p></li>
 </ul>
-</li>
-</ul>
-<section id="the-objective-here-and-stuff">
-<h2>the objective here … and stuff<a class="headerlink" href="#the-objective-here-and-stuff" title="Link to this heading">#</a></h2>
-<div class="sidebar note admonition">
-<p class="admonition-title">If you’re new here</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="more-stuff-i-keep-losing">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">more stuff (I keep losing)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>Molecular software</strong></p>
 <ul class="simple">
-<li><p>skim through the <a class="reference external" href="https://van-richard.github.io/CodingNotes/notebooks/00-quickstart/00_overview.html">quickstart</a> section for a general overview of:</p>
-<ul>
-<li><p>quick &amp; dirty introduction to our <em>“lab equipment/research tools”</em></p></li>
-<li><p>general information on supercomputer access (and how to be nice / not waste resources)</p></li>
-<li><p><strong>guide to help setup computer for research</strong></p>
-<ul>
-<li><p>command-line : typing commands vs. clicking with mouse</p></li>
-<li><p>coding with <code class="docutils literal notranslate"><span class="pre">Python</span></code> : downloading/managing, general use</p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://ccsb.scripps.edu/autodocksuite/adt/">AutoDockTools</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://vina.scripps.edu/downloads/">AutoDock Vina</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://connect.revvitysignals.com/sitesubscription/">ChemDraw</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://www.cgl.ucsf.edu/chimerax/">ChimeraX</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://www.iqmol.org/">IQmol</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://pymol.org/edu/">PyMOL</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://www.schrodinger.com/platform/products/maestro/">Schrödinger Maestro</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">VMD</a></p></li>
 </ul>
-</li>
-<li><p>introduction to chemical structure file formats:  PDBs, XYZs, and others</p></li>
+<p class="sd-card-text"><strong>Programming</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference external" href="https://github.com/">GitHub</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://colab.research.google.com/">Google Colab</a></p></li>
+<li><p class="sd-card-text"><a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge</a></p></li>
 </ul>
-</li>
-<li><p>Ask questions when you’re confused !!!</p>
-<ul>
-<li><p>anyone in the lab will be able to answer or guide you to the answer</p></li>
-<li><p>Google will not be helpful</p></li>
-</ul>
-</li>
-<li><p>stay hydrated !!! might cry</p></li>
-<li><p>Repeat Step 1. but read it this time, because you were too shy to ask questions</p></li>
+<p class="sd-card-text"><strong>Writing</strong></p>
+<ul class="simple">
+<li><p class="sd-card-text"><a class="reference external" href="https://www.overleaf.com/">Overleaf</a></p></li>
 </ul>
 </div>
-<p><strong>For Richard:</strong></p>
-<ol class="arabic simple">
-<li><p>find stuff I did and totally forgotten</p></li>
-<li><p>command-line things I picked up over the years</p></li>
-<li><p>compiling programs/software notes</p></li>
-<li><p>Simulation: Theory, Methods, Approaches</p></li>
-</ol>
-<p><strong>For you (probably):</strong></p>
-<ol class="arabic simple">
-<li><p>a place to start (<em>Google sucks when you don’t know what to Google</em>)</p></li>
-<li><p>resources/guide to the world of computational chemistry</p></li>
-<li><p>notes from our programming session (I probably didn’t explain something)</p></li>
-<li><p>explains (maybe) the coding workflow I developed over the Ph.D.</p></li>
-</ol>
-<section id="helpful-links-and-stuff">
-<h3>helpful links … and stuff<a class="headerlink" href="#helpful-links-and-stuff" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>other resources</p>
-<ul>
-<li><p><a class="reference external" href="http://vergil.chemistry.gatech.edu/notes/">The Sherrill Group: Notes</a></p></li>
-<li><p><a class="reference external" href="https://e2eml.school/blog.html">General Machine Learning</a></p></li>
-<li><p><a class="reference external" href="https://learnxinyminutes.com">Learn X in Y Minutes</a></p></li>
-<li><p><a class="reference external" href="https://www.youtube.com/&#64;3blue1brown">3Brown1Blue</a></p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="more-stuff-i-keep-losing">
-<h3>more stuff (I keep losing)<a class="headerlink" href="#more-stuff-i-keep-losing" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><a class="reference external" href="https://ccsb.scripps.edu/mgltools/">AutoDock Tools</a></p></li>
-<li><p><a class="reference external" href="https://vina.scripps.edu/downloads/">AutoDock Vina</a></p></li>
-<li><p><a class="reference external" href="https://connect.revvitysignals.com/sitesubscription/">ChemDraw</a></p></li>
-<li><p><a class="reference external" href="https://www.cgl.ucsf.edu/chimerax/">ChimeraX</a></p></li>
-<li><p><a class="reference external" href="https://iqmol.org">IQmol</a></p></li>
-<li><p><a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge3</a></p></li>
-<li><p><a class="reference external" href="https://pymol.org/edu/">PyMol</a></p></li>
-<li><p><a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">Schrodinger Maestro</a></p></li>
-<li><p><a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">VMD</a></p></li>
-<li><p><a class="reference external" href="https://github.com">GitHub</a></p></li>
-<li><p><a class="reference external" href="https://colab.research.google.com">Google Colaboratory</a></p></li>
-<li><p><a class="reference external" href="https://overleaf.com">Overleaf</a></p></li>
-</ul>
-</section>
-</section>
+</details></section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./."
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -608,16 +580,16 @@
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-objective-here-and-stuff">the objective here … and stuff</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#helpful-links-and-stuff">helpful links … and stuff</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-stuff-i-keep-losing">more stuff (I keep losing)</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-did-i-forget">what did I forget??</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-you-probably">For you (probably)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helpful-links-and-stuff">helpful links … and stuff</a></li>
 </ul>
   </nav></div>
 

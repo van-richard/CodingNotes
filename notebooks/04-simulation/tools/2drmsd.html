@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.3.1. Pairwise RMSD &#8212; CodingNotes</title>
+    <title>5.5.7. Pairwise RMSD &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,21 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/tools/2drmsd';</script>
+    <script defer="defer" src="../../../_static/scripts/amberassist.js?v=23b08f4c"></script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/04-simulation/tools/2drmsd.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="5.3.2. Antechamber" href="antechamber.html" />
-    <link rel="prev" title="5.3. Analysis" href="../analysis.html" />
+    <link rel="next" title="5.5.8. Root Mean Square Fluctuation (RMSF)" href="rmsf.html" />
+    <link rel="prev" title="5.5.6. Root Mean Square Deviation (RMSD)" href="rmsd.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +171,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +348,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,33 +438,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.4. Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.5. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.5.5. Removing water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsd.html">5.5.6. RMSD</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -514,9 +511,9 @@
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.3. </span>Analysis</a></li>
+    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.5. </span>Analysis</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.3.1. </span>Pairwise RMSD</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.7. </span>Pairwise RMSD</span></li>
   </ul>
 </nav>
 </div>
@@ -534,7 +531,40 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pairwise-rmsd">
-<h1><span class="section-number">5.3.1. </span>Pairwise RMSD<a class="headerlink" href="#pairwise-rmsd" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">5.5.7. </span>Pairwise RMSD<a class="headerlink" href="#pairwise-rmsd" title="Link to this heading">#</a></h1>
+<p>Remember the two structures I picked out in <a class="reference internal" href="../../00-quickstart/08BasicMD.html"><span class="std std-doc">Quickstart</span></a>? The oxygens were farthest apart at 34 ps and closest at 64 ps. How different were the <strong>structures</strong>?</p>
+<p>Instead of always using the first frame as my <a class="reference internal" href="rmsd.html"><span class="std std-doc">RMSD</span></a> reference, I can compare each frame to every other frame. For my 500 frames, I end up with a 500 × 500 matrix.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/simulation-pairwise.png"><img alt="Symmetric pairwise RMSD heatmap of 500 alanine dipeptide frames. The diagonal is zero. Frames 170 and 320 have a heavy-atom RMSD of 1.30 angstroms." src="../../../_images/simulation-pairwise.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.10 </span><span class="caption-text">Follow frame <strong>170</strong> up and frame <strong>320</strong> across. I get <strong>1.30 Å</strong> after fitting the 10 non-hydrogen atoms in alanine dipeptide. Swapping the two frames gives the same answer. See why the plot looks like a mirror image across the diagonal??</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Try it with my <a class="reference internal" href="../simple.html"><span class="std std-doc">simple</span></a> files. I saved a frame every 0.2 ps. Python starts counting at 0, so frame 170 is at index 169.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">pytraj</span> <span class="k">as</span> <span class="nn">pt</span>
+
+<span class="n">traj</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">iterload</span><span class="p">(</span><span class="s2">&quot;prod.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;step3_pbcsetup.parm7&quot;</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">pairwise_rmsd</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;:1-3&amp;!@H=&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="mi">319</span><span class="p">,</span> <span class="mi">169</span><span class="p">])</span>  <span class="c1"># row 320, column 170</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">&quot;lower&quot;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;RMSD (Å)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Frame&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Frame&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;pairwise.png&quot;</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>What do you expect for <code class="docutils literal notranslate"><span class="pre">data[169,</span> <span class="pre">169]</span></code>? You’re comparing a structure to itself!</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">My AmberAssist template for a protein</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Change both paths in <code class="docutils literal notranslate"><span class="pre">pt.iterload</span></code>, check the <code class="docutils literal notranslate"><span class="pre">&#64;CA</span></code> selection and uncomment <code class="docutils literal notranslate"><span class="pre">plt.savefig</span></code> to keep the figure. Try a short trajectory first. Twice as many frames means four times as many entries in the matrix.</p>
+<div class="amberassist docutils container">
+<p class="sd-card-text"><a class="reference external" href="https://raw.githubusercontent.com/van-richard/amberassist/main/ambertools/pytraj/rmsd-pairwise.py">AmberAssist · rmsd-pairwise.py</a><span> (saved copy)</span></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="ch">#!/usr/bin/env python</span>
 <span class="linenos"> 2</span><span class="c1"># coding: utf-8</span>
 <span class="linenos"> 3</span>
@@ -570,27 +600,10 @@
 <span class="linenos">33</span>
 </pre></div>
 </div>
-</section>
+</div>
+</div>
+</details></section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation/tools"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -602,20 +615,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../analysis.html"
+       href="rmsd.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.3. </span>Analysis</p>
+        <p class="prev-next-title"><span class="section-number">5.5.6. </span>Root Mean Square Deviation (RMSD)</p>
       </div>
     </a>
     <a class="right-next"
-       href="antechamber.html"
+       href="rmsf.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.3.2. </span>Antechamber</p>
+        <p class="prev-next-title"><span class="section-number">5.5.8. </span>Root Mean Square Fluctuation (RMSF)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

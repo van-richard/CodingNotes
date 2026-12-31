@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.2.4. install vim version 9+ on linux ubuntu 20+ &#8212; CodingNotes</title>
+    <title>2.8.4. Do I have Vim? &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,26 +47,20 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01-commandline/vim/vi-9';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/01-commandline/vim/vi-9.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2.2.5. My dotfile" href="vi-vimrc.html" />
-    <link rel="prev" title="2.2. vi/vim: Text Editing" href="vi.html" />
+    <link rel="next" title="2.8.5. My dotfile" href="vi-vimrc.html" />
+    <link rel="prev" title="2.8. vi/vim: Text Editing" href="vi.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -176,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -353,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -443,61 +437,24 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.1. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.1.6. Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.1.7. Loops</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.1.8. DotFiles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.7. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.7.8. Loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.7.9. Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.7.10. Dotfiles</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="vi.html">2.2. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.2.4. install vim version 9+ on linux ubuntu 20+</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vi-vimrc.html">2.2.5. My dotfile</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="vi.html">2.8. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.8.4. Do I have Vim?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vi-vimrc.html">2.8.5. My dotfile</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.3. <code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.3.4. Branching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.3.5. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.3.6. General Use Cases</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.9. Git for version control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.9.4. Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.9.5. General Use Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.9.6. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../commands/toc.html">2.4. Commands</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../commands/awk.html">2.4.1. <code class="docutils literal notranslate"><span class="pre">awk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cat.html">2.4.2. <code class="docutils literal notranslate"><span class="pre">cat</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cd.html">2.4.3. <code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/chsh.html">2.4.4. <code class="docutils literal notranslate"><span class="pre">chsh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cp.html">2.4.5. <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/echo.html">2.4.6. <code class="docutils literal notranslate"><span class="pre">echo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/grep.html">2.4.7. <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/head.html">2.4.8. <code class="docutils literal notranslate"><span class="pre">head</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/help.html">2.4.9. <code class="docutils literal notranslate"><span class="pre">help</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/less.html">2.4.10. <code class="docutils literal notranslate"><span class="pre">less</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ls.html">2.4.11. <code class="docutils literal notranslate"><span class="pre">ls</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lsblk.html">2.4.12. <code class="docutils literal notranslate"><span class="pre">lsblk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lscpu.html">2.4.13. <code class="docutils literal notranslate"><span class="pre">lscpu</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/man.html">2.4.14. <code class="docutils literal notranslate"><span class="pre">man</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mkdir.html">2.4.15. <code class="docutils literal notranslate"><span class="pre">mkdir</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/module.html">2.4.16. <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mount.html">2.4.17. <code class="docutils literal notranslate"><span class="pre">mount</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mv.html">2.4.18. <code class="docutils literal notranslate"><span class="pre">mv</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/pwd.html">2.4.19. <code class="docutils literal notranslate"><span class="pre">pwd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rm.html">2.4.20. <code class="docutils literal notranslate"><span class="pre">rm</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rsync.html">2.4.21. <code class="docutils literal notranslate"><span class="pre">rsync</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sbatch.html">2.4.22. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scancel.html">2.4.23. <code class="docutils literal notranslate"><span class="pre">scancel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scp.html">2.4.24. <code class="docutils literal notranslate"><span class="pre">scp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sed.html">2.4.25. <code class="docutils literal notranslate"><span class="pre">sed</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/seq.html">2.4.26. <code class="docutils literal notranslate"><span class="pre">seq</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/setfacl.html">2.4.27. <code class="docutils literal notranslate"><span class="pre">setfacl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sinfo.html">2.4.28. <code class="docutils literal notranslate"><span class="pre">sinfo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sort.html">2.4.29. <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh.html">2.4.30. <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh-keygen.html">2.4.31. <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tail.html">2.4.32. <code class="docutils literal notranslate"><span class="pre">tail</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tar.html">2.4.33. <code class="docutils literal notranslate"><span class="pre">tar</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/touch.html">2.4.34. <code class="docutils literal notranslate"><span class="pre">touch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/trap.html">2.4.35. <code class="docutils literal notranslate"><span class="pre">trap</span></code></a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../commands/toc.html">2.10. Commands</a></li>
 </ul>
 </div>
 </nav></div>
@@ -542,9 +499,9 @@
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">2. </span>command line</a></li>
     
     
-    <li class="breadcrumb-item"><a href="vi.html" class="nav-link"><span class="section-number">2.2. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a></li>
+    <li class="breadcrumb-item"><a href="vi.html" class="nav-link"><span class="section-number">2.8. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.2.4. </span>install vim version 9+ on linux ubuntu 20+</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.8.4. </span>Do I have Vim?</span></li>
   </ul>
 </nav>
 </div>
@@ -561,45 +518,47 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <p>#!/bin/bash</p>
-<section class="tex2jax_ignore mathjax_ignore" id="install-vim-version-9-on-linux-ubuntu-20">
-<h1><span class="section-number">2.2.4. </span>install vim version 9+ on linux ubuntu 20+<a class="headerlink" href="#install-vim-version-9-on-linux-ubuntu-20" title="Link to this heading">#</a></h1>
-<p>os=$(uname -s)</p>
-<p>unameOut=“<span class="math notranslate nohighlight">\((uname -s)&quot;
-case &quot;\)</span>{unameOut}” in
-Linux*)     machine=Linux;;
-Darwin*)    machine=Mac;;
-CYGWIN*)    machine=Cygwin;;
-MINGW*)     machine=MinGw;;
-MSYS_NT*)   machine=MSys;;
-*)          machine=”UNKNOWN:<span class="math notranslate nohighlight">\({unameOut}&quot;
-esac
-echo \)</span>{machine}
-exit 1
-sudo add-apt-repository -y ppa:jonathonf/vim
-sudo apt -y update
-sudo apt -y install vim</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="do-i-have-vim">
+<h1><span class="section-number">2.8.4. </span>Do I have Vim?<a class="headerlink" href="#do-i-have-vim" title="Link to this heading">#</a></h1>
+<p>Try this in the terminal on the computer where you want to edit the file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vi
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>vim
+</pre></div>
+</div>
+<p>If I see <code class="docutils literal notranslate"><span class="pre">/usr/bin/vim</span></code>, for example, my shell knows where to find Vim. To see which version I have, I use</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span>--version<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>I used Vim 9 for <a class="reference internal" href="vi.html"><span class="std std-doc">the videos</span></a>. You don’t need version 9 just to edit a file!</p>
+<section id="what-if-i-only-have-vi">
+<span id="install-vim-version-9-on-linux-ubuntu-20"></span><h2><span class="section-number">2.8.4.1. </span>What if I only have <code class="docutils literal notranslate"><span class="pre">vi</span></code>?<a class="headerlink" href="#what-if-i-only-have-vi" title="Link to this heading">#</a></h2>
+<p>Try <code class="docutils literal notranslate"><span class="pre">vi</span> <span class="pre">notes.txt</span></code>. You can still use <code class="docutils literal notranslate"><span class="pre">i</span></code> to type, <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to stop inserting text and <code class="docutils literal notranslate"><span class="pre">:wq</span></code> followed by <code class="docutils literal notranslate"><span class="pre">Enter</span></code> to save and quit. A few of my shortcuts, e.g., Visual mode, depend on which editor your computer runs when you type <code class="docutils literal notranslate"><span class="pre">vi</span></code>.</p>
+<p>If you want Vim on your <strong>own laptop</strong>, here are a few options.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="macos" for="sd-tab-item-0">
+macOS</label><div class="sd-tab-content docutils">
+<p>Check <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span> <span class="pre">vim</span></code> first. If you need Vim and already use Homebrew, you can install it with <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">vim</span></code>.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="wsl" for="sd-tab-item-1">
+Windows/WSL</label><div class="sd-tab-content docutils">
+<p>Open your Linux terminal in WSL. If you’re using Ubuntu, try <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> followed by <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">vim</span></code>. This installs Vim in Ubuntu.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" data-sync-group="quickstart-os" data-sync-id="linux" for="sd-tab-item-2">
+Linux</label><div class="sd-tab-content docutils">
+<p>Use your distribution’s package manager. On Ubuntu or Debian I’d use <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> followed by <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">vim</span></code>.</p>
+</div>
+</div>
+</section>
+<section id="what-about-the-supercomputer">
+<h2><span class="section-number">2.8.4.2. </span>What about the supercomputer?<a class="headerlink" href="#what-about-the-supercomputer" title="Link to this heading">#</a></h2>
+<p>Installing Vim on my laptop doesn’t install it on the cluster. Check again after <a class="reference internal" href="../../02-hpc/ssh-login.html"><span class="std std-doc">logging in</span></a>. If you can’t find it, ask the computing center which editors or modules are available.</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="vi.html"><span class="std std-doc">Editing in Vim</span></a> · <a class="reference internal" href="vi-vimrc.html"><span class="std std-doc">My dotfile</span></a></p>
+</section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/01-commandline/vim"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -616,7 +575,7 @@ sudo apt -y install vim</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">2.2. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</p>
+        <p class="prev-next-title"><span class="section-number">2.8. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</p>
       </div>
     </a>
     <a class="right-next"
@@ -624,7 +583,7 @@ sudo apt -y install vim</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">2.2.5. </span>My dotfile</p>
+        <p class="prev-next-title"><span class="section-number">2.8.5. </span>My dotfile</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -638,6 +597,19 @@ sudo apt -y install vim</p>
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-i-only-have-vi">2.8.4.1. What if I only have <code class="docutils literal notranslate"><span class="pre">vi</span></code>?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-about-the-supercomputer">2.8.4.2. What about the supercomputer?</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

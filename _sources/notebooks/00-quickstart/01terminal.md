@@ -1,173 +1,150 @@
 # Terminal, Shell, & Bash
 
-:::{figure} https://raw.githubusercontent.com/van-richard/CodingNotes/main/static/gif/terminal-header.gif
----
-figwidth: 75%
-align: center
-name: terminal-header
----
-
-Example of command line in the `terminal` application of MacOS. The line you are working on is noted with the `$`. The format of this line is: computer name, `;` , username, and then `$`. `Bash` commands are typed by line, and ran by hitting the `[enter]` key.where, (1) :term:`echo` will return `"[`some text`]"` as an output, (2) :term:`echo` to output "2 + 2", the `|` (pipe) takes this as input for the next command, `bc -l` (calculator), (3) `echo` prints the variable, `$SHELL`, which points to the program `/bin/bash`, and (4) cowboy.
-:::
-
-- In this section, we'll delve into the basics of the terminal, its role, and why it's crucial in computational research.
-
-- Approaches to "using" computer programs:
-    - A common way makes use of a Graphical User Interface (GUI)
-        - Programs that use a mouse and keyboard with on-screen menus, buttons, sliders, etc.
-        - Relies on the user to click on-screen options for specific instructions
-    - Alternatively, computer programs can be operated via the Command Line Interface (CLI)
-        - Uses text-based instructions, only requiring input from the keyboard
-        - Often used for computing many files or automating repetitive tasks.
-
-
 ## wtf is terminal?
 
-- Terminal is a graphical-based application, providing access to the CLI
-    - This is preinstalled on MacOS as the `terminal` app
-    - Windows has variations called `Command Prompt` and `PowerShell`  
+Say I want to know what's in my Downloads folder. I can open it with my mouse and look around. Or I can type a command and get a list of the files.
 
-- Using command line is a fundamental tool in computational research, offering advantages like:
-    - More control in running applications
-    - Faster management across operating systems (OS)
-    - Ability to automate repetitive tasks (scripting)
+Same folder. Same files. So why would I ever want to type all that??
+
+Well... what if I have to do the same thing in 100 different folders? I can put the commands in a file (a *shell script*) and have the computer repeat them for me. This is where being lazy comes in handy :-)
+
+- **Terminal** is the app I open to type commands.
+- A **shell** is the program that reads those commands and runs them.
+- **Bash** is the shell I use in these notes. You might have another one, like `zsh`. Either one is fine for the examples here.
 
 ### Example: Opening the Terminal App
 
-You can find the terminal by:
+Pick your computer. You can just look at the examples for now!
 
-::::{tab-set} 
-:::{tab-item} MacOS
+::::{tab-set}
+:sync-group: quickstart-os
 
-Manually looking through your files for it
-* Open `launchpad` -> Look for `terminal`.
-* Open `Finder` -> `Applications/` -> `terminal`
+:::{tab-item} macOS
+:sync: macos
 
-* Search 
-* Press `cmd`+`[space]`. Then type `terminal`.
+Press `Command` + `Space`, type `Terminal` and hit `Enter`. On a Mac using Zsh, your prompt might end in `%`. Mine usually ends in `$`.
+
+<figure class="qs-terminal">
+  <samp><b>van@mac ~ %</b> <strong>pwd</strong><br>/Users/van<br><b>van@mac ~ %</b> <span></span></samp>
+  <figcaption>The prompt is in teal. I typed <code>pwd</code> in yellow and hit Enter. The line underneath is the answer.</figcaption>
+</figure>
 :::
-:::{tab-item} Windows
-To use a Linux terminal on a Windows machine, you will need to install the Ubuntu application. This will differ if you're using Windows 10 or Windows 11.
+:::{tab-item} Windows/WSL
+:sync: wsl
 
-I will write this up, but here is my reference.
+Open **Windows Terminal** and select your Linux distribution (e.g., Ubuntu) from the dropdown. This example uses a Linux shell through [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install). If you see `PS C:\` you're in PowerShell.
 
-[Install Ubuntu on WSL](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-10#1-overview)
+<figure class="qs-terminal">
+  <samp><b>van@laptop:~$</b> <strong>pwd</strong><br>/home/van<br><b>van@laptop:~$</b> <span></span></samp>
+  <figcaption>The prompt is in teal. I typed <code>pwd</code> in yellow and hit Enter. The line underneath is the answer.</figcaption>
+</figure>
+
+Don't see Ubuntu? You can keep reading without installing it. We'll use WSL for the Linux commands in these notes.
+:::
+:::{tab-item} Linux
+:sync: linux
+
+Search for **Terminal** in your applications. On Ubuntu you can also try `Ctrl` + `Alt` + `T`. Depending on your desktop, your terminal app might be called Console or Konsole.
+
+<figure class="qs-terminal">
+  <samp><b>van@linux:~$</b> <strong>pwd</strong><br>/home/van<br><b>van@linux:~$</b> <span></span></samp>
+  <figcaption>The prompt is in teal. I typed <code>pwd</code> in yellow and hit Enter. The line underneath is the answer.</figcaption>
+</figure>
 :::
 ::::
-
-Several data analysis tools and computing servers require proficiency with the command line. It may have a steep learning curve and be a bit confusing initially, but once you get the hang of it. Automation will be E Z!
-  - Notation and pre-defined commands will depend on your shell!
-
-Users can send instructions to the computer by running `commands` 
-  - Like GUIs, these instructions can be for manipulating files or running software
-  - Often, a `command` is an abbreviation of common words (copy = `cp`, move = `mv`)
-
----
 
 ## $SHELL
 
-::::{sidebar}
-:::{important}
-Essentially, a type of CLI, the choice in `shell` programs dictates how you:
-- Interact with the operating system
-- Manage workflow and program control
-- Combine command line instructions
+The part before the cursor is your **prompt**. Please don't type my username, the computer name, or the `$` with the command!! The prompt comes back when the shell is ready for your next command.
+
+::::{dropdown} What does it look like on my MacBook?
+:::{figure} ../../static/images/terminal-window.png
+:alt: My MacBook prompt with arrows pointing to the computer name, username and cursor.
+
+The little box after the `$` is where I start typing.
 :::
 ::::
 
-When you open `terminal`, a `shell` session starts immediately, containing the current state or `environment` 
-  - Only one session per shell exists
+:::{figure} ../../static/gif/terminal-header.gif
+:figwidth: 95%
+:align: center
+:name: terminal-header
+:alt: Terminal prints Hello World, passes 2 + 2 to a calculator, and displays the login shell.
 
-Shells are programs that understand and execute user commands:
-  - interpreting human language (text input) into computer language (output)
-  - Various `shells` are available, such as `csh`, `zsh`
-
-**I use `bash` shell, so my notes will only cover `bash`!**
-
-An `interactive prompt` is when users run each "command" line by line. 
-
-:::{note}
-
-Later, we will see that combining multiple command lines into one file is called a "shell `script`."
+On my MacBook, (1) `echo` prints “Hello World”, (2) `|` passes “2 + 2” to `bc -l` (calculator), (3) `echo $SHELL` shows my login shell, and (4) cowboy.
 :::
 
-```{admonition} Example: Bash Shell Commands
-
-In a `shell`, predefined `commands` are computer processes. 
-  - `Commands` are typed and interpreted by the computer to run processes
-  - Users provide `input` in the form of commands, and the computer `outputs` the result
-  - To update the `output`, run the command again.
-
-Some `commands` can be modified by `options` following the command with a hyphen `-`. Others take `arguments` as input. Look at the following examples:
-
-1. [`pwd`](../01-commandline/commands/pwd.md)
-2. [`echo`](../01-commandline/commands/echo.md)
-3. [`touch`](../01-commandline/commands/touch.md)
-3. [`cat`](../01-commandline/commands/cat.md)
-4. [`tail`](../01-commandline/commands/tail.md)
-5. [`head`](../01-commandline/commands/head.md)
-```
-
----
+You can have several terminal tabs open. If I change folders in one tab, the other tab stays where it was. Ask me how many times I've forgotten this...
 
 ## Navigating
 
-- Understand the general layout of the `terminal` 
-- Compare differences from GUIs like `Finder` or `File Explorer`
-- Find your start, current position, and navigate in `terminal`.
-- View files/folders.
-- Differentiate between absolute and relative paths.
+Two commands I use ALL the time. `pwd` stands for *print working directory* and `ls` lists what's in it.
 
-_The default location when you first login is called your "home" directory_
+<figure class="qs-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../_static/videos/quickstart-pwd-ls.mp4" type="video/mp4">
+    <a href="../../_static/videos/quickstart-pwd-ls.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>First I ask where I am (<code>pwd</code>), then what’s in that folder (<code>ls</code>). You can see my Desktop, Documents, and Downloads.</figcaption>
+</figure>
 
-### Where Are We?
-
-```{literalinclude} ../01-commandline/commands/pwd.md
-```
-
-
-### What Files/Folders are Here?
-
-```{literalinclude} ../01-commandline/commands/ls.md
-```
-
-### How to Make a New Folder/Directory?
-
-```{literalinclude} ../01-commandline/commands/mkdir.md
-```
-
-### Enter/Exit Folders
-
-```{literalinclude} ../01-commandline/commands/cd.md
-```
+| What I want to know | What I type |
+| --- | --- |
+| Where am I? | [`pwd`](../01-commandline/commands/pwd.md) |
+| What's in here? | [`ls`](../01-commandline/commands/ls.md) |
+| How do I go into that folder? | [`cd`](../01-commandline/commands/cd.md) followed by its name |
+| How do I go back up one level? | `cd ..` |
 
 ## What are Paths?
 
-Two types of paths:
-1. Absolute - relative to the root directory (e.g., `/home`, `/Users`).
-2. Relative - relative to your current working directory.
+A **path** is the address of a file or folder. `~` is shorthand for your home directory. Let's say I downloaded a file called `1aki.pdb` with my browser.
 
-File or directory references use one of these paths.
+::::{tab-set}
+:sync-group: quickstart-os
 
----
+:::{tab-item} macOS
+:sync: macos
+
+| In Finder | In Terminal |
+| --- | --- |
+| Home → Downloads | `~/Downloads` |
+| My file | `/Users/van/Downloads/1aki.pdb` |
+:::
+:::{tab-item} Windows/WSL
+:sync: wsl
+
+| In File Explorer | In Ubuntu (WSL) |
+| --- | --- |
+| `C:\Users\van\Downloads` | `/mnt/c/Users/van/Downloads` |
+| My file | `/mnt/c/Users/van/Downloads/1aki.pdb` |
+
+Your Windows and Linux usernames can be different! [Windows files in WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) are separate from your Linux home folder.
+:::
+:::{tab-item} Linux
+:sync: linux
+
+| In the file manager | In Terminal |
+| --- | --- |
+| Home → Downloads | `~/Downloads` |
+| My file | `/home/van/Downloads/1aki.pdb` |
+:::
+::::
+
+An **absolute path** starts at the root (`/`). A **relative path** starts wherever you are. Once I'm inside the folder containing my file, I can just type `less 1aki.pdb`. Press `q` to get back out!
 
 ## File Management
 
-- How to copy, move, rename, and/or delete files?
-- Tasks like copying, moving, renaming, and deleting files/folders (`cp`, `mv`, `rm`) need to be typed!
+::::{dropdown} What were those commands for copying, moving, etc.?
+| Command | What it does |
+| --- | --- |
+| [`mkdir`](../01-commandline/commands/mkdir.md) | Make a new folder |
+| [`cp`](../01-commandline/commands/cp.md) | Copy a file |
+| [`mv`](../01-commandline/commands/mv.md) | Move or rename a file |
+| [`rm`](../01-commandline/commands/rm.md) | Delete a file |
 
-### Copy using `cp` 
+:::{caution}
+`rm` skips the Trash. If you're unsure where you are, run `pwd` and `ls` first. You don't have to delete anything for this section!
+:::
+::::
 
-```{literalinclude} ../01-commandline/commands/cp.md
-```
-
-## Moving & Renaming with `mv`
-
-```{literalinclude} ../01-commandline/commands/mv.md
-```
-
-## Deleting Files and/or Folders with `rm`
-
-```{literalinclude} ../01-commandline/commands/rm.md
-```
-
+**More notes** · [Command glossary](../01-commandline/commands/toc.md) · [Bash scripts](../01-commandline/bash/bash.md) · [Text editors](02vim.md)

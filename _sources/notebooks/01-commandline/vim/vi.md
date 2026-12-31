@@ -1,103 +1,165 @@
 # `vi/vim`: Text Editing
 
-- `vi/vim `are both text editors for the CLI
-- `vi` is older but found on most systems
-- `vim` is `vi` improved with added functionalities 
-  - Both are similar to GUIs like Notepad, TextEdit, etc... 
+I can type out an entire job script in Vim and still spend a ridiculous amount of time trying to move the cursor to the one number I need to change....
 
-## Overview
+In [Quickstart](../../00-quickstart/02vim.md) we made a file, typed a line and got out of Vim. Here I want to edit a file I already have, without reaching for my mouse.
 
-- Run by typing `vi` or `vim` followed by a filename
-- To exit, press `esc` then `:q` or `:q!`
-- Additional commands are shown below:
+**Just trying to quit??** Press `Esc`. Type `:wq` to save and quit or `:q` to quit if you haven't changed anything. Press `Enter`. If you want to **throw away your unsaved changes**, use `:q!`.
+
+## Which mode am I in?
+
+`vi` is the older editor. `vim` stands for *Vi IMproved*. On some computers `vi` opens Vim, on others you'll get a different editor. I used [Vim](vi-9.md) for these videos.
+
+:::{figure} ../../../static/images/cli-vim-modes.svg
+:width: 100%
+:alt: From Normal mode, i enters Insert, v or V enters Visual, and a colon enters Command-line mode. Esc returns to Normal.
+
+Say I type `j`. In Normal mode I move down a line. In Insert mode I get a `j`. When in doubt, hit `Esc` first!!
+:::
+
+## My job ran out of time
+
+Here's my example {download}`job.slurm <../../../static/commandline/job.slurm>`. I asked for 5 minutes. Let's change that to 15.
+
+```{literalinclude} ../../../static/commandline/job.slurm
+:language: bash
+:emphasize-lines: 3
+```
+
+From the folder where you saved the file, type `ls` and check the filename. Then type this **at the shell prompt**.
 
 ```bash
-## Commands to manage files
-    vi <filename>     # Open <filename> in vim
-    :help <topic>     # Open up built-in help docs about <topic> if any exists
-    :q                # Quit vim
-    :q!               # Quit vim without saving file
-                      #     ! *forces* :q to execute, hence quitting vim without saving
-    :w                # Save current file
-    :wq               # Save file and quit vim
-    :x                # Save file(only when the file is modified) and quit vim
+vim job.slurm
 ```
 
-### Optional Text Editing Modes
+Wait.... my file is empty?? If Vim says `[New File]`, type `:q` and press Enter. Check `pwd` and `ls` again. I probably misspelled the filename or I'm in the wrong folder!
 
-- There are several "mode" options when using `vi` or `vim`
-  1. Normal Mode - used for editor commands
-     - This is generally the default mode and by default hitting `esc` returns the editor to this mode
-  2. Insert Mode - used for typing text 
-     - Opened text in buffers can be modified with the text entered from the keyboard by hitting `i` key
-  3. Visual Mode - used to select areas of text
-     - Commands can be run on the selected area – moving, editing, filtering 
-       - Visual linewise - selects one or more whole lines by hitting `crtl (^)` + `c`
-       - Visual blockwise - selects a rectangular block of text across one or more lines by hitting `crtl (^)` + `v`
-  4. Command-Line Mode 
-     - Run `vi/vim` commands by hitting `esc` then `:`
+Everything below happens **inside Vim**. Each video starts with a fresh copy of that 5 minute script. We're just editing a file. You don't have to submit a job or log into a supercomputer!
 
-```{admonition} When switching between modes:
-Make sure you are in Normal Mode by pressing `esc`. You should no longer see `insert` on the bottom left of the terminal!
-```
+### Where is that line again??
 
-### Key Bindings Commands (Normal Mode)
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-find.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-find.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I jump to the bottom and back to the top, then search for <code>time</code>. There’s only one time limit, so I search for <code>SBATCH</code> to show you how to move between matches.</figcaption>
+</figure>
 
-- Key or combination of keys on your keyboard can be assigned (bound) with a command
-- Several default key bindings are:
+| In Normal mode | What happens |
+| --- | --- |
+| `G` / `gg` | Jump to the last / first line of the file |
+| `/time` then `Enter` | Search forward for `time` |
+| `?time` then `Enter` | Search backward |
+| `n` / `N` | Repeat the search in the same / opposite direction |
+| `:3` then `Enter` | Go straight to line 3 |
 
-```bash
-## File Parsing
-    gg                # Go to the top of the file
-    G (shift + g)     # Go to the bottom of the file
-    H                 # Move to the top of the screen
-    M                 # Move to the middle of the screen
-    L                 # Move to the bottom of the screen
-    h                 # Move left one character
-    j                 # Move down one line
-    k                 # Move up one line
-    l                 # Move right one character
-    o                 # Make new line below cursor
-    O                 # Make new line above cursor
+### How do I change just the minutes?
 
-## Undo/Redo
-    u                 # Undo
-    crtl (^) + R      # Redo
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-edit.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-edit.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I search for <code>05</code> and type <kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd>. Now I can type <code>15</code>, press Esc and save with <code>:w</code> and Enter.</figcaption>
+</figure>
 
-## Search for PATTERN - can be any string
-    /PATTERN          # Highlights all occurrences of PATTERN after cursor
-    ?PATTERN          # Highlights all occurrences of PATTERN before cursor
-    n                 # Moves cursor to next occurrence of PATTERN after search
-    N                 # Moves cursor to previous occurrence PATTERN 
+`ciw` means **change inner word**. Here, the colons on either side of `05` separate the minutes from the hours and seconds. I can replace just those two digits. Vim puts me in Insert mode for the replacement, so I don't have to hit `i` again!
 
-## Scrolling
-    ctrl (^) + d      # Scroll half page down
-    ctrl (^) + u      # Scroll half page up
-    ctrl (^) + f      # Scroll one page forward
-    ctrl (^) + b      # Scroll one page backwardc
-```
+| What I type | What it does |
+| --- | --- |
+| `i` / `a` | Insert before / after the cursor |
+| `o` / `O` | Open a new line below / above me and start typing |
+| `Esc` | Get back to Normal mode |
+| `:w` then `Enter` | Save and keep editing |
 
-## Command Line Mode
+### oh shit.... undo
 
-- To enter this mode, press `esc` and then `:`
-- The cursor to move at the bottom of the window in the command box
-- You can then write any command you like and press enter to execute it
-  
-```bash
-## File Parsing
-    :NUMBER           # Go to line number, NUMBER (i.e. line 10 = :10)
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-undo.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-undo.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I accidentally deleted the whole time limit with <code>dd</code>. Watch line 3 as I undo, redo, and undo again.</figcaption>
+</figure>
 
-## Replace PATTERN - like sed command
-    :%s/foo/bar/g     # Change 'foo' to 'bar' on every line in the file
-    :s/foo/bar/g      # Change 'foo' to 'bar' on the current line
-    :%s/\n/\r/g       # Replace new line characters with new line characters
-    :'<,'>s/foo/bar/g # Change 'foo' to 'bar on every line in the current visual
-```
+- `dd` deletes the current line.
+- `u` undoes my last change.
+- `Ctrl+R` redoes it. Remember how [the same shortcut in Bash](../bash/bash.md) searched my history?
 
-## Visual Configuration
+### Copy and paste without a mouse
 
-```bash
-:set number           # prefix line numbers (it is a visual guideline, won't modify text)
-:set nonumber         # remove line number prefix
-:set number!          # toggle number setting
-```
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-copy.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-copy.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I find <code>hostname</code>, select that line and <code>pwd</code>, then copy both to the bottom of the file. I use <code>u</code> to get rid of the extra copy.</figcaption>
+</figure>
+
+| What I type | What I just did |
+| --- | --- |
+| `/hostname` then `Enter` | Found the first line I want |
+| `V` | Selected the entire line (capital V!!) |
+| `j` | Extended the selection down one line |
+| `y` | Copied the selection. Vim calls this *yank*. |
+| `G` then `p` | Went to the last line and pasted below it |
+
+To copy just one line, I can skip the selection and type `yy`. These copies stay in Vim's registers. If I'm connected over SSH, I can do the whole thing on the remote computer.
+
+## My cheat sheet
+
+:::{dropdown} Getting around in Normal mode
+
+| Keys | Movement |
+| --- | --- |
+| `h` `j` `k` `l` | Left, down, up, right (the arrow keys usually work too!) |
+| `w` / `b` | Forward / backward by a word |
+| `0` / `$` | Beginning / end of the line |
+| `H` `M` `L` | Top, middle, bottom of the visible screen |
+| `Ctrl+D` / `Ctrl+U` | Half a screen down / up |
+| `Ctrl+F` / `Ctrl+B` | A screen forward / backward |
+
+Try putting a number in front of a movement. `5j` moves me down 5 lines.
+:::
+
+:::{dropdown} Visual mode
+
+- `v` selects characters.
+- `V` selects entire lines.
+- `Ctrl+V` selects a rectangular block. Some terminals use this shortcut for pasting. In Vim you can also try `Ctrl+Q` if your terminal passes it through.
+
+Use the movement keys to extend the selection, then `y` to copy, `d` to cut, or `Esc` to cancel.
+:::
+
+:::{dropdown} Search and replace
+
+Press `Esc` first, then type one of these and press `Enter`.
+
+| Command | Where I replace `foo` with `bar` |
+| --- | --- |
+| `:s/foo/bar/` | First match on this line |
+| `:s/foo/bar/g` | All matches on this line |
+| `:%s/foo/bar/gc` | All lines, asking me about each match |
+| `:'<,'>s/foo/bar/g` | All matches on the selected lines |
+
+The `c` at the end asks for confirmation. Type `y` for yes, `n` for no or `q` to stop. After selecting lines with `V`, Vim fills in `'<,'>` for me as soon as I type `:`.
+:::
+
+:::{dropdown} Line numbers, highlights and help
+
+| Command | What it does |
+| --- | --- |
+| `:set number` | Display line numbers without changing the file |
+| `:set nonumber` | Hide them |
+| `:set number!` | Toggle them |
+| `:set hlsearch` | Highlight search matches |
+| `:nohlsearch` | Clear the current highlighting until the next search |
+| `:help iw` | Look up “inner word” in Vim's help. Use `:q` to close the help window. |
+
+Want line numbers every time you start Vim? Here's [my `.vimrc`](vi-vimrc.md).
+:::
+
+So I saved the new time limit. How do I get the old version back a week from now? This is where I use [Git](../git/git.md)!
+
+**More notes** · [Check for Vim](vi-9.md) · [My dotfile](vi-vimrc.md) · [Slurm scripts](../../02-hpc/slurm.md)

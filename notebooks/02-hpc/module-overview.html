@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.2.1. module: Compilers &amp; Softwares &#8212; CodingNotes</title>
+    <title>3.6.3. Find and load a module &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/module-overview';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/module-overview.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.3. SLURM: HPC Job Manager" href="slurm.html" />
-    <link rel="prev" title="3.2. module: Compilers &amp; Softwares" href="module.html" />
+    <link rel="next" title="3.7. Slurm — HPC Job Manager" href="slurm.html" />
+    <link rel="prev" title="3.6. Software modules" href="module.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="ssh.html">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.1.4. Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ssh.html">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="slurm.html">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -501,9 +498,9 @@
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
     
-    <li class="breadcrumb-item"><a href="module.html" class="nav-link"><span class="section-number">3.2. </span><code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+    <li class="breadcrumb-item"><a href="module.html" class="nav-link"><span class="section-number">3.6. </span>Software modules</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.2.1. </span><code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.6.3. </span>Find and load a module</span></li>
   </ul>
 </nav>
 </div>
@@ -520,72 +517,110 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="module-compilers-softwares">
-<h1><span class="section-number">3.2.1. </span><code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares<a class="headerlink" href="#module-compilers-softwares" title="Link to this heading">#</a></h1>
-<aside class="margin sidebar">
-<p class="sidebar-title"></p>
-<p>More information:</p>
-<p><a class="reference external" href="https://lmod.readthedocs.io/en/latest/030_installing.html?highlight=bash%20variable">lmod.readthedocs.io</a></p>
-<p>Avoid using <code class="docutils literal notranslate"><span class="pre">module</span></code> on login node!</p>
-</aside>
-<ul class="simple">
-<li><p>Lmod is a Lua based module system that easily handles the <code class="docutils literal notranslate"><span class="pre">MODULEPATH</span></code> Hierarchical problem</p></li>
-<li><p>Environment Modules provide a convenient way to dynamically change the users’ environment through <code class="docutils literal notranslate"><span class="pre">modulefiles</span></code></p></li>
-<li><p>This includes easily adding or removing directories to the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">modulefiles</span></code> for Library packages provide environment variables that specify where the library and header files can be found</p></li>
-<li><p>Don’t forget you can do <code class="docutils literal notranslate"><span class="pre">help</span></code> or <code class="docutils literal notranslate"><span class="pre">man</span></code> to get more information as well</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span><span class="nb">help</span><span class="w"> </span>
-man<span class="w"> </span>module<span class="w"> </span>
+  <section class="tex2jax_ignore mathjax_ignore" id="find-and-load-a-module">
+<h1><span class="section-number">3.6.3. </span>Find and load a module<a class="headerlink" href="#find-and-load-a-module" title="Link to this heading">#</a></h1>
+<p><span id="module-compilers-softwares"></span></p>
+<p>I’m on the supercomputer. Someone tells me to load GCC 12.2. First thing I do is check whether they even have it…</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>list
+module<span class="w"> </span>avail<span class="w"> </span>gcc
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">list</span></code> shows what I’ve <strong>already loaded</strong>. <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">avail</span> <span class="pre">gcc</span></code> shows me the matching modules I can load in my current environment. Leave off <code class="docutils literal notranslate"><span class="pre">gcc</span></code> to see the whole list. Good luck scrolling through that one!!</p>
+<p>I’m using <a class="reference external" href="https://lmod.readthedocs.io/en/latest/010_user.html">Lmod</a> for these examples. Follow your center’s instructions for where to use <code class="docutils literal notranslate"><span class="pre">module</span></code>. Save the calculations for a compute node.</p>
 <section id="uses-of-module">
-<h2><span class="section-number">3.2.1.1. </span>Uses of <code class="docutils literal notranslate"><span class="pre">module</span></code><a class="headerlink" href="#uses-of-module" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># List all compilers &amp; softwares modules</span>
-module<span class="w"> </span>list<span class="w">     </span>
-
-<span class="c1"># Only list compatable modules based on current environment </span>
-module<span class="w"> </span>av<span class="w">       </span>
-module<span class="w"> </span>available<span class="w"> </span>
-
-<span class="c1"># Search modules based on STRING </span>
-module<span class="w"> </span>spider<span class="w"> </span>STRING
-
-<span class="c1"># Using module</span>
-module<span class="w"> </span>load<span class="w"> </span>MODULE/NAME
-
-<span class="c1"># Remove specific module</span>
-module<span class="w"> </span>unload<span class="w"> </span>MODULE/NAME
-
-<span class="c1"># Cleanse environment</span>
-module<span class="w"> </span>purge<span class="w"> </span><span class="c1"># Does not clean `env` variables..</span>
-
-<span class="c1"># Return to default module configuration</span>
-module<span class="w"> </span>restore
+<h2><span class="section-number">3.6.3.1. </span>Uses of <code class="docutils literal notranslate"><span class="pre">module</span></code><a class="headerlink" href="#uses-of-module" title="Link to this heading">#</a></h2>
+<p>Suppose I see <code class="docutils literal notranslate"><span class="pre">gcc/12.2</span></code> in the list. Use the <strong>exact name</strong> from your cluster, including capitalization and the version number.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Before</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>gcc
 </pre></div>
 </div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/bin/gcc
+</pre></div>
+</div>
+<p>That’s the copy I started with in <a class="reference internal" href="module.html"><span class="std std-doc">my example</span></a>. If you don’t have a default <code class="docutils literal notranslate"><span class="pre">gcc</span></code>, you might get nothing here.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Load</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>load<span class="w"> </span>gcc/12.2
+module<span class="w"> </span>list
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>gcc
+gcc<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>Now I see <code class="docutils literal notranslate"><span class="pre">gcc/12.2</span></code> in my list of loaded modules and <code class="docutils literal notranslate"><span class="pre">/apps/gcc/12.2/bin/gcc</span></code> for the path. Check the first line of the version information too!</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Unload</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>unload<span class="w"> </span>gcc/12.2
+module<span class="w"> </span>list
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>gcc
+</pre></div>
+</div>
+<p>In this example I’m back to <code class="docutils literal notranslate"><span class="pre">/usr/bin/gcc</span></code>. I didn’t uninstall anything!</p>
+</div>
+</div>
+</section>
+<section id="i-cant-find-the-module">
+<h2><span class="section-number">3.6.3.2. </span>I can’t find the module<a class="headerlink" href="#i-cant-find-the-module" title="Link to this heading">#</a></h2>
+<p>On some clusters I’ll only see a program in <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">avail</span></code> after I’ve loaded the compiler used to build it. How am I supposed to know which compiler that was??</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>spider<span class="w"> </span>gcc
+module<span class="w"> </span>spider<span class="w"> </span>gcc/12.2
+</pre></div>
+</div>
+<p>Lmod’s <code class="docutils literal notranslate"><span class="pre">spider</span></code> searches across the module hierarchy. Use the first command to find versions, then ask about a specific version to see any prerequisites. If Lmod lists several combinations of modules, pick <strong>one</strong> combination.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">A few more commands I keep forgetting</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">What I want to do</p></th>
+<th class="head"><p class="sd-card-text">What I type in Lmod</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text">Read the instructions for a module</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">help</span> <span class="pre">gcc/12.2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text">See which paths and variables it changes</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">show</span> <span class="pre">gcc/12.2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text">Ask Lmod to unload everything</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">purge</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text">Go back to the system defaults</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">reset</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text">Load my saved default collection, or the system defaults if I haven’t saved one</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">restore</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text">Look up the options</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">help</span></code> or <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">module</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">Lmod may reload some modules after <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">purge</span></code>. These are called <em>sticky</em> modules. Check <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">list</span></code> before and after. I wouldn’t put a <code class="docutils literal notranslate"><span class="pre">purge</span></code> at the top of every script without first checking what my center loads for me!</p>
+</div>
+</details></section>
+<section id="where-does-this-go-in-my-slurm-script">
+<h2><span class="section-number">3.6.3.3. </span>Where does this go in my Slurm script?<a class="headerlink" href="#where-does-this-go-in-my-slurm-script" title="Link to this heading">#</a></h2>
+<p>If my job needs that version of GCC, I put these lines <strong>after</strong> the last <code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code> directive and <strong>before</strong> the command that needs the compiler.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>load<span class="w"> </span>gcc/12.2<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+module<span class="w"> </span>list
+gcc<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">||</span> <span class="pre">exit</span> <span class="pre">1</span></code> stops my script if the module fails to load. I’d like to find that out <em>before</em> I spend two days running something with the wrong version…</p>
+<p>I keep the list and version information in my job logs. Later on when someone asks me what I used, I can pretend I remember :-)</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="module.html"><span class="std std-doc">Software modules</span></a> · <a class="reference internal" href="slurm.html"><span class="std std-doc">Slurm scripts</span></a> · <a class="reference internal" href="../01-commandline/commands/module.html"><span class="std std-doc">Quick command reference</span></a></p>
 </section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -602,7 +637,7 @@ module<span class="w"> </span>restore
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3.2. </span><code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</p>
+        <p class="prev-next-title"><span class="section-number">3.6. </span>Software modules</p>
       </div>
     </a>
     <a class="right-next"
@@ -610,7 +645,7 @@ module<span class="w"> </span>restore
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.3. </span><code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</p>
+        <p class="prev-next-title"><span class="section-number">3.7. </span>Slurm — HPC Job Manager</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -626,12 +661,16 @@ module<span class="w"> </span>restore
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uses-of-module">3.2.1.1. Uses of <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uses-of-module">3.6.3.1. Uses of <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#i-cant-find-the-module">3.6.3.2. I can’t find the module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-does-this-go-in-my-slurm-script">3.6.3.3. Where does this go in my Slurm script?</a></li>
 </ul>
   </nav></div>
 

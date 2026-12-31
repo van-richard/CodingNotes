@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/morenotes';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/morenotes.html" />
     <link rel="icon" href="../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="6.1. Compile Notes" href="04-simulation/amber.html" />
-    <link rel="prev" title="5.3.11. tleap" href="04-simulation/tools/tleap.html" />
+    <link rel="prev" title="5.5.15. ParmEd" href="04-simulation/tools/parmed.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,36 +437,40 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="04-simulation/amber.html">6.1. Compile Notes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-cmake.html">6.1.1. run_cmake (sander only)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-helpme.html">6.1.2. Installing helpme</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-helpmelib.html">6.1.3. Compile <code class="docutils literal notranslate"><span class="pre">helpmelib</span></code> executable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-patch.html">6.1.4. Compiling Amber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub.html">6.1.5. Install QMHub</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.6. QMHub AmberTools 23 Patch Summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.7. <code class="docutils literal notranslate"><span class="pre">qmhub_at26.patch</span></code> summary and AT23 comparison</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.8. SQM and SINR AmberTools 26 patch summary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-torchmdnet.html">6.1.9. TorchMDnet-ext Environment (CPU)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="04-simulation/amber.html">6.1. Amber</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-patch.html">6.1.1. Amber22 + QMHub on Pete (partial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-cmake.html">6.1.2. Sander26 + PLUMED</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub.html">6.1.3. QMHub (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-helpme.html">6.1.4. helpme (Conda)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-helpmelib.html">6.1.5. helpmelib (Intel/MKL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-torchmdnet.html">6.1.6. TorchMD-Net (CUDA 12.1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-at23-patch-summary.html">6.1.7. QMHub (AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-at26-patch-summary.html">6.1.8. QMHub (AT26 vs. AT23)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html">6.1.9. SQM + SINR (AT26)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="softwares/apptainer/apptainer.html">6.2. apptainer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-build.html">6.2.1. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-run.html">6.2.2. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-shell.html">6.2.3. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-instance.html">6.2.4. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">instance</span> <span class="pre">start</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="softwares/linux-compilers.html">6.2. Linux compilers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html">6.3. AutoDock-GPU</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="softwares/apptainer/apptainer.html">6.4. Apptainer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-build.html">6.4.3. Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-run.html">6.4.4. Run &amp; exec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-shell.html">6.4.5. Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-bind-mount.html">6.4.6. Bind mounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-squashfs.html">6.4.7. SquashFS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-instance.html">6.4.8. Instances</a></li>
 </ul>
 </details></li>
-
-<li class="toctree-l1 has-children"><a class="reference internal" href="softwares/chimerax/chimera.html">6.4. ChimeraX</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-spin.html">6.4.1. Spin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-rock.html">6.4.2. Rocking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-fade.html">6.4.3. Fading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-morph.html">6.4.4. Morphing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="softwares/chimerax/chimera.html">6.5. ChimeraX</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-cli-overview.html">6.5.2. Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-img-save.html">6.5.3. Saving images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-spin.html">6.5.4. Spin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-rock.html">6.5.5. Rock</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-fade.html">6.5.6. Fade</a></li>
+<li class="toctree-l2"><a class="reference internal" href="softwares/chimerax/chimera-mov-morph.html">6.5.7. Morph</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/ffmpeg.html">6.5. <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>: Movies</a></li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/gnu-parallel.html">6.6. GNU Parallel</a></li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html">6.7. How to install AutoDock-GPU on Apple silicon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="softwares/ffmpeg.html">6.6. FFmpeg</a></li>
+<li class="toctree-l1"><a class="reference internal" href="softwares/gnu-parallel.html">6.7. GNU Parallel</a></li>
 </ul>
 </div>
 </nav></div>
@@ -530,80 +530,153 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="more-notes">
 <h1><span class="section-number">6. </span>More Notes !!<a class="headerlink" href="#more-notes" title="Link to this heading">#</a></h1>
-<p>Notes I wish I had showed me when I started</p>
-<p>This collection was an attempt to consolidated my experiences in computational chemistry. Entering the field with no background in mathematics or computers, a lot was learned through trial and error. Despite these shortcomings, I am forever grateful to the exceptional guidance and continued support of Dr. Genwei Zhang, Dr. Zheng Pei, Dr. Xiaoliang Pan, and Dr. Yihan Shao.</p>
-<p>I hope many of you will find this information useful in your future endeavors.</p>
+<p id="index-0">How did I compile that again?? Or get rid of the white background behind my protein??</p>
+<p>This page is mostly for me. If I go through the trouble of figuring something out twice, I should probably write it down :-)</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Compile &amp; install</label><div class="sd-tab-content docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What was I trying to do?</p></th>
+<th class="head"><p>Tool and version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="04-simulation/amber-install-patch.html"><span class="std std-doc">Compile Amber with QMHub on Pete</span></a> (partial notes)</p></td>
+<td><p>Amber22 + AmberTools23</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="04-simulation/amber-install-cmake.html"><span class="std std-doc">Compile just Sander</span></a></p></td>
+<td><p>Sander26 + PLUMED 2.9.4</p></td>
+</tr>
+<tr class="row-even"><td><p>Install <a class="reference internal" href="04-simulation/amber-install-qmhub.html"><span class="std std-doc">QMHub</span></a> and <a class="reference internal" href="04-simulation/amber-install-helpmelib.html"><span class="std std-doc">helpmelib</span></a></p></td>
+<td><p>Intel/MKL 2021.2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="04-simulation/amber-install-helpme.html"><span class="std std-doc">Build helpme in my QMHub environment</span></a></p></td>
+<td><p>Conda, CMake</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="04-simulation/amber-install-torchmdnet.html"><span class="std std-doc">Set up TorchMD-Net</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tensornet-ext</span></code>, CUDA 12.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Compare the QMHub patches for <a class="reference internal" href="04-simulation/amber-install-qmhub-at23-patch-summary.html"><span class="std std-doc">AT23</span></a> and <a class="reference internal" href="04-simulation/amber-install-qmhub-at26-patch-summary.html"><span class="std std-doc">AT26</span></a></p></td>
+<td><p>AmberTools 23 and 26</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.html"><span class="std std-doc">Look up the SQM and SINR changes</span></a></p></td>
+<td><p>AmberTools 26</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/linux-compilers.html"><span class="std std-doc">Switch compilers</span></a></p></td>
+<td><p>GCC 9, 10 and 11 on Ubuntu 22.04</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html"><span class="std std-doc">Install AutoDock-GPU on my Mac</span></a></p></td>
+<td><p>v1.6, Apple silicon</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Check the paths and module names in <a class="reference internal" href="04-simulation/amber.html"><span class="std std-doc">my Amber notes</span></a> before copying anything!! I didn’t include the environment file or patches for the Pete build. My old TorchMD-Net page says CPU in the title, but the commands install CUDA packages too.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Containers</label><div class="sd-tab-content docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What was I trying to do?</p></th>
+<th class="head"><p>Tool and version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/apptainer/app-build.html"><span class="std std-doc">Build an image from Docker or a definition file</span></a></p></td>
+<td><p>Apptainer 1.5, Ubuntu 22.04</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/apptainer/app-run.html"><span class="std std-doc">Run a command inside a container</span></a></p></td>
+<td><p>Apptainer 1.5, <code class="docutils literal notranslate"><span class="pre">exec</span></code> vs. <code class="docutils literal notranslate"><span class="pre">run</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/apptainer/app-shell.html"><span class="std std-doc">Open a shell</span></a></p></td>
+<td><p>Apptainer 1.5, <code class="docutils literal notranslate"><span class="pre">shell</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/apptainer/app-bind-mount.html"><span class="std std-doc">Make my scratch folder visible</span></a></p></td>
+<td><p>Apptainer 1.5, bind mounts</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/apptainer/app-squashfs.html"><span class="std std-doc">Pack a whole Conda environment into one file</span></a></p></td>
+<td><p>SquashFS tools 4.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/apptainer/app-instance.html"><span class="std std-doc">Start and stop an instance</span></a></p></td>
+<td><p>Apptainer 1.5, <code class="docutils literal notranslate"><span class="pre">instance</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>New to <a class="reference internal" href="softwares/apptainer/apptainer.html"><span class="std std-doc">Apptainer</span></a>? Start there and check what’s available on your cluster first!</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Figures &amp; movies</label><div class="sd-tab-content docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What was I trying to do?</p></th>
+<th class="head"><p>Tool and version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/chimerax/chimera.html"><span class="std std-doc">Get back to the exact same view</span></a></p></td>
+<td><p>ChimeraX 1.9</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/chimerax/chimera-cli-overview.html"><span class="std std-doc">Open a PDB and select a residue</span></a></p></td>
+<td><p>ChimeraX 1.9</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/chimerax/chimera-img-save.html"><span class="std std-doc">Save a transparent PNG</span></a></p></td>
+<td><p>ChimeraX 1.9</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/chimerax/chimera-mov-spin.html"><span class="std std-doc">Spin</span></a>, <a class="reference internal" href="softwares/chimerax/chimera-mov-rock.html"><span class="std std-doc">rock</span></a> or <a class="reference internal" href="softwares/chimerax/chimera-mov-fade.html"><span class="std std-doc">fade</span></a> my protein</p></td>
+<td><p>ChimeraX 1.9, Cas9</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/chimerax/chimera-mov-morph.html"><span class="std std-doc">Morph between two structures</span></a></p></td>
+<td><p>ChimeraX 1.9, 6I1K and 6GTG</p></td>
+</tr>
+<tr class="row-odd"><td><p><a href="softwares/ffmpeg.html?convert=frames">Turn VMD frames into a movie</a></p></td>
+<td><p>FFmpeg 4.4.2, PPM to MP4</p></td>
+</tr>
+<tr class="row-even"><td><p><a href="softwares/ffmpeg.html?convert=mov">Convert a MOV to MP4</a> or <a href="softwares/ffmpeg.html?convert=png">PPMs to PNGs</a></p></td>
+<td><p>FFmpeg 4.4.2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Parallel jobs</label><div class="sd-tab-content docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What was I trying to do?</p></th>
+<th class="head"><p>Tool and version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="softwares/gnu-parallel.html#more-parallel-windows"><span class="std std-ref">Run umbrella sampling windows 00 through 42</span></a></p></td>
+<td><p>GNU Parallel 20210822</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="softwares/gnu-parallel.html#more-parallel-cpus"><span class="std std-ref">Figure out how many I can run at once</span></a></p></td>
+<td><p>GNU Parallel, 8 threads per window</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="02-hpc/slurm.html"><span class="std std-doc">Check how many CPUs I asked for</span></a></p></td>
+<td><p>Slurm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>32 CPUs, 43 windows, 4 at a time. Yes, I started numbering at 0 again…</p>
+</div>
+</div>
+<hr class="docutils" />
+<p><strong>A few people I should thank</strong></p>
+<p>I started working in computational chemistry with very little background in math or computers. A lot of these notes came from trial and error and things I wish someone had shown me when I started.</p>
+<p>I’m forever grateful to Dr. Genwei Zhang, Dr. Zheng Pei, Dr. Xiaoliang Pan, and Dr. Yihan Shao for their guidance and continued support.</p>
+<p>Hopefully some of this saves you a little time too!</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="04-simulation/amber.html">6.1. Compile Notes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/apptainer/apptainer.html">6.2. apptainer</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-build.html">6.2.1. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-run.html">6.2.2. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">run</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-shell.html">6.2.3. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">shell</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/app-instance.html">6.2.4. <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">instance</span> <span class="pre">start</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="softwares/apptainer/app-instance.html#instances">6.2.4.1. Instances</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/apptainer/apptainer.html#id1">6.3. Apptainer</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/apptainer.html#build">6.3.1. Build</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/apptainer/apptainer.html#run">6.3.2. Run</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/chimerax/chimera.html">6.4. ChimeraX</a></li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/ffmpeg.html">6.5. <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>: Movies</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/ffmpeg.html#convert-ppm-to-png">6.5.1. Convert <code class="docutils literal notranslate"><span class="pre">ppm</span></code> to <code class="docutils literal notranslate"><span class="pre">png</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/gnu-parallel.html">6.6. GNU Parallel</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/gnu-parallel.html#running-parallel-on-hpcs">6.6.1. Running Parallel on HPCs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/gnu-parallel.html#parallel-umbrella-sampling-windows-for-md-simulations">6.6.2. Parallel Umbrella Sampling Windows for MD Simulations</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html">6.7. How to install AutoDock-GPU on Apple silicon</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#install-homebrew-if-needed">6.7.1. 1. Install Homebrew if needed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#install-the-required-openmp-runtime">6.7.2. 2. Install the required OpenMP runtime</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#download-the-apple-silicon-autodock-gpu-binary">6.7.3. 3. Download the Apple Silicon AutoDock-GPU binary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#create-a-program-directory-for-autodock-gpu">6.7.4. 4. Create a program directory for AutoDock-GPU</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#move-the-downloaded-binary-into-place">6.7.5. 5. Move the downloaded binary into place</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#create-a-convenient-command-line-symlink">6.7.6. 6. Create a convenient command-line symlink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#add-home-programs-bin-to-your-path">6.7.7. 7. Add <code class="docutils literal notranslate"><span class="pre">$HOME/Programs/bin</span></code> to your PATH</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#test-the-installation">6.7.8. 8. Test the installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#example-run-command">6.7.9. 9. Example run command</a></li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#troubleshooting">6.7.10. 10. Troubleshooting</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#error-library-not-loaded-opt-homebrew-opt-llvm-lib-libomp-dylib">6.7.10.1. Error: <code class="docutils literal notranslate"><span class="pre">Library</span> <span class="pre">not</span> <span class="pre">loaded:</span> <span class="pre">/opt/homebrew/opt/llvm/lib/libomp.dylib</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#error-permission-denied">6.7.10.2. Error: permission denied</a></li>
-<li class="toctree-l3"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#error-macos-says-the-file-cannot-be-opened">6.7.10.3. Error: macOS says the file cannot be opened</a></li>
-<li class="toctree-l3"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#check-what-libraries-the-binary-needs">6.7.10.4. Check what libraries the binary needs</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.html#final-installed-layout">6.7.11. Final installed layout</a></li>
-</ul>
-</li>
-</ul>
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -615,12 +688,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="04-simulation/tools/tleap.html"
+       href="04-simulation/tools/parmed.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.3.11. </span>tleap</p>
+        <p class="prev-next-title"><span class="section-number">5.5.15. </span>ParmEd</p>
       </div>
     </a>
     <a class="right-next"

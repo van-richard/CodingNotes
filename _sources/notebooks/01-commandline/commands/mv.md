@@ -1,37 +1,31 @@
-# `mv`
+# mv
 
-`mv` moves or renames files and directories.
+:::{index} ! rename file, ! move file
+:::
 
-## Common `mv` usage
+## Rename a file
 
-- Both moving and renaming are performed with `mv`.
-- Follows the same notation as `cp`
-- **Does not require the option, `-r` !!**
+Where's the rename command?? It's `mv`.
 
-```bash
-mv [source] [destination]
-```
-- `[source]` can be a file, folder, `/path/to/file`, or `/path/to/folder`
-- `[destination]` can be `/path/to/file`, or `/path/to/folder` with `NewFileName` or `NewFolderName`
-
-### Move/Rename Files and Folders
-
-- Moving a file is straightforward; you can even rename it at the destination
+Say I made a new copy of `job.slurm` and called it `job-copy.slurm`. I want to give it a more helpful name.
 
 ```bash
-# Move file.txt to the folder, destination, in /path/to, and rename it to newname.txt
-mv file.txt /path/to/destination/newname.txt
+mv -i job-copy.slurm production.slurm
 ```
 
-- Same for folders
+Same folder, different name. I still have `job.slurm` and my copy is now called `production.slurm`.
+
+## Move files and folders
+
+I can also move the file into an existing folder, or rename the whole folder.
 
 ```bash
-mv directory path/to/destination/newname
+mv -i production.slurm inputs/
+mv -i inputs old-inputs
 ```
 
-`mv` is similar to `cp`, but it deletes the source.
-`mv` is also useful for renaming files!
+Here I'm assuming `old-inputs` doesn't exist yet. If it's already a folder, `inputs` goes inside it.
 
-```bash
-mv source.txt new.txt
-```
+`-i` asks before overwriting a file. And for folders, **you don't need `-r` with `mv`!!**
+
+**More notes** · [Commands](toc.md) · [Keep a copy](cp.md) · [Make a folder](mkdir.md)

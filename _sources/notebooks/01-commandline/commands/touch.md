@@ -1,17 +1,22 @@
-# `touch`
+# touch
 
-`touch` creates empty files or updates file timestamps.
+## Create an empty file
 
-## Common `touch` usage
-
-Make a new file without opening an editor:
+I want a blank file called `notes.txt`.
 
 ```bash
-touch filename
+touch notes.txt
+ls -l notes.txt
 ```
 
-Make files
+If it's a new file, the size should be 0 bytes. If `notes.txt` already exists, `touch` updates its timestamps and leaves the text alone.
+
+You can also make several files at once.
 
 ```bash
-touch file1 file2 file3
+touch run1.txt run2.txt run3.txt
 ```
+
+Now if you want to actually *write* something in one of those files, see my [`vi/vim` notes](../vim/vi.md).
+
+**More notes** · [Commands](toc.md) · [List files](ls.md) · [Make a directory](mkdir.md)

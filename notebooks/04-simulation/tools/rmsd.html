@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.3.9. Root Mean Square Deviation (RMSD) &#8212; CodingNotes</title>
+    <title>5.5.6. Root Mean Square Deviation (RMSD) &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,26 +47,23 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/tools/rmsd';</script>
+    <script defer="defer" src="../../../_static/scripts/amberassist.js?v=23b08f4c"></script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/04-simulation/tools/rmsd.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="5.3.10. Root Mean Square Fluctuation (RMSF)" href="rmsf.html" />
-    <link rel="prev" title="5.3.8. RDF" href="rdf.html" />
+    <link rel="next" title="5.5.7. Pairwise RMSD" href="2drmsd.html" />
+    <link rel="prev" title="5.5.5. Export Dry Trajectory (no water)" href="cpptraj-dry.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -176,7 +173,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -353,7 +350,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -443,33 +440,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorial.html">5.4. Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distance.html">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../analysis.html">5.5. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpptraj-dry.html">5.5.5. Removing water</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.5.6. RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2drmsd.html">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmchk2.html">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -516,9 +513,9 @@
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.3. </span>Analysis</a></li>
+    <li class="breadcrumb-item"><a href="../analysis.html" class="nav-link"><span class="section-number">5.5. </span>Analysis</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.3.9. </span>Root Mean Square Deviation (RMSD)</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.6. </span>Root Mean Square Deviation (RMSD)</span></li>
   </ul>
 </nav>
 </div>
@@ -536,18 +533,50 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="root-mean-square-deviation-rmsd">
-<h1><span class="section-number">5.3.9. </span>Root Mean Square Deviation (RMSD)<a class="headerlink" href="#root-mean-square-deviation-rmsd" title="Link to this heading">#</a></h1>
-<p>The Root Mean Square Deviation (RMSD) is a measure of the average distance between atoms in a superimposed structure. You will see this analysis used to judge convergence of an MD simulation in just about every MD paper. The equation is</p>
+<h1><span class="section-number">5.5.6. </span>Root Mean Square Deviation (RMSD)<a class="headerlink" href="#root-mean-square-deviation-rmsd" title="Link to this heading">#</a></h1>
+<p>How different is the last structure in my trajectory from the first one?</p>
+<p>Well… I could rotate the entire molecule and all of the coordinates would change!! So first I superimpose the two structures. The Root Mean Square Deviation (RMSD) tells me how far apart the corresponding atoms are after the fit.</p>
 <div class="math notranslate nohighlight">
 \[
-\mathrm{RMSD} = \sqrt{\frac{1}{N} \sum_{i = 1}^{N} \|v_i - w_i\|^2}
+\mathrm{RMSD} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} \|\mathbf{v}_i - \mathbf{w}_i\|^2}
 \]</div>
-<p>Where, <span class="math notranslate nohighlight">\(N\)</span> is the number of points for the structures <span class="math notranslate nohighlight">\(v_i\)</span> and <span class="math notranslate nohighlight">\(w_i\)</span>. With xyz-coordinates, we have</p>
+<p>Here <span class="math notranslate nohighlight">\(N\)</span> is the number of atoms I selected. <span class="math notranslate nohighlight">\(\mathbf{v}_i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{w}_i\)</span> are the coordinates of atom <span class="math notranslate nohighlight">\(i\)</span> in the two structures.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Written out with xyz-coordinates</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="math notranslate nohighlight">
 \[
-\mathrm{RMSD}(\mathbf{v}, \mathbf{w}) = \sqrt{\frac{1}{n} \sum_{i=1}^n 
-      ((v_{ix} - w_{ix})^2 + (v_{iy} - w_{iy})^2 + (v_{iz} - w_{iz})^2})
+\mathrm{RMSD} = \sqrt{\frac{1}{N} \sum_{i=1}^N
+      ((v_{ix} - w_{ix})^2 + (v_{iy} - w_{iy})^2 + (v_{iz} - w_{iz})^2)}
 \]</div>
+</div>
+</details><section id="which-atoms-do-i-use">
+<h2><span class="section-number">5.5.6.1. </span>Which atoms do I use?<a class="headerlink" href="#which-atoms-do-i-use" title="Link to this heading">#</a></h2>
+<p>For proteins, you’ll see people use <code class="docutils literal notranslate"><span class="pre">&#64;CA</span></code> to select the alpha carbons. Try counting how many alpha carbons we have in <a class="reference internal" href="../simple.html"><span class="std std-doc">alanine dipeptide</span></a>… <strong>one</strong>. I could fit that one atom perfectly in every frame!</p>
+<p>From the <code class="docutils literal notranslate"><span class="pre">simple</span></code> folder, let’s use PyTraj to select the three residues (<code class="docutils literal notranslate"><span class="pre">:1-3</span></code>) and leave out the hydrogens (<code class="docutils literal notranslate"><span class="pre">!&#64;H=</span></code>). The <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> means both conditions have to be true.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pytraj</span> <span class="k">as</span> <span class="nn">pt</span>
+
+<span class="n">traj</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">iterload</span><span class="p">(</span><span class="s2">&quot;prod.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;step3_pbcsetup.parm7&quot;</span><span class="p">)</span>
+<span class="n">rmsd</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">rmsd</span><span class="p">(</span><span class="n">traj</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="s2">&quot;:1-3&amp;!@H=&quot;</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">time_ps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rmsd</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">rmsd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">rmsd</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_ps</span><span class="p">,</span> <span class="n">rmsd</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Production time (ps)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;RMSD (Å)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;rmsd.png&quot;</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ref=0</span></code> is the first saved frame, so the first RMSD should be very close to zero. I saved one frame every 0.2 ps (<code class="docutils literal notranslate"><span class="pre">ntwx</span></code> × <code class="docutils literal notranslate"><span class="pre">dt</span></code>). If you changed either of those in <code class="docutils literal notranslate"><span class="pre">prod.mdin</span></code>, change the spacing on the plot too!</p>
+<p>You’ll see RMSD used to judge convergence in just about every MD paper. Two very different structures can have the same RMSD to the first frame. A flat line alone doesn’t tell me I’ve sampled everything. Try comparing <a class="reference internal" href="2drmsd.html"><span class="std std-doc">every frame to every other frame</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">My AmberAssist template for a protein</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Check the order of <code class="docutils literal notranslate"><span class="pre">prod*.nc</span></code> and the time units. <code class="docutils literal notranslate"><span class="pre">np.arange(len(_data))</span></code> gives me frame indices. If your copy says <code class="docutils literal notranslate"><span class="pre">exist=ok=True</span></code>, fix that typo before you run it! The line should read <code class="docutils literal notranslate"><span class="pre">os.makedirs('data',</span> <span class="pre">exist_ok=True)</span></code>.</p>
+<div class="amberassist docutils container">
+<p class="sd-card-text"><a class="reference external" href="https://raw.githubusercontent.com/van-richard/amberassist/main/ambertools/pytraj/rmsd.py">AmberAssist · rmsd.py</a><span> (saved copy)</span></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="ch">#!/usr/bin/env python</span>
 <span class="linenos"> 2</span>
 <span class="linenos"> 3</span><span class="c1"># Importing libraries, modules, and functions</span>
@@ -602,27 +631,11 @@
 <span class="linenos">52</span>
 </pre></div>
 </div>
+</div>
+</div>
+</details></section>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation/tools"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -634,20 +647,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="rdf.html"
+       href="cpptraj-dry.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.3.8. </span>RDF</p>
+        <p class="prev-next-title"><span class="section-number">5.5.5. </span>Export Dry Trajectory (no water)</p>
       </div>
     </a>
     <a class="right-next"
-       href="rmsf.html"
+       href="2drmsd.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.3.10. </span>Root Mean Square Fluctuation (RMSF)</p>
+        <p class="prev-next-title"><span class="section-number">5.5.7. </span>Pairwise RMSD</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -661,6 +674,18 @@
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-atoms-do-i-use">5.5.6.1. Which atoms do I use?</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

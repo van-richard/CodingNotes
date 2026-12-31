@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.1. bash &#8212; CodingNotes</title>
+    <title>2.7. bash &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,23 +47,19 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01-commandline/bash/bash';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/01-commandline/bash/bash.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2.1.6. Functions" href="bash-functions.html" />
+    <link rel="next" title="2.7.8. Loops" href="bash-loops.html" />
     <link rel="prev" title="2. command line" href="../toc.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,61 +437,24 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.1. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="bash-functions.html">2.1.6. Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bash-loops.html">2.1.7. Loops</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bash-startup.html">2.1.8. DotFiles</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.7. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="bash-loops.html">2.7.8. Loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bash-functions.html">2.7.9. Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bash-startup.html">2.7.10. Dotfiles</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../vim/vi.html">2.2. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-9.html">2.2.4. install vim version 9+ on linux ubuntu 20+</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../vim/vi-vimrc.html">2.2.5. My dotfile</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../vim/vi.html">2.8. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vim/vi-9.html">2.8.4. Do I have Vim?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vim/vi-vimrc.html">2.8.5. My dotfile</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.3. <code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.3.4. Branching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.3.5. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.3.6. General Use Cases</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.9. Git for version control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.9.4. Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.9.5. General Use Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.9.6. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../commands/toc.html">2.4. Commands</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../commands/awk.html">2.4.1. <code class="docutils literal notranslate"><span class="pre">awk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cat.html">2.4.2. <code class="docutils literal notranslate"><span class="pre">cat</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cd.html">2.4.3. <code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/chsh.html">2.4.4. <code class="docutils literal notranslate"><span class="pre">chsh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cp.html">2.4.5. <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/echo.html">2.4.6. <code class="docutils literal notranslate"><span class="pre">echo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/grep.html">2.4.7. <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/head.html">2.4.8. <code class="docutils literal notranslate"><span class="pre">head</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/help.html">2.4.9. <code class="docutils literal notranslate"><span class="pre">help</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/less.html">2.4.10. <code class="docutils literal notranslate"><span class="pre">less</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ls.html">2.4.11. <code class="docutils literal notranslate"><span class="pre">ls</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lsblk.html">2.4.12. <code class="docutils literal notranslate"><span class="pre">lsblk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lscpu.html">2.4.13. <code class="docutils literal notranslate"><span class="pre">lscpu</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/man.html">2.4.14. <code class="docutils literal notranslate"><span class="pre">man</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mkdir.html">2.4.15. <code class="docutils literal notranslate"><span class="pre">mkdir</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/module.html">2.4.16. <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mount.html">2.4.17. <code class="docutils literal notranslate"><span class="pre">mount</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mv.html">2.4.18. <code class="docutils literal notranslate"><span class="pre">mv</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/pwd.html">2.4.19. <code class="docutils literal notranslate"><span class="pre">pwd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rm.html">2.4.20. <code class="docutils literal notranslate"><span class="pre">rm</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rsync.html">2.4.21. <code class="docutils literal notranslate"><span class="pre">rsync</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sbatch.html">2.4.22. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scancel.html">2.4.23. <code class="docutils literal notranslate"><span class="pre">scancel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scp.html">2.4.24. <code class="docutils literal notranslate"><span class="pre">scp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sed.html">2.4.25. <code class="docutils literal notranslate"><span class="pre">sed</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/seq.html">2.4.26. <code class="docutils literal notranslate"><span class="pre">seq</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/setfacl.html">2.4.27. <code class="docutils literal notranslate"><span class="pre">setfacl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sinfo.html">2.4.28. <code class="docutils literal notranslate"><span class="pre">sinfo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sort.html">2.4.29. <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh.html">2.4.30. <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh-keygen.html">2.4.31. <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tail.html">2.4.32. <code class="docutils literal notranslate"><span class="pre">tail</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tar.html">2.4.33. <code class="docutils literal notranslate"><span class="pre">tar</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/touch.html">2.4.34. <code class="docutils literal notranslate"><span class="pre">touch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/trap.html">2.4.35. <code class="docutils literal notranslate"><span class="pre">trap</span></code></a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../commands/toc.html">2.10. Commands</a></li>
 </ul>
 </div>
 </nav></div>
@@ -539,7 +498,7 @@
     
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">2. </span>command line</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.1. </span>bash</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.7. </span>bash</span></li>
   </ul>
 </nav>
 </div>
@@ -557,322 +516,271 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="bash">
-<h1><span class="section-number">2.1. </span>bash<a class="headerlink" href="#bash" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">2.7. </span>bash<a class="headerlink" href="#bash" title="Link to this heading">#</a></h1>
+<section id="how-do-i-know-if-im-using-bash">
+<h2><span class="section-number">2.7.1. </span>How do I know if I’m using Bash?<a class="headerlink" href="#how-do-i-know-if-im-using-bash" title="Link to this heading">#</a></h2>
+<p>On my laptop I can open a terminal, log into a supercomputer, and open another shell once I’m there. All in the same window. So which shell is reading my commands??</p>
+<p>Try this in your terminal.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SHELL</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BASH_VERSION</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
 <ul class="simple">
-<li><p>So far, we have used <code class="docutils literal notranslate"><span class="pre">bash</span></code> to interact with the CLI by typing single line commands</p></li>
-<li><p>To automate repetitive tasks, we can combine those single lines commands to a file called a <code class="docutils literal notranslate"><span class="pre">bash</span></code> script</p></li>
-<li><p>Typically, I name these scripts using the file format, <code class="docutils literal notranslate"><span class="pre">.sh</span></code> (shell) or <code class="docutils literal notranslate"><span class="pre">.in</span></code> (input)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$SHELL</span></code> usually tells me my <strong>login shell</strong>. It can still say <code class="docutils literal notranslate"><span class="pre">/bin/zsh</span></code> after I’ve started Bash.</p></li>
+<li><p>In <strong>Bash</strong>, <code class="docutils literal notranslate"><span class="pre">$BASH_VERSION</span></code> gives me the version I’m using right now.</p></li>
 </ul>
-<section id="redirect-commands-to-a-file-with-eof">
-<h2><span class="section-number">2.1.1. </span>Redirect Commands to a File with <code class="docutils literal notranslate"><span class="pre">EOF</span></code><a class="headerlink" href="#redirect-commands-to-a-file-with-eof" title="Link to this heading">#</a></h2>
+<p>If you’re in Zsh on your Mac, type <code class="docutils literal notranslate"><span class="pre">bash</span></code> to follow along. On Windows, open your Linux terminal in WSL. On Linux, you may already be in Bash. Type <code class="docutils literal notranslate"><span class="pre">exit</span></code> to leave the extra shell when you’re done. You don’t need to change your login shell for this!</p>
+</section>
+<section id="search-history">
+<h2><span class="section-number">2.7.2. </span>Search history<a class="headerlink" href="#search-history" title="Link to this heading">#</a></h2>
+<p>Remember how I found the two oxygens in <a class="reference internal" href="../toc.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code></span></a>? Now I want the nitrogens. Am I going to type that whole thing again??</p>
+<p>If you just switched from Zsh to Bash, run the two <code class="docutils literal notranslate"><span class="pre">grep</span></code> commands from the previous page in Bash first. In the video, I type a literal caret (<code class="docutils literal notranslate"><span class="pre">^</span></code>) and a capital O to search for the pattern I used.</p>
+<figure class="qs-video cli-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-history.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-history.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I press <kbd>Ctrl+R</kbd> and type <code>^O</code> to find my last search. Another <kbd>Ctrl+R</kbd> finds the earlier one without the pipe. I use the Right arrow to start editing, replace O with N, then press <kbd>Ctrl+E</kbd> and Enter.</figcaption>
+</figure>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;^N &#39;</span><span class="w"> </span>ala.xyz
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>5:N         -2.20323        0.42630       -0.00959
+8:N          1.45796        1.17048       -0.29496
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code> searches commands I’ve typed in this shell’s history. <code class="docutils literal notranslate"><span class="pre">grep</span></code> searches the contents of the file. If you find the wrong command, press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> to start over. Check what’s on the line before hitting Enter!!</p>
+</section>
+<section id="whats-with-all-the-quotes">
+<h2><span class="section-number">2.7.3. </span>What’s with all the quotes?<a class="headerlink" href="#whats-with-all-the-quotes" title="Link to this heading">#</a></h2>
+<p>Let’s give the filename a name. I know how stupid that sounds…</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">file</span><span class="o">=</span>ala.xyz
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span>
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">file</span></code> is a <em>variable</em>. No spaces around the <code class="docutils literal notranslate"><span class="pre">=</span></code> when I assign it a value. I use <code class="docutils literal notranslate"><span class="pre">$file</span></code> when I want that value back.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I type</p></th>
+<th class="head"><p>What Bash does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">'$file'</span></code></p></td>
+<td><p>Prints the literal text <code class="docutils literal notranslate"><span class="pre">$file</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$file&quot;</span></code></p></td>
+<td><p>Prints <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">printf</span> <span class="pre">'%s\n'</span> <span class="pre">*.xyz</span></code></p></td>
+<td><p>Lists the matching XYZ filenames in this folder, one per line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">printf</span> <span class="pre">'%s\n'</span> <span class="pre">'*.xyz'</span></code></p></td>
+<td><p>Prints the literal text <code class="docutils literal notranslate"><span class="pre">*.xyz</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the file were called <code class="docutils literal notranslate"><span class="pre">alanine</span> <span class="pre">dipeptide.xyz</span></code>, I’d use <code class="docutils literal notranslate"><span class="pre">file=&quot;alanine</span> <span class="pre">dipeptide.xyz&quot;</span></code>. The double quotes in <code class="docutils literal notranslate"><span class="pre">&quot;$file&quot;</span></code> keep that name together as one argument.</p>
+<p><code class="docutils literal notranslate"><span class="pre">*</span></code> is a wildcard. By default, if Bash doesn’t find a match, it leaves <code class="docutils literal notranslate"><span class="pre">*.xyz</span></code> as is. If I see that printed on the screen, first thing I do is check <code class="docutils literal notranslate"><span class="pre">pwd</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code>.</p>
+</section>
+<section id="where-did-my-output-go">
+<h2><span class="section-number">2.7.4. </span>Where did my output go?<a class="headerlink" href="#where-did-my-output-go" title="Link to this heading">#</a></h2>
+<p>Some programs read from a file, some read whatever I type, and some read the output of another program. Here are three terms you’ll keep running into.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Number</p></th>
+<th class="head"><p>What it’s for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Standard input (<code class="docutils literal notranslate"><span class="pre">stdin</span></code>)</p></td>
+<td><p>0</p></td>
+<td><p>Input a program reads, e.g., from my keyboard</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standard output (<code class="docutils literal notranslate"><span class="pre">stdout</span></code>)</p></td>
+<td><p>1</p></td>
+<td><p>Results, usually printed on my screen</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard error (<code class="docutils literal notranslate"><span class="pre">stderr</span></code>)</p></td>
+<td><p>2</p></td>
+<td><p>Messages such as errors, also usually printed on my screen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/cli-pipes.svg"><img alt="grep reads ala.xyz. The matching lines can go through a pipe to wc -l or into oxygens.txt. Errors use a separate output stream." src="../../../_images/cli-pipes.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2.2 </span><span class="caption-text">I can send the exact same two lines to another command or save them in a file. What happens if I misspell the filename? I’ll still see the error on my screen.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Pipe</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>ala.xyz<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">|</span></code> connects the standard output of <code class="docutils literal notranslate"><span class="pre">grep</span></code> to the standard input of <code class="docutils literal notranslate"><span class="pre">wc</span></code>. I get <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Write a file</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>ala.xyz<span class="w"> </span>&gt;<span class="w"> </span>oxygens.txt
+cat<span class="w"> </span>oxygens.txt
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code> creates the file or <strong>overwrites it</strong>. To add something at the end of an existing file, use <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>. If I append the same two lines again I’ll have four lines!</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Read a file</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wc<span class="w"> </span>-l<span class="w"> </span>&lt;<span class="w"> </span>ala.xyz
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;</span></code> feeds the entire file to <code class="docutils literal notranslate"><span class="pre">wc</span></code>. I get <code class="docutils literal notranslate"><span class="pre">24</span></code>. That’s 22 atoms, the atom count and the blank comment line.</p>
+</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What do <code class="docutils literal notranslate"><span class="pre">2&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">2&gt;&amp;1</span></code> mean?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Say I accidentally typed <code class="docutils literal notranslate"><span class="pre">alla.xyz</span></code>. Try these in a practice folder. Like <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">2&gt;</span></code> replaces the contents of its destination file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>alla.xyz<span class="w"> </span>&gt;<span class="w"> </span>output.out<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>error.err
+cat<span class="w"> </span>error.err
+</pre></div>
+</div>
+<p class="sd-card-text">I get a message about the missing file in <code class="docutils literal notranslate"><span class="pre">error.err</span></code>. Here’s how I keep both streams together in one log.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>alla.xyz<span class="w"> </span>&gt;<span class="w"> </span>run.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Read this from left to right. First I send standard output to <code class="docutils literal notranslate"><span class="pre">run.log</span></code>. Then I send standard error (<code class="docutils literal notranslate"><span class="pre">2</span></code>) to wherever standard output (<code class="docutils literal notranslate"><span class="pre">1</span></code>) is going. The order matters!</p>
 <ul class="simple">
-<li><p>You can redirect command input and output (i.e., stdin, stdout, and stderr) with “redirection operators”</p></li>
-<li><p>Unlike <code class="docutils literal notranslate"><span class="pre">|</span></code>, which passes the standard output (stdout) to the next command, a redirection operator has a command’s input come from a file or stream, or sends its output to a file or stream</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">2&gt;&gt;</span> <span class="pre">error.err</span></code> appends error messages.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">/dev/null</span></code> discards standard output. Probably won’t help you debug anything…</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">'^O</span> <span class="pre">'</span> <span class="pre">ala.xyz</span> <span class="pre">|</span> <span class="pre">tee</span> <span class="pre">oxygens.txt</span></code> lets me see the output and save it at the same time.</p></li>
 </ul>
-<p>Example: Read from stdin until <code class="docutils literal notranslate"><span class="pre">^EOF$</span></code> and overwrite <code class="docutils literal notranslate"><span class="pre">hello.py</span></code> with the lines between <code class="docutils literal notranslate"><span class="pre">EOF</span></code> (which are called a “here document”):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>hello.py<span class="w"> </span><span class="s">&lt;&lt; EOF</span>
-<span class="s">#!/usr/bin/env python</span>
-<span class="s">from __future__ import print_function</span>
+</div>
+</details></section>
+<section id="use-standard-output-of-command-in-a-variable">
+<h2><span class="section-number">2.7.5. </span>Use Standard Output of Command in a Variable<a class="headerlink" href="#use-standard-output-of-command-in-a-variable" title="Link to this heading">#</a></h2>
+<p>Suppose I want to use the answer later on in my script.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">file</span><span class="o">=</span>ala.xyz
+<span class="nv">num_oxygen</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;I found </span><span class="nv">$num_oxygen</span><span class="s2"> oxygen atoms in </span><span class="nv">$file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>I found 2 oxygen atoms in ala.xyz
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-c</span></code> counts the matching lines for me. Bash runs the command inside <code class="docutils literal notranslate"><span class="pre">$(...)</span></code> and puts its standard output, minus trailing newlines, in the variable. This is called <em>command substitution</em>. You might also see a pair of backticks around a command in older scripts. Personally, I find <code class="docutils literal notranslate"><span class="pre">$(...)</span></code> easier to read.</p>
+</section>
+<section id="my-first-bash-script">
+<h2><span class="section-number">2.7.6. </span>My first Bash script<a class="headerlink" href="#my-first-bash-script" title="Link to this heading">#</a></h2>
+<p>I want to run this on more than one file, so I’ll save the commands in a plain text file called <code class="docutils literal notranslate"><span class="pre">count-oxygen.sh</span></code>. You can use <a class="reference internal" href="../vim/vi.html"><span class="std std-doc">Vim</span></a> to make it.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 2.1 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">count-oxygen.sh</span></code></span><a class="headerlink" href="#id2" title="Link to this code">#</a></div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$@</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>!<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Can&#39;t read </span><span class="nv">$file</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">        </span><span class="k">continue</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="w">    </span><span class="nv">count</span><span class="o">=</span><span class="k">$(</span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2">&quot;</span><span class="k">)</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$file</span><span class="s2"> has </span><span class="nv">$count</span><span class="s2"> oxygen atoms&quot;</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+</div>
+<ul class="simple">
+<li><p>The first line tells the computer which program to use when I run the file directly.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;$&#64;&quot;</span></code> gives me all the filenames I passed to the script, keeping each one separate.</p></li>
+<li><p>The <a class="reference internal" href="bash-loops.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">for</span></code> loop</span></a> runs once for each file. The <code class="docutils literal notranslate"><span class="pre">if</span></code> statement skips anything that isn’t a readable file.</p></li>
+</ul>
+<p>From the folder containing the script and <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code>, try the first example. The second one is for when you have a bunch of files in the same format.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>count-oxygen.sh<span class="w"> </span>ala.xyz
+bash<span class="w"> </span>count-oxygen.sh<span class="w"> </span>*.xyz
+</pre></div>
+</div>
+<p>This little script assumes I gave it XYZ files with the element at the beginning of each line, like the one in Quickstart. If I hand it the output from a simulation with 500 structures, it’ll count every matching line in the whole file!</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text" id="redirect-commands-to-a-file-with-eof">Redirect commands to a file with <code class="docutils literal notranslate"><span class="pre">EOF</span></code></span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Sometimes in my notes you’ll see me make a whole file from the command line. This is called a <em>here document</em>. Here’s a shorter example that writes a new script called <code class="docutils literal notranslate"><span class="pre">hello.sh</span></code>. Check the name first because <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> will overwrite an existing file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>hello.sh<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">echo &quot;Hello $USER&quot;</span>
+<span class="s">EOF</span>
+bash<span class="w"> </span>hello.sh
+</pre></div>
+</div>
+<p class="sd-card-text">Bash keeps reading until I type <code class="docutils literal notranslate"><span class="pre">EOF</span></code> by itself at the beginning of a line. Quoting the first <code class="docutils literal notranslate"><span class="pre">'EOF'</span></code> keeps <code class="docutils literal notranslate"><span class="pre">$USER</span></code> in the file so it gets expanded when I <strong>run</strong> the script. Without those quotes, Bash substitutes my username when I <strong>make</strong> the file.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Can I do the same thing with a Python script?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Yup! Here’s my little test for figuring out where <code class="docutils literal notranslate"><span class="pre">stdin</span></code>, <code class="docutils literal notranslate"><span class="pre">stdout</span></code> and <code class="docutils literal notranslate"><span class="pre">stderr</span></code> go. Try this in an empty folder if you have <a class="reference internal" href="../../00-quickstart/04PythonConda.html"><span class="std std-doc">Python</span></a> installed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>hello.py<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
 <span class="s">import sys</span>
 
-<span class="s">print(&quot;#stdout&quot;, file=sys.stdout)</span>
-<span class="s">print(&quot;#stderr&quot;, file=sys.stderr)</span>
-
+<span class="s">print(&quot;Hello from stdout&quot;)</span>
+<span class="s">print(&quot;Hello from stderr&quot;, file=sys.stderr)</span>
 <span class="s">for line in sys.stdin:</span>
-<span class="s">    print(line, file=sys.stdout)</span>
+<span class="s">    print(line, end=&quot;&quot;)</span>
 <span class="s">EOF</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Variables will be expanded if the first “EOF” is not quoted</p></li>
-</ul>
-<p>Example: Run the <code class="docutils literal notranslate"><span class="pre">hello.py</span></code>  script with various stdin, stdout, and stderr redirections:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>hello.py<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">&quot;input.in&quot;</span><span class="w"> </span><span class="c1"># pass input.in as input to the script</span>
 
-python<span class="w"> </span>hello.py<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;output.out&quot;</span><span class="w"> </span><span class="c1"># redirect output from the script to output.out</span>
-
-python<span class="w"> </span>hello.py<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span><span class="s2">&quot;error.err&quot;</span><span class="w"> </span><span class="c1"># redirect error output to error.err</span>
-
-python<span class="w"> </span>hello.py<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;output-and-error.log&quot;</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="c1"># redirect both output and errors to output-and-error.log</span>
-<span class="c1"># &amp;1 means file descriptor 1 (stdout), so 2&gt;&amp;1 redirects stderr (2) to the current</span>
-<span class="c1"># destination of stdout (1), which has been redirected to output-and-error.log.</span>
-
-python<span class="w"> </span>hello.py<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-<span class="c1"># redirect all output and errors to the black hole, /dev/null, i.e., no output</span>
-
-<span class="c1"># The output error will overwrite the file if it exists,</span>
-<span class="c1"># if you want to append instead, use &quot;&gt;&gt;&quot;:</span>
-python<span class="w"> </span>hello.py<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">&quot;output.out&quot;</span><span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span><span class="s2">&quot;error.err&quot;</span>
-
-<span class="c1"># Overwrite output.out, append to error.err, and count lines:</span>
-info<span class="w"> </span>bash<span class="w"> </span><span class="s1">&#39;Basic Shell Features&#39;</span><span class="w"> </span><span class="s1">&#39;Redirections&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>output.out<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span>error.err
-wc<span class="w"> </span>-l<span class="w"> </span>output.out<span class="w"> </span>error.err
-
-<span class="c1"># Run a command and print its file descriptor (e.g. /dev/fd/123)</span>
-<span class="c1"># see: man fd</span>
-<span class="nb">echo</span><span class="w"> </span>&lt;<span class="o">(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;#helloworld&quot;</span><span class="o">)</span>
-
-<span class="c1"># Overwrite output.out with &quot;#helloworld&quot;:</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>output.out<span class="w"> </span>&lt;<span class="o">(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;#helloworld&quot;</span><span class="o">)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;#helloworld&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>output.out
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;#helloworld&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cat<span class="w"> </span>&gt;<span class="w"> </span>output.out
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;#helloworld&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>output.out<span class="w"> </span>&gt;/dev/null
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Here&#39;s my input&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>input.in
+python3<span class="w"> </span>hello.py<span class="w"> </span>&lt;<span class="w"> </span>input.in<span class="w"> </span>&gt;<span class="w"> </span>output.out<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>error.err
+cat<span class="w"> </span>output.out
+cat<span class="w"> </span>error.err
 </pre></div>
 </div>
-</section>
-<section id="use-standard-output-of-command-in-a-variable">
-<h2><span class="section-number">2.1.2. </span>Use Standard Output of Command in a Variable<a class="headerlink" href="#use-standard-output-of-command-in-a-variable" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Commands can be substituted within other commands or used in variables</p>
-<ul>
-<li><p>2 notations can be used:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">VAR=`COMMAND`</span> </code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">VAR=$(COMMAND)</span></code></p></li>
-</ol>
-</li>
-</ul>
-</li>
-<li><p>Both notations declares the variable, <code class="docutils literal notranslate"><span class="pre">VAR</span></code>, to be the output of some, <code class="docutils literal notranslate"><span class="pre">COMMAND</span></code> (standard output of whatever command needed)</p></li>
-</ul>
-<div class="admonition-personally-i-prefer-the-second-notation-2 admonition">
-<p class="admonition-title">Personally, I prefer the second notation (2)</p>
-<p>It is much easier to read, <code class="docutils literal notranslate"><span class="pre">VAR=$(COMMAND)</span></code>, than closing with the “`”</p>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Declare variable, VAR, to be the stdout of the command, echo, which prints &quot;Hello World!&quot;</span>
-<span class="nv">VAR</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello World&quot;</span><span class="k">)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="nv">$VAR</span><span class="w"> </span><span class="c1"># &gt; Hello World</span>
-
-<span class="c1"># Use $VAR from previous, in new variable, N. Pipe stdout to command, tr, which transform spaces &quot; &quot; to new lines &quot;\n&quot;</span>
-<span class="nv">N</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">VAR</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
-<span class="nb">echo</span><span class="w"> </span><span class="nv">$N</span><span class="w"> </span><span class="c1"># &gt; World</span>
+<p class="sd-card-text">I see <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">from</span> <span class="pre">stdout</span></code> and my input in <code class="docutils literal notranslate"><span class="pre">output.out</span></code>. The only line in <code class="docutils literal notranslate"><span class="pre">error.err</span></code> is <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">from</span> <span class="pre">stderr</span></code>. I didn’t actually have an error!!</p>
+<p class="sd-card-text">What if I don’t want to make <code class="docutils literal notranslate"><span class="pre">input.in</span></code>? I can pipe the output of <code class="docutils literal notranslate"><span class="pre">echo</span></code> into Python. In Bash you might also see this written using <em>process substitution</em>, <code class="docutils literal notranslate"><span class="pre">&lt;(...)</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Here&#39;s my input&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>hello.py
+python3<span class="w"> </span>hello.py<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Here&#39;s my input&quot;</span><span class="o">)</span>
 </pre></div>
 </div>
-<p><em>Example: Displays the number of files and directories in the current directory.</em></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ls, list items in directory and pipe the output as input, wc -l, to count total number of lines</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;There are </span><span class="k">$(</span>ls<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2"> items here.&quot;</span><span class="w"> </span>
-</pre></div>
+<p class="sd-card-text">Two <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> signs with a space in between?? The first one redirects input. Bash lets me read the output of the command inside <code class="docutils literal notranslate"><span class="pre">&lt;(...)</span></code> just like a file. Try <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&lt;(echo</span> <span class="pre">&quot;Hello&quot;)</span></code> to see what that filename looks like.</p>
 </div>
-</section>
-<section id="automating-repetitive-tasks-with-bash-loops">
-<h2><span class="section-number">2.1.3. </span>Automating Repetitive Tasks with <code class="docutils literal notranslate"><span class="pre">bash</span></code> Loops<a class="headerlink" href="#automating-repetitive-tasks-with-bash-loops" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Suppose you have been doing a repetitive task running the same set of commands for a project</p></li>
-<li><p>For example, you need to create 100 new directories numbered from 0 to 99</p>
-<ul>
-<li><p>You would need to run, <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">1</span></code>,…, all the way to <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">99</span></code></p></li>
-</ul>
-</li>
-<li><p>In this case, you can use something called <code class="docutils literal notranslate"><span class="pre">bash</span></code> loops</p>
-<ul>
-<li><p>Loops iterate a set of commands for as many arguments given</p>
-<ul>
-<li><p>The command in the previous scenario would be <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">NUMBER</span></code>, and arguments would be <code class="docutils literal notranslate"><span class="pre">NUMBER</span></code> (1 through 99)</p></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<section id="example-for-loops">
-<h3><span class="section-number">2.1.3.1. </span>Example: <code class="docutils literal notranslate"><span class="pre">for</span></code> Loops<a class="headerlink" href="#example-for-loops" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># On command line, type each line below and hit enter</span>
-mkdir<span class="w"> </span><span class="nb">test</span>
-<span class="nb">cd</span><span class="w"> </span><span class="nb">test</span>
-<span class="k">for</span><span class="w"> </span>NUMBER<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..99<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="c1"># hit enter, NUMBER is the list 1 to 99 </span>
-<span class="w">    </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$NUMBER</span><span class="w"> </span><span class="c1"># yours might not be tabbed, hit enter, to repeat make directory command</span>
-<span class="k">done</span><span class="w"> </span><span class="c1"># end for loop, hit enter</span>
-</pre></div>
+</details></section>
+<section id="help-im-stuck">
+<h2><span class="section-number">2.7.7. </span>help… I’m stuck<a class="headerlink" href="#help-im-stuck" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I see</p></th>
+<th class="head"><p>How I get out</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> prompt after I forgot to close a quote</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> cancels the unfinished command.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A long file in <code class="docutils literal notranslate"><span class="pre">less</span></code> or a manual page</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--</span> <span class="pre">INSERT</span> <span class="pre">--</span></code> in Vim</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Esc</span></code>, then <code class="docutils literal notranslate"><span class="pre">:wq</span></code> and Enter to save and quit. <code class="docutils literal notranslate"><span class="pre">:q!</span></code> discards unsaved edits.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A command still running in the foreground</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> asks it to stop.</p></td>
+</tr>
+<tr class="row-even"><td><p>The supercomputer’s prompt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exit</span></code> leaves my SSH session.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ls</span></code> and you should see 100 folders made</p></li>
-<li><p>Cleanup by <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">../;</span> <span class="pre">rm</span> <span class="pre">-r</span> <span class="pre">test</span></code></p></li>
-</ul>
-<p><em>Example: “traditional for loop” way</em></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">a</span><span class="o">=</span><span class="m">1</span><span class="p">;</span><span class="w"> </span>a<span class="w"> </span>&lt;<span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span>a++<span class="o">))</span>
-<span class="k">do</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$a</span>
-<span class="k">done</span>
-<span class="c1"># =&gt; 1</span>
-<span class="c1"># =&gt; 2</span>
-<span class="c1"># =&gt; 3</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>They can also be used to act on files. This will run the command <code class="docutils literal notranslate"><span class="pre">cat</span></code> on file1 and file2.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>Variable<span class="w"> </span><span class="k">in</span><span class="w"> </span>file1<span class="w"> </span>file2
-<span class="k">do</span>
-<span class="w">    </span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$Variable</span><span class="s2">&quot;</span>
-<span class="k">done</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>or the output from a command, this will <code class="docutils literal notranslate"><span class="pre">cat</span></code> the output from <code class="docutils literal notranslate"><span class="pre">ls</span></code>.</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>Output<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="k">)</span>
-<span class="k">do</span>
-<span class="w">    </span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$Output</span><span class="s2">&quot;</span>
-<span class="k">done</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>can also accept patterns, like this to <code class="docutils literal notranslate"><span class="pre">cat</span></code> all the Markdown files in current directory</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>Output<span class="w"> </span><span class="k">in</span><span class="w"> </span>./*.markdown
-<span class="k">do</span>
-<span class="w">    </span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$Output</span><span class="s2">&quot;</span>
-<span class="k">done</span>
-</pre></div>
-</div>
-</section>
-<section id="example-while-loops">
-<h3><span class="section-number">2.1.3.2. </span>Example: <code class="docutils literal notranslate"><span class="pre">while</span></code> Loops<a class="headerlink" href="#example-while-loops" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">while</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="o">]</span>
-<span class="k">do</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;loop body here...&quot;</span>
-<span class="w">    </span><span class="k">break</span>
-<span class="k">done</span>
-<span class="c1"># =&gt; loop body here...</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="functions">
-<h2><span class="section-number">2.1.4. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>You can also define functions</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Definition:</span>
-<span class="k">function</span><span class="w"> </span>foo<span class="w"> </span><span class="o">()</span>
-<span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Arguments work just like script arguments: </span><span class="nv">$@</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;And: </span><span class="nv">$1</span><span class="s2"> </span><span class="nv">$2</span><span class="s2">...&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;This is a function&quot;</span>
-<span class="w">    </span><span class="nv">returnValue</span><span class="o">=</span><span class="m">0</span><span class="w">    </span><span class="c1"># Variable values can be returned</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nv">$returnValue</span>
-<span class="o">}</span>
-<span class="c1"># Call the function `foo` with two arguments, arg1 and arg2:</span>
-foo<span class="w"> </span>arg1<span class="w"> </span>arg2
-<span class="c1"># =&gt; Arguments work just like script arguments: arg1 arg2</span>
-<span class="c1"># =&gt; And: arg1 arg2...</span>
-<span class="c1"># =&gt; This is a function</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>More than 9 arguments are also possible by using braces, e.g. <code class="docutils literal notranslate"><span class="pre">${10},</span> <span class="pre">${11},</span> <span class="pre">...</span></code> or simply</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bar<span class="w"> </span><span class="o">()</span>
-<span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Another way to declare functions!&quot;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="m">0</span>
-<span class="o">}</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Call the function <code class="docutils literal notranslate"><span class="pre">bar</span></code> with no arguments:</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bar<span class="w"> </span><span class="c1"># =&gt; Another way to declare functions!</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Calling your function</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>foo<span class="w"> </span><span class="s2">&quot;My name is&quot;</span><span class="w"> </span><span class="nv">$Name</span>
-</pre></div>
-</div>
-</section>
-<section id="adding-choices-options-to-script-with-case-statements">
-<h2><span class="section-number">2.1.5. </span>Adding Choices (Options) to Script with <code class="docutils literal notranslate"><span class="pre">case</span></code> Statements<a class="headerlink" href="#adding-choices-options-to-script-with-case-statements" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Simplify complex conditionals options for multiple different choices</p></li>
-<li><p>Using the <code class="docutils literal notranslate"><span class="pre">case</span></code> statement instead of nested <code class="docutils literal notranslate"><span class="pre">if</span></code> statements will help your scripts to be readable and easier to maintain</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># General format starts with keyword, case, followed by some, EXPRESSION, i.e. string/variable</span>
-<span class="k">case</span><span class="w"> </span>EXPRESSION<span class="w"> </span><span class="k">in</span>
-
-<span class="w">    </span>PATTERN_1<span class="o">)</span><span class="w">  </span><span class="c1"># some pattern terminated by, &#39;)&#39;</span>
-<span class="w">        </span>STATEMENTS<span class="w"> </span><span class="c1"># if EXPRESSION == PATTERN_1 do this</span>
-<span class="w">    </span><span class="p">;;</span><span class="w"> </span><span class="c1"># end </span>
-
-<span class="w">     </span>PATTERN_2<span class="o">)</span><span class="w"> </span><span class="c1"># different pattern terminated by, &#39;)&#39;</span>
-<span class="w">        </span>STATEMENTS<span class="w"> </span><span class="c1"># if EXPRESSION == PATTERN_2 do this</span>
-<span class="w">    </span><span class="p">;;</span><span class="w"> </span><span class="c1">#end</span>
-
-<span class="w">    </span>PATTERN_N<span class="o">)</span><span class="w"> </span><span class="c1"># another pattern</span>
-<span class="w">        </span>STATEMENTS<span class="w"> </span>
-<span class="w">    </span><span class="p">;;</span><span class="w"> </span><span class="c1">#end</span>
-
-<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="c1"># default patter</span>
-<span class="w">        </span>STATEMENTS<span class="w"> </span><span class="c1"># usually &quot;Usage:&quot;</span>
-<span class="w">    </span><span class="p">;;</span><span class="w"> </span><span class="c1"># end</span>
-<span class="k">esac</span><span class="w"> </span><span class="c1"># Ends with esac keyword (case backwards)</span>
-</pre></div>
-</div>
-<p><em>Example: Script Checking File Formats in Current Directory</em></p>
-<ul class="simple">
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">vi</span></code> to make a new script called, <code class="docutils literal notranslate"><span class="pre">fileformat.sh</span></code></p></li>
-<li><p>Copy the following lines to the new script using Insert Mode</p></li>
-<li><p>Save the file with <code class="docutils literal notranslate"><span class="pre">:wq</span></code></p></li>
-<li><p>Run script by typing <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">fileformat.sh</span></code> in the terminal</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
-
-<span class="c1"># For each item in stdout of, ls, command</span>
-<span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span><span class="nv">Extension</span><span class="o">=</span><span class="si">${</span><span class="nv">file</span><span class="p">##*.</span><span class="si">}</span><span class="w"> </span><span class="c1"># Assign to variable, Extension</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$Extension</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">in</span>
-<span class="w">    </span>sh<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Shell script: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>md<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;A markdown file: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>png<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;PNG image file: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>txt<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;A text file: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>zip<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;An archive: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>conf<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;A configuration file: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>py<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;A Python script: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span>*<span class="o">)</span><span class="w"> </span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Unknown file type: </span><span class="nv">$file</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="p">;;</span>
-<span class="w">    </span><span class="k">esac</span>
-<span class="k">done</span>
-</pre></div>
-</div>
+<p>Logging out doesn’t cancel a batch job I submitted with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>. Check <a class="reference internal" href="../commands/squeue.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">squeue</span></code></span></a> and <a class="reference internal" href="../commands/scancel.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">scancel</span></code></span></a> for those!</p>
+<p><strong id="automating-repetitive-tasks-with-bash-loops"><span id="example-for-loops"></span><span id="example-while-loops"></span><span id="functions"></span><span id="adding-choices-options-to-script-with-case-statements"></span>More notes</strong> · <a class="reference internal" href="bash-loops.html"><span class="std std-doc">Loops</span></a> · <a class="reference internal" href="bash-functions.html"><span class="std std-doc">Functions</span></a> · <a class="reference internal" href="bash-startup.html"><span class="std std-doc">My Bash configuration</span></a> · <a class="reference internal" href="../commands/toc.html"><span class="std std-doc">Commands</span></a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/01-commandline/bash"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -893,11 +801,11 @@ foo<span class="w"> </span>arg1<span class="w"> </span>arg2
       </div>
     </a>
     <a class="right-next"
-       href="bash-functions.html"
+       href="bash-loops.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">2.1.6. </span>Functions</p>
+        <p class="prev-next-title"><span class="section-number">2.7.8. </span>Loops</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -913,20 +821,20 @@ foo<span class="w"> </span>arg1<span class="w"> </span>arg2
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redirect-commands-to-a-file-with-eof">2.1.1. Redirect Commands to a File with <code class="docutils literal notranslate"><span class="pre">EOF</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-standard-output-of-command-in-a-variable">2.1.2. Use Standard Output of Command in a Variable</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#automating-repetitive-tasks-with-bash-loops">2.1.3. Automating Repetitive Tasks with <code class="docutils literal notranslate"><span class="pre">bash</span></code> Loops</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-for-loops">2.1.3.1. Example: <code class="docutils literal notranslate"><span class="pre">for</span></code> Loops</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-while-loops">2.1.3.2. Example: <code class="docutils literal notranslate"><span class="pre">while</span></code> Loops</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">2.1.4. Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-choices-options-to-script-with-case-statements">2.1.5. Adding Choices (Options) to Script with <code class="docutils literal notranslate"><span class="pre">case</span></code> Statements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-know-if-im-using-bash">2.7.1. How do I know if I’m using Bash?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-history">2.7.2. Search history</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whats-with-all-the-quotes">2.7.3. What’s with all the quotes?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-did-my-output-go">2.7.4. Where did my output go?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-standard-output-of-command-in-a-variable">2.7.5. Use Standard Output of Command in a Variable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#my-first-bash-script">2.7.6. My first Bash script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#help-im-stuck">2.7.7. help… I’m stuck</a></li>
 </ul>
   </nav></div>
 

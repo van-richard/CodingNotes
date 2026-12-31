@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3.3. SLURM: HPC Job Manager &#8212; CodingNotes</title>
+    <title>3.7. Slurm — HPC Job Manager &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,24 +47,20 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02-hpc/slurm';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/02-hpc/slurm.html" />
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="3.3.3. Run Jupyter remotely" href="slurm-jupyter.html" />
-    <link rel="prev" title="3.2.1. module: Compilers &amp; Softwares" href="module-overview.html" />
+    <link rel="next" title="3.7.6. Run Jupyter remotely" href="slurm-jupyter.html" />
+    <link rel="prev" title="3.6.3. Find and load a module" href="module-overview.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -174,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -351,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -441,20 +437,21 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="ssh.html">3.1. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.1.3. Automate Login (No Password)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.1.4. Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.1.5. Transfer Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.1.6. Permission denied (Identify file)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.1.7. Accessing the HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3.4. Cluster architecture</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ssh.html">3.5. <code class="docutils literal notranslate"><span class="pre">ssh</span></code>: HPC Remote Access</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ssh-login.html">3.5.3. Accessing the HPC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-config.html">3.5.4. SSH configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-copy.html">3.5.5. Transfer Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-autologin.html">3.5.6. SSH keys (optional)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh-identity.html">3.5.7. Permission denied (Identity file)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.2. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.2.1. <code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="module.html">3.6. Software modules</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="module-overview.html">3.6.3. Find and load a module</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">3.3. <code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.3.3. Run Jupyter remotely</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">3.7. Slurm — HPC Job Manager</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="slurm-jupyter.html">3.7.6. Run Jupyter remotely</a></li>
 </ul>
 </details></li>
 </ul>
@@ -500,7 +497,7 @@
     
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">3. </span>HPC</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.3. </span><code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">3.7. </span>Slurm — HPC Job Manager</span></li>
   </ul>
 </nav>
 </div>
@@ -518,143 +515,271 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="slurm-hpc-job-manager">
-<h1><span class="section-number">3.3. </span><code class="docutils literal notranslate"><span class="pre">SLURM</span></code>: HPC Job Manager<a class="headerlink" href="#slurm-hpc-job-manager" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p>Job schedule management on most clusters</p></li>
-<li><p>See more: <a class="reference external" href="https://slurm.schedmd.com/overview.html">slurm.schemd.com</a></p></li>
-</ul>
-<section id="pre-installed-softwares">
-<h2><span class="section-number">3.3.1. </span>Pre-Installed Softwares<a class="headerlink" href="#pre-installed-softwares" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>there are sevearl preinstalled software you can use</p></li>
-<li><p>They can be started with the command, <code class="docutils literal notranslate"><span class="pre">module</span></code></p></li>
-<li><p>Some softwares may not be accessible by default and must be loaded in</p></li>
-<li><p>This allows Research Computing to provide multiple versions of the software concurrently and enables users to easily switch between different versions.</p></li>
-</ul>
-</section>
-<section id="slurm-commands">
-<h2><span class="section-number">3.3.2. </span>SLURM Commands<a class="headerlink" href="#slurm-commands" title="Link to this heading">#</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sinfo
-sbatch SCRIPT
-scancel JOBID
-
-::::{margin}
-```{tip}
-SLURM commands will have the letter &#39;s&#39; before it. This seems to confuse a lot of people when they first learn. To help you remember, try recalling that we use `ssh` to login to the computer. 
+<h1><span class="section-number">3.7. </span>Slurm — HPC Job Manager<a class="headerlink" href="#slurm-hpc-job-manager" title="Link to this heading">#</a></h1>
+<section id="my-first-slurm-job">
+<span id="index-0"></span><h2><span class="section-number">3.7.1. </span>My first Slurm job<a class="headerlink" href="#my-first-slurm-job" title="Link to this heading">#</a></h2>
+<p>I spent all this time learning how to use the <a class="reference internal" href="../01-commandline/toc.html"><span class="std std-doc">command line</span></a>. Why can’t I just log in and run my simulation??</p>
+<p>Because you and I might both be logged into the <strong>same computer</strong>. Now imagine the entire lab doing this…</p>
+<p><a class="reference external" href="https://slurm.schedmd.com/overview.html">Slurm</a> is the job scheduler. I tell it what resources I need and give it a script. Once those resources are available and it’s my turn, Slurm runs the script on the <a class="reference internal" href="architecture.html"><span class="std std-doc">compute node(s)</span></a> it assigned me. The resources I get for that job are called an <em>allocation</em>.</p>
+<p>Let’s try this with <a class="reference download internal" download="" href="../../_downloads/ace7d239cea838322f34313b02ecd532/job.slurm"><code class="xref download docutils literal notranslate"><span class="pre">job.slurm</span></code></a> and <a class="reference download internal" download="" href="../../_downloads/5f0b757d01aba129e1744cca3047f403/ala.xyz"><code class="xref download docutils literal notranslate"><span class="pre">ala.xyz</span></code></a>. I’m using the original 5-minute script from <a class="reference internal" href="../01-commandline/vim/vi.html"><span class="std std-doc">Vim</span></a>.</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="ssh-copy.html"><span class="std std-doc">Copy both files</span></a> from your laptop to a shared working folder on the cluster. I’m using <code class="docutils literal notranslate"><span class="pre">~/my_project</span></code> for this example. Use a location your center allows for jobs.</p></li>
+<li><p><a class="reference internal" href="ssh-login.html"><span class="std std-doc">Log in</span></a> and go to that folder. Run the following on the <strong>login node</strong>.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/my_project
+<span class="nb">pwd</span>
+ls<span class="w"> </span>-l<span class="w"> </span>ala.xyz<span class="w"> </span>job.slurm
 </pre></div>
 </div>
-<div class="docutils">
-<ul class="simple">
-<li><p>When you access the supercomputer remotely (<code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">username&#64;hostname</span></code>)</p></li>
-<li><p>you will always start at <code class="docutils literal notranslate"><span class="pre">/home</span></code>, check by running the command, <code class="docutils literal notranslate"><span class="pre">pwd</span></code></p></li>
-</ul>
-<p class="rubric" id="slurm-scripts">Slurm Scripts</p>
-<p>It will be important for you to differentiat between a shell script and a Slurm script. When I make files, I typically use the file extention <code class="docutils literal notranslate"><span class="pre">.slurm</span></code> for jobs I plan to submit to the cluster. The slurm scripts have a specific notation you must follow.</p>
-<p class="rubric" id="directives-sbatch">Directives (<code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code>)</p>
-<p>The way that Slurm determines how to allocate your jobs to the cluster (<em>i.e. across how many compute nodes, with how many CPUs, for how long etc</em>) is via Slurm directives that are included at the top of your job script. These directives are indicated by lines starting with <code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code>. Common types of jobs are:</p>
+<p>If you can’t find one of the files, stop here and check the path and spelling. <a class="reference external" href="https://slurm.schedmd.com/sbatch.html"><code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a> submits a copy of my script. It doesn’t make a copy of <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code>. If I move the molecule while the job is waiting, I’m going to have a problem!</p>
+</section>
+<section id="slurm-scripts">
+<h2><span class="section-number">3.7.2. </span>Slurm scripts<a class="headerlink" href="#slurm-scripts" title="Link to this heading">#</a></h2>
+<p>Here’s what’s in <code class="docutils literal notranslate"><span class="pre">job.slurm</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="hll"><span class="c1">#SBATCH --job-name=ala</span>
+</span><span class="hll"><span class="c1">#SBATCH --time=00:05:00</span>
+</span><span class="hll"><span class="c1">#SBATCH --output=%j.out</span>
+</span>
+hostname
+<span class="nb">pwd</span>
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>ala.xyz
+</pre></div>
+</div>
+<section id="directives-sbatch">
+<h3><span class="section-number">3.7.2.1. </span>Directives (<code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code>)<a class="headerlink" href="#directives-sbatch" title="Link to this heading">#</a></h3>
+<p>Wait… I thought anything after a <code class="docutils literal notranslate"><span class="pre">#</span></code> was a comment??</p>
+<p>It is to Bash! Slurm reads the <code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code> lines (called <em>directives</em>) before Bash runs the script. Put them at the top, before the first command. Once Slurm gets to <code class="docutils literal notranslate"><span class="pre">hostname</span></code> it stops looking for directives.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What’s in my script</p></th>
+<th class="head"><p>What I’m asking for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#!/bin/bash</span></code></p></td>
+<td><p>Use Bash to run this script.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#SBATCH</span> <span class="pre">--job-name=ala</span></code></p></td>
+<td><p>Call the job <code class="docutils literal notranslate"><span class="pre">ala</span></code> so I can find it in the queue.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">#SBATCH</span> <span class="pre">--time=00:05:00</span></code></p></td>
+<td><p>Give me up to 5 minutes of running time. Time spent waiting in the queue doesn’t count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#SBATCH</span> <span class="pre">--output=%j.out</span></code></p></td>
+<td><p>Put the output in a file named after my job ID. Errors go there too unless I specify a separate file with <code class="docutils literal notranslate"><span class="pre">--error</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code> and <code class="docutils literal notranslate"><span class="pre">pwd</span></code></p></td>
+<td><p>Tell me which computer and folder I’m running in.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-n</span> <span class="pre">'^O</span> <span class="pre">'</span> <span class="pre">ala.xyz</span></code></p></td>
+<td><p>Print the two lines starting with an O and a space, along with their line numbers.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I like the extension <code class="docutils literal notranslate"><span class="pre">.slurm</span></code> because it reminds me to use <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>. Typing <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">job.slurm</span></code> would run the commands right where I’m sitting, ignoring all those resource requests. <strong>Please don’t do that with your simulation on a login node!!</strong></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="pre-installed-softwares">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Where do I load my software?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If I need a particular <a class="reference internal" href="module-overview.html"><span class="std std-doc">module</span></a>, I put the <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span></code> command <strong>after</strong> all the directives and <strong>before</strong> the command that uses the program. I can also include <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">list</span></code> so I have a record of what I loaded. We don’t need a special module for <code class="docutils literal notranslate"><span class="pre">grep</span></code>.</p>
+</div>
+</details></section>
+</section>
+<section id="before-i-submit">
+<span id="id1"></span><h2><span class="section-number">3.7.3. </span>Before I submit<a class="headerlink" href="#before-i-submit" title="Link to this heading">#</a></h2>
+<p>On the login node I use <a class="reference internal" href="../01-commandline/commands/sinfo.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">sinfo</span></code></span></a> to see the partitions. The <code class="docutils literal notranslate"><span class="pre">*</span></code> marks the default one. Leave the <code class="docutils literal notranslate"><span class="pre">*</span></code> off the name if you put it in your script!</p>
+<p>The little script above relies on the cluster’s defaults. Check whether you need to add a partition, account, memory request or other directives. Here’s what I’d check for a <strong>single CPU</strong> job.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-0">
-CPU Jobs</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
-<span class="c1">#SBATCH --partition=PARTITION</span>
-<span class="c1">#SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)</span>
-<span class="c1">#SBATCH --nodes=NODES</span>
-<span class="c1">#SBATCH --ntasks=NTASKS</span>
-<span class="c1">#SBATCH --output=%j.out </span>
-<span class="c1">#SBATCH --error=%j.err</span>
-<span class="c1">#SBATCH --name=JOBNAME</span>
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello World!&quot;</span>
-</pre></div>
-</div>
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="sooner" for="sd-tab-item-0">
+OSCER/Sooner</label><div class="sd-tab-content docutils">
+<ul class="simple">
+<li><p>Check <a class="reference external" href="https://www.ou.edu/oscer/using-the-cluster/partitions">OSCER’s partitions</a> against <code class="docutils literal notranslate"><span class="pre">sinfo</span></code> and pick a CPU partition your account can use.</p></li>
+<li><p>Check the <a class="reference external" href="https://www.ou.edu/oscer/using-the-cluster/submitting-jobs">current job examples</a> for the software environment and any container directive you need. Don’t assume the partition in an older Schooner script is still the right one!</p></li>
+</ul>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-1">
-GPU Jobs</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">##!/bin/bash</span>
-<span class="c1">##SBATCH --partition=GPU_PARTITION</span>
-<span class="c1">##SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)</span>
-<span class="c1">##SBATCH --nodes=NODES</span>
-<span class="c1">##SBATCH --ntasks=NTASKS</span>
-<span class="c1">##SBATCH --output=%j.out </span>
-<span class="c1">##SBATCH --error=%j.err</span>
-<span class="c1">##SBATCH --name=JOBNAME</span>
-<span class="c1">##SBATCH --gres=gpu:1</span>
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello World!&quot;</span>
-</pre></div>
-</div>
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="pete" for="sd-tab-item-1">
+Pete</label><div class="sd-tab-content docutils">
+<ul class="simple">
+<li><p>Check the <a class="reference external" href="https://hpcc.okstate.edu/pete-tutorial">Pete tutorial</a> for file locations and job submission.</p></li>
+<li><p>Pete’s <a class="reference external" href="https://hpcc.okstate.edu/faq">FAQ</a> suggests the <code class="docutils literal notranslate"><span class="pre">express</span></code> partition for short tests. If it’s available to you, a 5-minute test is a good example of when I’d add <code class="docutils literal notranslate"><span class="pre">#SBATCH</span> <span class="pre">--partition=express</span></code>.</p></li>
+</ul>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-2">
-Exclusive CPU Jobs</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">###!/bin/bash</span>
-<span class="c1">###SBATCH --partition=GPU_PARTITION</span>
-<span class="c1">###SBATCH --time=TIME (DAYS-HOURS:MINUTES:SECONDS)</span>
-<span class="c1">###SBATCH --nodes=NODES</span>
-<span class="c1">###SBATCH --ntasks=NTASKS</span>
-<span class="c1">###SBATCH --output=%j.out </span>
-<span class="c1">###SBATCH --error=%j.err</span>
-<span class="c1">###SBATCH --name=JOBNAME</span>
-<span class="c1">###SBATCH --mem=0</span>
-<span class="c1">###SBATCH --exclusive</span>
-
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot; Wow you dick.&quot;</span>
+<label class="sd-tab-label" data-sync-group="lab-cluster" data-sync-id="brandeis" for="sd-tab-item-2">
+Brandeis HPCC</label><div class="sd-tab-content docutils">
+<ul class="simple">
+<li><p>Check which CPU partition and account your group uses. Having a <a class="reference external" href="https://guides.library.brandeis.edu/science/hpc">Brandeis HPCC account</a> doesn’t mean you can submit jobs to every node you see in <code class="docutils literal notranslate"><span class="pre">sinfo</span></code>.</p></li>
+<li><p>Check your group’s sample script for any required directives and confirm where to run the job. Here’s where to <a class="reference external" href="https://brandeis.teamdynamix.com/TDClient/171/Portal/Requests/Service/3643/High-Performance-Computing">ask HPCC for help</a>.</p></li>
+</ul>
+</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">My group gave me a partition and an account. Where do I put them?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Open <code class="docutils literal notranslate"><span class="pre">vim</span> <span class="pre">job.slurm</span></code> and add the lines you need right below <code class="docutils literal notranslate"><span class="pre">#!/bin/bash</span></code>. Replace the names in capital letters with the ones your group gave you.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#SBATCH --partition=PARTITION_NAME</span>
+<span class="c1">#SBATCH --account=ACCOUNT_NAME</span>
 </pre></div>
 </div>
+<p class="sd-card-text">The Slurm account tells the center which project to charge for the job. This can be different from the username you log in with! If your center doesn’t require these lines and the defaults work for you, leave them out.</p>
 </div>
+</details></section>
+<section id="slurm-commands">
+<h2><span class="section-number">3.7.4. </span>Slurm commands<a class="headerlink" href="#slurm-commands" title="Link to this heading">#</a></h2>
+<section id="submit-a-job">
+<h3><span class="section-number">3.7.4.1. </span>Submit a job<a class="headerlink" href="#submit-a-job" title="Link to this heading">#</a></h3>
+<p>From the folder with both files, type</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>job.slurm
+</pre></div>
 </div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Submitted batch job 12345
+</pre></div>
 </div>
-<p>To submit a <code class="docutils literal notranslate"><span class="pre">.slurm</span></code> job use <code class="docutils literal notranslate"><span class="pre">sbatch</span></code>. Alternatively, you can cancel it with <code class="docutils literal notranslate"><span class="pre">scancel</span></code>.</p>
+<p>I made up the job number and the computer names for this example. Use <strong>your</strong> job ID from here on out. If <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> gave you an error instead, check the message and the directives before trying again.</p>
+</section>
+<section id="why-is-my-job-pending">
+<h3><span class="section-number">3.7.4.2. </span>Why is my job pending?<a class="headerlink" href="#why-is-my-job-pending" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>squeue<span class="w"> </span>-u<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$USER</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Here are the columns I usually look at in <a class="reference internal" href="../01-commandline/commands/squeue.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">squeue</span></code></span></a>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>JOBID    NAME   ST   TIME   NODELIST(REASON)
+12345    ala    PD   0:00   (Priority)
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PD</span></code> means <em>pending</em>. Here other jobs have higher priority. You might see <code class="docutils literal notranslate"><span class="pre">(Resources)</span></code> if the resources you asked for aren’t available yet. Don’t keep submitting the same job!! Each successful <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> gives you another job ID.</p>
+<p>I hit the Up arrow and Enter to check again a little later.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>JOBID    NAME   ST   TIME   NODELIST(REASON)
+12345    ala    R    0:01   compute07
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">R</span></code> means <em>running</em>. Now I can see which node I got. I can even log out of the cluster. My batch job keeps going!</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">oh… I submitted the wrong file</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Check the job ID and name with <code class="docutils literal notranslate"><span class="pre">squeue</span> <span class="pre">-u</span> <span class="pre">&quot;$USER&quot;</span></code>. If <code class="docutils literal notranslate"><span class="pre">12345</span></code> really is the job I want to stop, I’d type <code class="docutils literal notranslate"><span class="pre">scancel</span> <span class="pre">12345</span></code>. <a class="reference internal" href="../01-commandline/commands/scancel.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">scancel</span></code></span></a> works on pending and running jobs. Check the queue again afterwards.</p>
+</div>
+</details></section>
+<section id="my-job-disappeared-did-it-work">
+<h3><span class="section-number">3.7.4.3. </span>My job disappeared… did it work?<a class="headerlink" href="#my-job-disappeared-did-it-work" title="Link to this heading">#</a></h3>
+<p>This example might finish before you even type <code class="docutils literal notranslate"><span class="pre">squeue</span></code>. A failed job can disappear from the queue too! Back in the folder where I submitted the job, I’d check</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="m">12345</span>.out
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>compute07
+/home/student/my_project
+10:O          0.27431       -0.56825        0.48031
+11:O         -3.70495        1.85032       -0.89391
+</pre></div>
+</div>
+<p>Same two oxygens I found on my laptop! <a class="reference internal" href="ssh-copy.html#hpc-download-results"><span class="std std-ref">Here’s how I copy the output back</span></a>.</p>
+<p>If your center has <a class="reference external" href="https://slurm.schedmd.com/sacct.html">Slurm accounting</a> enabled, you can also check the job’s history.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sacct<span class="w"> </span>-j<span class="w"> </span><span class="m">12345</span><span class="w"> </span>--format<span class="o">=</span>JobID,State,ExitCode
+</pre></div>
+</div>
+<p>Look for the row with your job ID. You might see extra rows for individual steps, e.g., <code class="docutils literal notranslate"><span class="pre">12345.batch</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I see</p></th>
+<th class="head"><p>What I check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code> and <code class="docutils literal notranslate"><span class="pre">0:0</span></code></p></td>
+<td><p>The script exited successfully. Did I get the results I expected?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FAILED</span></code></p></td>
+<td><p>Read the output and any separate error log. What was the first error?</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code></p></td>
+<td><p>Did I reach my time limit? Can I restart the simulation from a saved file?</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OUT_OF_MEMORY</span></code></p></td>
+<td><p>How much memory did I request? Am I trying to read a whole trajectory at once?</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ala.xyz:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code> in the log</p></td>
+<td><p>Look at the <code class="docutils literal notranslate"><span class="pre">pwd</span></code> line in the output. Is that where I put <code class="docutils literal notranslate"><span class="pre">ala.xyz</span></code>?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first number in <code class="docutils literal notranslate"><span class="pre">ExitCode</span></code> is the exit status and the second is the signal number. Bash normally returns the status of the last command it ran. If my simulation failed and my script ended with a successful <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;Done!&quot;</span></code>, guess what I’d see…</p>
+</section>
+</section>
+<section id="how-many-cpus-do-i-ask-for">
+<span id="how-many-cpus"></span><h2><span class="section-number">3.7.5. </span>How many CPUs do I ask for?<a class="headerlink" href="#how-many-cpus-do-i-ask-for" title="Link to this heading">#</a></h2>
+<p>Let’s say I have 4 CPUs. Am I running <strong>one program with 4 threads</strong> or <strong>4 processes</strong>? The total looks the same. The way I run my program is different!</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../_images/hpc-allocation.svg"><img alt="One task with four CPUs and four tasks with one CPU each both request four CPUs. A GPU job also requests a GPU for software that can use it." src="../../_images/hpc-allocation.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3.5 </span><span class="caption-text">A <em>task</em> is usually one process. <code class="docutils literal notranslate"><span class="pre">--cpus-per-task</span></code> gives each task room for its threads. Requesting the CPUs is only half of it. I still have to tell my program how to use them.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Here are a few <strong>alternative</strong> sets of directives for one node. Pick the one that matches your program. These are snippets to compare, so keep the job name, time, output and any site requirements in your script.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-3">
-Submit a Job</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>job.slurm<span class="w">   </span><span class="c1"># This will print a JOB_ID</span>
+One CPU</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#SBATCH --nodes=1</span>
+<span class="c1">#SBATCH --ntasks=1</span>
+<span class="c1">#SBATCH --cpus-per-task=1</span>
 </pre></div>
 </div>
+<p>One copy of <code class="docutils literal notranslate"><span class="pre">grep</span></code> looking at one small file. This is plenty for our example!</p>
 </div>
 <input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-4">
-Cancel a Job</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scancel<span class="w"> </span>JOB_ID
+Threads</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#SBATCH --nodes=1</span>
+<span class="c1">#SBATCH --ntasks=1</span>
+<span class="c1">#SBATCH --cpus-per-task=4</span>
 </pre></div>
 </div>
+<p>One program using 4 threads. For an OpenMP program, I’d put <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">OMP_NUM_THREADS=&quot;$SLURM_CPUS_PER_TASK&quot;</span></code> after the directives, before starting the program. Check how your program sets its thread count.</p>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-5">
-Check jobs</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>squeue<span class="w">             </span><span class="c1"># All jobs queue</span>
-squeue<span class="w"> </span>-u<span class="w"> </span>username<span class="w"> </span><span class="c1"># your usernameUSERNAME queue</span>
+Multiple tasks</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#SBATCH --nodes=1</span>
+<span class="c1">#SBATCH --ntasks=4</span>
+<span class="c1">#SBATCH --cpus-per-task=1</span>
 </pre></div>
 </div>
+<p>Four processes. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> still runs my script once. On a cluster configured for it, <code class="docutils literal notranslate"><span class="pre">srun</span> <span class="pre">-n</span> <span class="pre">4</span> <span class="pre">hostname</span></code> would launch 4 copies of <code class="docutils literal notranslate"><span class="pre">hostname</span></code>. All 4 would print the same node name here! For an MPI calculation, check which launcher your center recommends.</p>
+</div>
+<input id="sd-tab-item-6" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-6">
+GPU</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#SBATCH --nodes=1</span>
+<span class="c1">#SBATCH --ntasks=1</span>
+<span class="c1">#SBATCH --cpus-per-task=1</span>
+<span class="c1">#SBATCH --gres=gpu:1</span>
+</pre></div>
+</div>
+<p>One CPU and one GPU in this example. Check the GPU partition, request syntax and how many CPUs your application needs. Use the GPU version of the program. I wouldn’t request a GPU to run <code class="docutils literal notranslate"><span class="pre">grep</span></code>!!</p>
 </div>
 </div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What about memory and exclusive nodes?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">If I ask for 4 GB of RAM, is that for the whole node or for each CPU? Depends on the option I use!</p>
+<ul class="simple">
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">--mem=4G</span></code> requests 4 GB of memory per node. <code class="docutils literal notranslate"><span class="pre">--mem-per-cpu</span></code> requests memory per allocated usable CPU. Pick one.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">--exclusive</span></code> normally reserves whole nodes for my job. I can still be limited to the memory I requested.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">--mem=0</span></code> requests all the available memory on each allocated node. Yes, zero!!</p></li>
+</ul>
+<p class="sd-card-text">These can be expensive requests. Check the <a class="reference external" href="https://slurm.schedmd.com/sbatch.html">sbatch options</a> and your center’s rules before asking for a whole node.</p>
+</div>
+</details><p><strong>More notes</strong> · <a class="reference internal" href="toc.html"><span class="std std-doc">Watch the job run</span></a> · <a class="reference internal" href="module.html"><span class="std std-doc">Modules</span></a> · <a class="reference internal" href="slurm-jupyter.html"><span class="std std-doc">Remote Jupyter</span></a> · <a class="reference internal" href="../04-simulation/claisen.html"><span class="std std-doc">A QM/MM example on Pete</span></a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/02-hpc"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -671,7 +796,7 @@ squeue<span class="w"> </span>-u<span class="w"> </span>username<span class="w">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3.2.1. </span><code class="docutils literal notranslate"><span class="pre">module</span></code>: Compilers &amp; Softwares</p>
+        <p class="prev-next-title"><span class="section-number">3.6.3. </span>Find and load a module</p>
       </div>
     </a>
     <a class="right-next"
@@ -679,7 +804,7 @@ squeue<span class="w"> </span>-u<span class="w"> </span>username<span class="w">
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3.3.3. </span>Run Jupyter remotely</p>
+        <p class="prev-next-title"><span class="section-number">3.7.6. </span>Run Jupyter remotely</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -695,13 +820,26 @@ squeue<span class="w"> </span>-u<span class="w"> </span>username<span class="w">
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-installed-softwares">3.3.1. Pre-Installed Softwares</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slurm-commands">3.3.2. SLURM Commands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#my-first-slurm-job">3.7.1. My first Slurm job</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slurm-scripts">3.7.2. Slurm scripts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#directives-sbatch">3.7.2.1. Directives (<code class="docutils literal notranslate"><span class="pre">#SBATCH</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-i-submit">3.7.3. Before I submit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slurm-commands">3.7.4. Slurm commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#submit-a-job">3.7.4.1. Submit a job</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-my-job-pending">3.7.4.2. Why is my job pending?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#my-job-disappeared-did-it-work">3.7.4.3. My job disappeared… did it work?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-many-cpus-do-i-ask-for">3.7.5. How many CPUs do I ask for?</a></li>
 </ul>
   </nav></div>
 

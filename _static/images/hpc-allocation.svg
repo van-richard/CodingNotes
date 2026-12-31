@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="602" viewBox="0 0 840 602" role="img" aria-labelledby="title desc">
+  <title id="title">How many CPUs did I ask for?</title>
+  <desc id="desc">Four example allocations on a single node. A single task with one CPU. A threaded task with four CPUs. Four separate tasks with one CPU each. A single task with one CPU and one GPU.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #152e47; font-size: 24px }
+    .heading { font-weight: bold; font-size: 32px }
+    .bold { font-weight: bold; font-size: 27px }
+    .center { text-anchor: middle }
+    .task { fill: #fff; stroke: #08766f; stroke-width: 3 }
+    .cpu { fill: #08766f }
+    .key { fill: #fff; font-weight: bold; font-size: 22px; text-anchor: middle }
+  </style>
+  <defs>
+    <g id="cpu">
+      <rect width="68" height="48" rx="6" class="cpu"/>
+      <text x="34" y="32" class="key">CPU</text>
+    </g>
+    <g id="single">
+      <rect width="88" height="73" rx="12" class="task"/>
+      <use xlink:href="#cpu" x="10" y="12"/>
+    </g>
+  </defs>
+  <rect width="840" height="602" rx="18" fill="#f6f9fc"/>
+  <text class="heading" x="28" y="47">How many CPUs did I ask for?</text>
+  <rect x="29" y="72" width="38" height="27" rx="6" class="task"/>
+  <text x="83" y="94">Each outline groups the resources for one task.</text>
+
+  <rect x="24" y="126" width="792" height="102" rx="12" fill="#e4edf5"/>
+  <text x="48" y="169" class="bold">One CPU</text>
+  <text x="48" y="204">1 task × 1 CPU</text>
+  <use xlink:href="#single" x="385" y="141"/>
+
+  <rect x="24" y="244" width="792" height="102" rx="12" fill="#d0eee7"/>
+  <text x="48" y="287" class="bold">One threaded process</text>
+  <text x="48" y="322">1 task × 4 CPUs</text>
+  <rect x="385" y="259" width="403" height="73" rx="12" class="task"/>
+  <use xlink:href="#cpu" x="395" y="271"/>
+  <use xlink:href="#cpu" x="500" y="271"/>
+  <use xlink:href="#cpu" x="605" y="271"/>
+  <use xlink:href="#cpu" x="710" y="271"/>
+
+  <rect x="24" y="362" width="792" height="102" rx="12" fill="#d0eee7"/>
+  <text x="48" y="405" class="bold">Four processes</text>
+  <text x="48" y="440">4 tasks × 1 CPU each</text>
+  <use xlink:href="#single" x="385" y="377"/>
+  <use xlink:href="#single" x="490" y="377"/>
+  <use xlink:href="#single" x="595" y="377"/>
+  <use xlink:href="#single" x="700" y="377"/>
+
+  <rect x="24" y="480" width="792" height="102" rx="12" fill="#ffedca"/>
+  <text x="48" y="523" class="bold">One GPU job</text>
+  <text x="48" y="558">1 task with 1 CPU and 1 GPU</text>
+  <rect x="385" y="495" width="193" height="73" rx="12" class="task"/>
+  <use xlink:href="#cpu" x="395" y="507"/>
+  <text class="bold center" x="481" y="540">+</text>
+  <rect x="500" y="507" width="68" height="48" rx="6" fill="#8d480a"/>
+  <text class="key" x="534" y="539">GPU</text>
+</svg>

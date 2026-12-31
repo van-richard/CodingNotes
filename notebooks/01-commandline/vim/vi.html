@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2.2. vi/vim: Text Editing &#8212; CodingNotes</title>
+    <title>2.8. vi/vim: Text Editing &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,26 +47,20 @@
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/01-commandline/vim/vi';</script>
     <link rel="canonical" href="https://van-richard.github.io/CodingNotes/notebooks/01-commandline/vim/vi.html" />
     <link rel="icon" href="../../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="2.2.4. install vim version 9+ on linux ubuntu 20+" href="vi-9.html" />
-    <link rel="prev" title="2.1.8. DotFiles" href="../bash/bash-startup.html" />
+    <link rel="next" title="2.8.4. Do I have Vim?" href="vi-9.html" />
+    <link rel="prev" title="2.7.10. Dotfiles" href="../bash/bash-startup.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -176,7 +170,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -353,7 +347,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -443,61 +437,24 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.1. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.1.6. Functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.1.7. Loops</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.1.8. DotFiles</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../bash/bash.html">2.7. bash</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-loops.html">2.7.8. Loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-functions.html">2.7.9. Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bash/bash-startup.html">2.7.10. Dotfiles</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.2. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="vi-9.html">2.2.4. install vim version 9+ on linux ubuntu 20+</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vi-vimrc.html">2.2.5. My dotfile</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">2.8. <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="vi-9.html">2.8.4. Do I have Vim?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vi-vimrc.html">2.8.5. My dotfile</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.3. <code class="docutils literal notranslate"><span class="pre">git</span></code>: Version Control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.3.4. Branching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.3.5. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.3.6. General Use Cases</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../git/git.html">2.9. Git for version control</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-branch.html">2.9.4. Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-pullpush.html">2.9.5. General Use Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../git/git-ccats.html">2.9.6. <code class="docutils literal notranslate"><span class="pre">git</span></code> Examples (CC-ATS)</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../commands/toc.html">2.4. Commands</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../commands/awk.html">2.4.1. <code class="docutils literal notranslate"><span class="pre">awk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cat.html">2.4.2. <code class="docutils literal notranslate"><span class="pre">cat</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cd.html">2.4.3. <code class="docutils literal notranslate"><span class="pre">cd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/chsh.html">2.4.4. <code class="docutils literal notranslate"><span class="pre">chsh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/cp.html">2.4.5. <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/echo.html">2.4.6. <code class="docutils literal notranslate"><span class="pre">echo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/grep.html">2.4.7. <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/head.html">2.4.8. <code class="docutils literal notranslate"><span class="pre">head</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/help.html">2.4.9. <code class="docutils literal notranslate"><span class="pre">help</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/less.html">2.4.10. <code class="docutils literal notranslate"><span class="pre">less</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ls.html">2.4.11. <code class="docutils literal notranslate"><span class="pre">ls</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lsblk.html">2.4.12. <code class="docutils literal notranslate"><span class="pre">lsblk</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/lscpu.html">2.4.13. <code class="docutils literal notranslate"><span class="pre">lscpu</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/man.html">2.4.14. <code class="docutils literal notranslate"><span class="pre">man</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mkdir.html">2.4.15. <code class="docutils literal notranslate"><span class="pre">mkdir</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/module.html">2.4.16. <code class="docutils literal notranslate"><span class="pre">module</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mount.html">2.4.17. <code class="docutils literal notranslate"><span class="pre">mount</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/mv.html">2.4.18. <code class="docutils literal notranslate"><span class="pre">mv</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/pwd.html">2.4.19. <code class="docutils literal notranslate"><span class="pre">pwd</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rm.html">2.4.20. <code class="docutils literal notranslate"><span class="pre">rm</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/rsync.html">2.4.21. <code class="docutils literal notranslate"><span class="pre">rsync</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sbatch.html">2.4.22. <code class="docutils literal notranslate"><span class="pre">sbatch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scancel.html">2.4.23. <code class="docutils literal notranslate"><span class="pre">scancel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/scp.html">2.4.24. <code class="docutils literal notranslate"><span class="pre">scp</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sed.html">2.4.25. <code class="docutils literal notranslate"><span class="pre">sed</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/seq.html">2.4.26. <code class="docutils literal notranslate"><span class="pre">seq</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/setfacl.html">2.4.27. <code class="docutils literal notranslate"><span class="pre">setfacl</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sinfo.html">2.4.28. <code class="docutils literal notranslate"><span class="pre">sinfo</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/sort.html">2.4.29. <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh.html">2.4.30. <code class="docutils literal notranslate"><span class="pre">ssh</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/ssh-keygen.html">2.4.31. <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tail.html">2.4.32. <code class="docutils literal notranslate"><span class="pre">tail</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/tar.html">2.4.33. <code class="docutils literal notranslate"><span class="pre">tar</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/touch.html">2.4.34. <code class="docutils literal notranslate"><span class="pre">touch</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../commands/trap.html">2.4.35. <code class="docutils literal notranslate"><span class="pre">trap</span></code></a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../commands/toc.html">2.10. Commands</a></li>
 </ul>
 </div>
 </nav></div>
@@ -541,7 +498,7 @@
     
     <li class="breadcrumb-item"><a href="../toc.html" class="nav-link"><span class="section-number">2. </span>command line</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.2. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">2.8. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing</span></li>
   </ul>
 </nav>
 </div>
@@ -559,159 +516,273 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="vi-vim-text-editing">
-<h1><span class="section-number">2.2. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing<a class="headerlink" href="#vi-vim-text-editing" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">vi/vim</span> </code>are both text editors for the CLI</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">vi</span></code> is older but found on most systems</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">vim</span></code> is <code class="docutils literal notranslate"><span class="pre">vi</span></code> improved with added functionalities</p>
-<ul>
-<li><p>Both are similar to GUIs like Notepad, TextEdit, etc…</p></li>
-</ul>
-</li>
-</ul>
-<section id="overview">
-<h2><span class="section-number">2.2.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Run by typing <code class="docutils literal notranslate"><span class="pre">vi</span></code> or <code class="docutils literal notranslate"><span class="pre">vim</span></code> followed by a filename</p></li>
-<li><p>To exit, press <code class="docutils literal notranslate"><span class="pre">esc</span></code> then <code class="docutils literal notranslate"><span class="pre">:q</span></code> or <code class="docutils literal notranslate"><span class="pre">:q!</span></code></p></li>
-<li><p>Additional commands are shown below:</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## Commands to manage files</span>
-<span class="w">    </span>vi<span class="w"> </span>&lt;filename&gt;<span class="w">     </span><span class="c1"># Open &lt;filename&gt; in vim</span>
-<span class="w">    </span>:help<span class="w"> </span>&lt;topic&gt;<span class="w">     </span><span class="c1"># Open up built-in help docs about &lt;topic&gt; if any exists</span>
-<span class="w">    </span>:q<span class="w">                </span><span class="c1"># Quit vim</span>
-<span class="w">    </span>:q!<span class="w">               </span><span class="c1"># Quit vim without saving file</span>
-<span class="w">                      </span><span class="c1">#     ! *forces* :q to execute, hence quitting vim without saving</span>
-<span class="w">    </span>:w<span class="w">                </span><span class="c1"># Save current file</span>
-<span class="w">    </span>:wq<span class="w">               </span><span class="c1"># Save file and quit vim</span>
-<span class="w">    </span>:x<span class="w">                </span><span class="c1"># Save file(only when the file is modified) and quit vim</span>
+<span id="overview"></span><h1><span class="section-number">2.8. </span><code class="docutils literal notranslate"><span class="pre">vi/vim</span></code>: Text Editing<a class="headerlink" href="#vi-vim-text-editing" title="Link to this heading">#</a></h1>
+<p>I can type out an entire job script in Vim and still spend a ridiculous amount of time trying to move the cursor to the one number I need to change…</p>
+<p>In <a class="reference internal" href="../../00-quickstart/02vim.html"><span class="std std-doc">Quickstart</span></a> we made a file, typed a line and got out of Vim. Here I want to edit a file I already have, without reaching for my mouse.</p>
+<p><strong>Just trying to quit??</strong> Press <code class="docutils literal notranslate"><span class="pre">Esc</span></code>. Type <code class="docutils literal notranslate"><span class="pre">:wq</span></code> to save and quit or <code class="docutils literal notranslate"><span class="pre">:q</span></code> to quit if you haven’t changed anything. Press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>. If you want to <strong>throw away your unsaved changes</strong>, use <code class="docutils literal notranslate"><span class="pre">:q!</span></code>.</p>
+<section id="which-mode-am-i-in">
+<span id="command-line-mode"></span><span id="optional-text-editing-modes"></span><h2><span class="section-number">2.8.1. </span>Which mode am I in?<a class="headerlink" href="#which-mode-am-i-in" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vi</span></code> is the older editor. <code class="docutils literal notranslate"><span class="pre">vim</span></code> stands for <em>Vi IMproved</em>. On some computers <code class="docutils literal notranslate"><span class="pre">vi</span></code> opens Vim, on others you’ll get a different editor. I used <a class="reference internal" href="vi-9.html"><span class="std std-doc">Vim</span></a> for these videos.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/cli-vim-modes.svg"><img alt="From Normal mode, i enters Insert, v or V enters Visual, and a colon enters Command-line mode. Esc returns to Normal." src="../../../_images/cli-vim-modes.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2.4 </span><span class="caption-text">Say I type <code class="docutils literal notranslate"><span class="pre">j</span></code>. In Normal mode I move down a line. In Insert mode I get a <code class="docutils literal notranslate"><span class="pre">j</span></code>. When in doubt, hit <code class="docutils literal notranslate"><span class="pre">Esc</span></code> first!!</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="my-job-ran-out-of-time">
+<h2><span class="section-number">2.8.2. </span>My job ran out of time<a class="headerlink" href="#my-job-ran-out-of-time" title="Link to this heading">#</a></h2>
+<p>Here’s my example <a class="reference download internal" download="" href="../../../_downloads/ace7d239cea838322f34313b02ecd532/job.slurm"><code class="xref download docutils literal notranslate"><span class="pre">job.slurm</span></code></a>. I asked for 5 minutes. Let’s change that to 15.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1">#SBATCH --job-name=ala</span>
+<span class="hll"><span class="c1">#SBATCH --time=00:05:00</span>
+</span><span class="c1">#SBATCH --output=%j.out</span>
+
+hostname
+<span class="nb">pwd</span>
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;^O &#39;</span><span class="w"> </span>ala.xyz
 </pre></div>
 </div>
-<section id="optional-text-editing-modes">
-<h3><span class="section-number">2.2.1.1. </span>Optional Text Editing Modes<a class="headerlink" href="#optional-text-editing-modes" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>There are several “mode” options when using <code class="docutils literal notranslate"><span class="pre">vi</span></code> or <code class="docutils literal notranslate"><span class="pre">vim</span></code></p>
-<ol class="arabic simple">
-<li><p>Normal Mode - used for editor commands</p>
-<ul>
-<li><p>This is generally the default mode and by default hitting <code class="docutils literal notranslate"><span class="pre">esc</span></code> returns the editor to this mode</p></li>
-</ul>
-</li>
-<li><p>Insert Mode - used for typing text</p>
-<ul>
-<li><p>Opened text in buffers can be modified with the text entered from the keyboard by hitting <code class="docutils literal notranslate"><span class="pre">i</span></code> key</p></li>
-</ul>
-</li>
-<li><p>Visual Mode - used to select areas of text</p>
-<ul>
-<li><p>Commands can be run on the selected area – moving, editing, filtering</p>
-<ul>
-<li><p>Visual linewise - selects one or more whole lines by hitting <code class="docutils literal notranslate"><span class="pre">crtl</span> <span class="pre">(^)</span></code> + <code class="docutils literal notranslate"><span class="pre">c</span></code></p></li>
-<li><p>Visual blockwise - selects a rectangular block of text across one or more lines by hitting <code class="docutils literal notranslate"><span class="pre">crtl</span> <span class="pre">(^)</span></code> + <code class="docutils literal notranslate"><span class="pre">v</span></code></p></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>Command-Line Mode</p>
-<ul>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">vi/vim</span></code> commands by hitting <code class="docutils literal notranslate"><span class="pre">esc</span></code> then <code class="docutils literal notranslate"><span class="pre">:</span></code></p></li>
-</ul>
-</li>
-</ol>
-</li>
-</ul>
-<div class="admonition-when-switching-between-modes admonition">
-<p class="admonition-title">When switching between modes:</p>
-<p>Make sure you are in Normal Mode by pressing <code class="docutils literal notranslate"><span class="pre">esc</span></code>. You should no longer see <code class="docutils literal notranslate"><span class="pre">insert</span></code> on the bottom left of the terminal!</p>
-</div>
-</section>
-<section id="key-bindings-commands-normal-mode">
-<h3><span class="section-number">2.2.1.2. </span>Key Bindings Commands (Normal Mode)<a class="headerlink" href="#key-bindings-commands-normal-mode" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Key or combination of keys on your keyboard can be assigned (bound) with a command</p></li>
-<li><p>Several default key bindings are:</p></li>
-</ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## File Parsing</span>
-<span class="w">    </span>gg<span class="w">                </span><span class="c1"># Go to the top of the file</span>
-<span class="w">    </span>G<span class="w"> </span><span class="o">(</span><span class="nb">shift</span><span class="w"> </span>+<span class="w"> </span>g<span class="o">)</span><span class="w">     </span><span class="c1"># Go to the bottom of the file</span>
-<span class="w">    </span>H<span class="w">                 </span><span class="c1"># Move to the top of the screen</span>
-<span class="w">    </span>M<span class="w">                 </span><span class="c1"># Move to the middle of the screen</span>
-<span class="w">    </span>L<span class="w">                 </span><span class="c1"># Move to the bottom of the screen</span>
-<span class="w">    </span>h<span class="w">                 </span><span class="c1"># Move left one character</span>
-<span class="w">    </span>j<span class="w">                 </span><span class="c1"># Move down one line</span>
-<span class="w">    </span>k<span class="w">                 </span><span class="c1"># Move up one line</span>
-<span class="w">    </span>l<span class="w">                 </span><span class="c1"># Move right one character</span>
-<span class="w">    </span>o<span class="w">                 </span><span class="c1"># Make new line below cursor</span>
-<span class="w">    </span>O<span class="w">                 </span><span class="c1"># Make new line above cursor</span>
-
-<span class="c1">## Undo/Redo</span>
-<span class="w">    </span>u<span class="w">                 </span><span class="c1"># Undo</span>
-<span class="w">    </span>crtl<span class="w"> </span><span class="o">(</span>^<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>R<span class="w">      </span><span class="c1"># Redo</span>
-
-<span class="c1">## Search for PATTERN - can be any string</span>
-<span class="w">    </span>/PATTERN<span class="w">          </span><span class="c1"># Highlights all occurrences of PATTERN after cursor</span>
-<span class="w">    </span>?PATTERN<span class="w">          </span><span class="c1"># Highlights all occurrences of PATTERN before cursor</span>
-<span class="w">    </span>n<span class="w">                 </span><span class="c1"># Moves cursor to next occurrence of PATTERN after search</span>
-<span class="w">    </span>N<span class="w">                 </span><span class="c1"># Moves cursor to previous occurrence PATTERN </span>
-
-<span class="c1">## Scrolling</span>
-<span class="w">    </span>ctrl<span class="w"> </span><span class="o">(</span>^<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>d<span class="w">      </span><span class="c1"># Scroll half page down</span>
-<span class="w">    </span>ctrl<span class="w"> </span><span class="o">(</span>^<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>u<span class="w">      </span><span class="c1"># Scroll half page up</span>
-<span class="w">    </span>ctrl<span class="w"> </span><span class="o">(</span>^<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>f<span class="w">      </span><span class="c1"># Scroll one page forward</span>
-<span class="w">    </span>ctrl<span class="w"> </span><span class="o">(</span>^<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>b<span class="w">      </span><span class="c1"># Scroll one page backwardc</span>
+<p>From the folder where you saved the file, type <code class="docutils literal notranslate"><span class="pre">ls</span></code> and check the filename. Then type this <strong>at the shell prompt</strong>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vim<span class="w"> </span>job.slurm
 </pre></div>
 </div>
+<p>Wait… my file is empty?? If Vim says <code class="docutils literal notranslate"><span class="pre">[New</span> <span class="pre">File]</span></code>, type <code class="docutils literal notranslate"><span class="pre">:q</span></code> and press Enter. Check <code class="docutils literal notranslate"><span class="pre">pwd</span></code> and <code class="docutils literal notranslate"><span class="pre">ls</span></code> again. I probably misspelled the filename or I’m in the wrong folder!</p>
+<p>Everything below happens <strong>inside Vim</strong>. Each video starts with a fresh copy of that 5 minute script. We’re just editing a file. You don’t have to submit a job or log into a supercomputer!</p>
+<section id="where-is-that-line-again">
+<h3><span class="section-number">2.8.2.1. </span>Where is that line again??<a class="headerlink" href="#where-is-that-line-again" title="Link to this heading">#</a></h3>
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-find.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-find.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I jump to the bottom and back to the top, then search for <code>time</code>. There’s only one time limit, so I search for <code>SBATCH</code> to show you how to move between matches.</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>In Normal mode</p></th>
+<th class="head"><p>What happens</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">G</span></code> / <code class="docutils literal notranslate"><span class="pre">gg</span></code></p></td>
+<td><p>Jump to the last / first line of the file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/time</span></code> then <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Search forward for <code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">?time</span></code> then <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Search backward</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code> / <code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
+<td><p>Repeat the search in the same / opposite direction</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:3</span></code> then <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Go straight to line 3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
+<section id="how-do-i-change-just-the-minutes">
+<h3><span class="section-number">2.8.2.2. </span>How do I change just the minutes?<a class="headerlink" href="#how-do-i-change-just-the-minutes" title="Link to this heading">#</a></h3>
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-edit.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-edit.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I search for <code>05</code> and type <kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd>. Now I can type <code>15</code>, press Esc and save with <code>:w</code> and Enter.</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">ciw</span></code> means <strong>change inner word</strong>. Here, the colons on either side of <code class="docutils literal notranslate"><span class="pre">05</span></code> separate the minutes from the hours and seconds. I can replace just those two digits. Vim puts me in Insert mode for the replacement, so I don’t have to hit <code class="docutils literal notranslate"><span class="pre">i</span></code> again!</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I type</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i</span></code> / <code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+<td><p>Insert before / after the cursor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">o</span></code> / <code class="docutils literal notranslate"><span class="pre">O</span></code></p></td>
+<td><p>Open a new line below / above me and start typing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Esc</span></code></p></td>
+<td><p>Get back to Normal mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:w</span></code> then <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Save and keep editing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="command-line-mode">
-<h2><span class="section-number">2.2.2. </span>Command Line Mode<a class="headerlink" href="#command-line-mode" title="Link to this heading">#</a></h2>
+<section id="oh-shit-undo">
+<h3><span class="section-number">2.8.2.3. </span>oh shit… undo<a class="headerlink" href="#oh-shit-undo" title="Link to this heading">#</a></h3>
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-undo.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-undo.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I accidentally deleted the whole time limit with <code>dd</code>. Watch line 3 as I undo, redo, and undo again.</figcaption>
+</figure>
 <ul class="simple">
-<li><p>To enter this mode, press <code class="docutils literal notranslate"><span class="pre">esc</span></code> and then <code class="docutils literal notranslate"><span class="pre">:</span></code></p></li>
-<li><p>The cursor to move at the bottom of the window in the command box</p></li>
-<li><p>You can then write any command you like and press enter to execute it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dd</span></code> deletes the current line.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u</span></code> undoes my last change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code> redoes it. Remember how <a class="reference internal" href="../bash/bash.html"><span class="std std-doc">the same shortcut in Bash</span></a> searched my history?</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## File Parsing</span>
-<span class="w">    </span>:NUMBER<span class="w">           </span><span class="c1"># Go to line number, NUMBER (i.e. line 10 = :10)</span>
-
-<span class="c1">## Replace PATTERN - like sed command</span>
-<span class="w">    </span>:%s/foo/bar/g<span class="w">     </span><span class="c1"># Change &#39;foo&#39; to &#39;bar&#39; on every line in the file</span>
-<span class="w">    </span>:s/foo/bar/g<span class="w">      </span><span class="c1"># Change &#39;foo&#39; to &#39;bar&#39; on the current line</span>
-<span class="w">    </span>:%s/<span class="se">\n</span>/<span class="se">\r</span>/g<span class="w">       </span><span class="c1"># Replace new line characters with new line characters</span>
-<span class="w">    </span>:<span class="s1">&#39;&lt;,&#39;</span>&gt;s/foo/bar/g<span class="w"> </span><span class="c1"># Change &#39;foo&#39; to &#39;bar on every line in the current visual</span>
-</pre></div>
-</div>
 </section>
-<section id="visual-configuration">
-<h2><span class="section-number">2.2.3. </span>Visual Configuration<a class="headerlink" href="#visual-configuration" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>:set<span class="w"> </span>number<span class="w">           </span><span class="c1"># prefix line numbers (it is a visual guideline, won&#39;t modify text)</span>
-:set<span class="w"> </span>nonumber<span class="w">         </span><span class="c1"># remove line number prefix</span>
-:set<span class="w"> </span>number!<span class="w">          </span><span class="c1"># toggle number setting</span>
-</pre></div>
+<section id="copy-and-paste-without-a-mouse">
+<h3><span class="section-number">2.8.2.4. </span>Copy and paste without a mouse<a class="headerlink" href="#copy-and-paste-without-a-mouse" title="Link to this heading">#</a></h3>
+<figure class="qs-video cli-video vim-video">
+  <video controls playsinline preload="metadata">
+    <source src="../../../_static/videos/cli-vim-copy.mp4" type="video/mp4">
+    <a href="../../../_static/videos/cli-vim-copy.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>I find <code>hostname</code>, select that line and <code>pwd</code>, then copy both to the bottom of the file. I use <code>u</code> to get rid of the extra copy.</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I type</p></th>
+<th class="head"><p>What I just did</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/hostname</span></code> then <code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Found the first line I want</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">V</span></code></p></td>
+<td><p>Selected the entire line (capital V!!)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">j</span></code></p></td>
+<td><p>Extended the selection down one line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td><p>Copied the selection. Vim calls this <em>yank</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">G</span></code> then <code class="docutils literal notranslate"><span class="pre">p</span></code></p></td>
+<td><p>Went to the last line and pasted below it</p></td>
+</tr>
+</tbody>
+</table>
 </div>
+<p>To copy just one line, I can skip the selection and type <code class="docutils literal notranslate"><span class="pre">yy</span></code>. These copies stay in Vim’s registers. If I’m connected over SSH, I can do the whole thing on the remote computer.</p>
+</section>
+</section>
+<section id="my-cheat-sheet">
+<h2><span class="section-number">2.8.3. </span>My cheat sheet<a class="headerlink" href="#my-cheat-sheet" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text" id="key-bindings-commands-normal-mode">Getting around in Normal mode</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">Keys</p></th>
+<th class="head"><p class="sd-card-text">Movement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">h</span></code> <code class="docutils literal notranslate"><span class="pre">j</span></code> <code class="docutils literal notranslate"><span class="pre">k</span></code> <code class="docutils literal notranslate"><span class="pre">l</span></code></p></td>
+<td><p class="sd-card-text">Left, down, up, right (the arrow keys usually work too!)</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">w</span></code> / <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+<td><p class="sd-card-text">Forward / backward by a word</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">$</span></code></p></td>
+<td><p class="sd-card-text">Beginning / end of the line</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">H</span></code> <code class="docutils literal notranslate"><span class="pre">M</span></code> <code class="docutils literal notranslate"><span class="pre">L</span></code></p></td>
+<td><p class="sd-card-text">Top, middle, bottom of the visible screen</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Ctrl+D</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+U</span></code></p></td>
+<td><p class="sd-card-text">Half a screen down / up</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Ctrl+F</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+B</span></code></p></td>
+<td><p class="sd-card-text">A screen forward / backward</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">Try putting a number in front of a movement. <code class="docutils literal notranslate"><span class="pre">5j</span></code> moves me down 5 lines.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Visual mode</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">v</span></code> selects characters.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">V</span></code> selects entire lines.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Ctrl+V</span></code> selects a rectangular block. Some terminals use this shortcut for pasting. In Vim you can also try <code class="docutils literal notranslate"><span class="pre">Ctrl+Q</span></code> if your terminal passes it through.</p></li>
+</ul>
+<p class="sd-card-text">Use the movement keys to extend the selection, then <code class="docutils literal notranslate"><span class="pre">y</span></code> to copy, <code class="docutils literal notranslate"><span class="pre">d</span></code> to cut, or <code class="docutils literal notranslate"><span class="pre">Esc</span></code> to cancel.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Search and replace</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Press <code class="docutils literal notranslate"><span class="pre">Esc</span></code> first, then type one of these and press <code class="docutils literal notranslate"><span class="pre">Enter</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">Command</p></th>
+<th class="head"><p class="sd-card-text">Where I replace <code class="docutils literal notranslate"><span class="pre">foo</span></code> with <code class="docutils literal notranslate"><span class="pre">bar</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:s/foo/bar/</span></code></p></td>
+<td><p class="sd-card-text">First match on this line</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:s/foo/bar/g</span></code></p></td>
+<td><p class="sd-card-text">All matches on this line</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:%s/foo/bar/gc</span></code></p></td>
+<td><p class="sd-card-text">All lines, asking me about each match</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:'&lt;,'&gt;s/foo/bar/g</span></code></p></td>
+<td><p class="sd-card-text">All matches on the selected lines</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">c</span></code> at the end asks for confirmation. Type <code class="docutils literal notranslate"><span class="pre">y</span></code> for yes, <code class="docutils literal notranslate"><span class="pre">n</span></code> for no or <code class="docutils literal notranslate"><span class="pre">q</span></code> to stop. After selecting lines with <code class="docutils literal notranslate"><span class="pre">V</span></code>, Vim fills in <code class="docutils literal notranslate"><span class="pre">'&lt;,'&gt;</span></code> for me as soon as I type <code class="docutils literal notranslate"><span class="pre">:</span></code>.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text" id="visual-configuration">Line numbers, highlights and help</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">Command</p></th>
+<th class="head"><p class="sd-card-text">What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:set</span> <span class="pre">number</span></code></p></td>
+<td><p class="sd-card-text">Display line numbers without changing the file</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:set</span> <span class="pre">nonumber</span></code></p></td>
+<td><p class="sd-card-text">Hide them</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:set</span> <span class="pre">number!</span></code></p></td>
+<td><p class="sd-card-text">Toggle them</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:set</span> <span class="pre">hlsearch</span></code></p></td>
+<td><p class="sd-card-text">Highlight search matches</p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:nohlsearch</span></code></p></td>
+<td><p class="sd-card-text">Clear the current highlighting until the next search</p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">:help</span> <span class="pre">iw</span></code></p></td>
+<td><p class="sd-card-text">Look up “inner word” in Vim’s help. Use <code class="docutils literal notranslate"><span class="pre">:q</span></code> to close the help window.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">Want line numbers every time you start Vim? Here’s <a class="reference internal" href="vi-vimrc.html"><span class="std std-doc">my <code class="docutils literal notranslate"><span class="pre">.vimrc</span></code></span></a>.</p>
+</div>
+</details><p>So I saved the new time limit. How do I get the old version back a week from now? This is where I use <a class="reference internal" href="../git/git.html"><span class="std std-doc">Git</span></a>!</p>
+<p><strong>More notes</strong> · <a class="reference internal" href="vi-9.html"><span class="std std-doc">Check for Vim</span></a> · <a class="reference internal" href="vi-vimrc.html"><span class="std std-doc">My dotfile</span></a> · <a class="reference internal" href="../../02-hpc/slurm.html"><span class="std std-doc">Slurm scripts</span></a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/01-commandline/vim"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -728,7 +799,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">2.1.8. </span>DotFiles</p>
+        <p class="prev-next-title"><span class="section-number">2.7.10. </span>Dotfiles</p>
       </div>
     </a>
     <a class="right-next"
@@ -736,7 +807,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">2.2.4. </span>install vim version 9+ on linux ubuntu 20+</p>
+        <p class="prev-next-title"><span class="section-number">2.8.4. </span>Do I have Vim?</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -752,18 +823,22 @@
 
 
   <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> 
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">2.2.1. Overview</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-text-editing-modes">2.2.1.1. Optional Text Editing Modes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-bindings-commands-normal-mode">2.2.1.2. Key Bindings Commands (Normal Mode)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-mode-am-i-in">2.8.1. Which mode am I in?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#my-job-ran-out-of-time">2.8.2. My job ran out of time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-is-that-line-again">2.8.2.1. Where is that line again??</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-change-just-the-minutes">2.8.2.2. How do I change just the minutes?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oh-shit-undo">2.8.2.3. oh shit… undo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-and-paste-without-a-mouse">2.8.2.4. Copy and paste without a mouse</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-mode">2.2.2. Command Line Mode</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visual-configuration">2.2.3. Visual Configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#my-cheat-sheet">2.8.3. My cheat sheet</a></li>
 </ul>
   </nav></div>
 

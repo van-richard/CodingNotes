@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="708" viewBox="0 0 840 708" role="img" aria-labelledby="title desc">
+  <title id="title">Where did I save those 15 minutes?</title>
+  <desc id="desc">The original job.slurm requests 5 minutes. Saving in Vim changes the working file to 15 minutes. Git add updates the staged copy. Git commit records the change in the local repository. Git diff compares the first two columns, and git diff --staged compares the last two. With a remote configured, git push can then share the commit on GitHub.</desc>
+  <style>
+    text { font-family: "Fira Sans", "Segoe UI", Arial, sans-serif; fill: #152e46; }
+    .heading { font-size: 32px; font-weight: bold; }
+    .label { font-size: 24px; font-weight: bold; text-anchor: middle; }
+    .action { font: bold 24px "Fira Mono", "DejaVu Sans Mono", monospace; }
+    .note { font-size: 23px; fill: #3b5268; }
+    .time { font-size: 26px; font-weight: bold; text-anchor: middle; }
+    .new { fill: #065e58; }
+    .old { fill: #804501; }
+    .diff { font: 23px "Fira Mono", "DejaVu Sans Mono", monospace; text-anchor: middle; }
+    .bracket { fill: none; stroke: #55708a; stroke-linecap: round; stroke-width: 2.5; }
+    .workflow { font: bold 24px "Fira Mono", "DejaVu Sans Mono", monospace; text-anchor: middle; fill: #065e58; }
+    .arrow { fill: none; stroke: #06776f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <g id="five">
+      <rect x="-80" y="-26" width="160" height="52" rx="10" fill="#ffedca"/>
+      <text class="time old" y="9">5 min</text>
+    </g>
+    <g id="fifteen">
+      <rect x="-80" y="-26" width="160" height="52" rx="10" fill="#daf3ee"/>
+      <text class="time new" y="9">15 min</text>
+    </g>
+    <rect id="change" x="-80" y="-26" width="160" height="52" rx="10" fill="none" stroke="#06776f" stroke-width="3"/>
+  </defs>
+  <rect width="840" height="708" rx="18" fill="#f6f9fc"/>
+  <text x="28" y="46" class="heading">Where did I save those 15 minutes?</text>
+  <text x="28" y="82" class="note">I started with a 5-minute time limit in job.slurm.</text>
+  <rect x="19" y="104" width="802" height="277" rx="16" fill="#fff"/>
+  <text x="38" y="143" class="note">After I ...</text>
+  <text x="320" y="143" class="label">Working file</text>
+  <text x="514" y="143" class="label">Staged copy</text>
+  <text x="708" y="143" class="label">Last commit</text>
+  <g transform="translate(0 192)">
+    <text x="38" y="8" class="action">Save in Vim</text>
+    <use href="#fifteen" x="320"/>
+    <use href="#change" x="320"/>
+    <use href="#five" x="514"/>
+    <use href="#five" x="708"/>
+  </g>
+  <g transform="translate(0 264)">
+    <text x="38" y="8" class="action">git add</text>
+    <use href="#fifteen" x="320"/>
+    <use href="#fifteen" x="514"/>
+    <use href="#change" x="514"/>
+    <use href="#five" x="708"/>
+  </g>
+  <g transform="translate(0 336)">
+    <text x="38" y="8" class="action">git commit</text>
+    <use href="#fifteen" x="320"/>
+    <use href="#fifteen" x="514"/>
+    <use href="#fifteen" x="708"/>
+    <use href="#change" x="708"/>
+  </g>
+  <path class="bracket" d="M320 380v14h183v-14 M411 394v10 M525 380v14h183v-14 M616 394v10"/>
+  <text x="411" y="435" class="diff">git diff</text>
+  <text x="616" y="435" class="diff">git diff --staged</text>
+  <path d="M24 462H816" stroke="#c1d0dc" stroke-width="2"/>
+  <g transform="translate(0 580)">
+    <rect x="18" y="-41" width="168" height="82" rx="12" fill="#daf3ee"/>
+    <rect x="240" y="-41" width="150" height="82" rx="12" fill="#daf3ee"/>
+    <rect x="450" y="-41" width="150" height="82" rx="12" fill="#daf3ee"/>
+    <rect x="660" y="-41" width="162" height="82" rx="12" fill="#ffedca" stroke="#985001" stroke-width="2" stroke-dasharray="7 6"/>
+    <text class="label" x="102" y="8">Working file</text>
+    <text class="label" x="315" y="8">Staging</text>
+    <text class="label" x="525" y="-6">Local</text>
+    <text class="label" x="525" y="22">commit</text>
+    <text class="label" x="741" y="-6">GitHub</text>
+    <text class="note" text-anchor="middle" x="741" y="22">(optional)</text>
+    <path class="arrow" d="M195 0H230l-10 -10M230 0l-10 10 M400 0H440l-10 -10M440 0l-10 10 M610 0H650l-10 -10M650 0l-10 10"/>
+    <path class="bracket" d="M213 -11V-63M420 11V60M630 -11V-63"/>
+    <text class="workflow" x="213" y="-76">git add job.slurm</text>
+    <text class="workflow" x="420" y="93">git commit -m "Request 15 minutes after a timeout"</text>
+    <text class="workflow" x="630" y="-76">git push</text>
+  </g>
+</svg>

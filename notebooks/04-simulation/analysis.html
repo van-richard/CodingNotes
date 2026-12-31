@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.3. Analysis &#8212; CodingNotes</title>
+    <title>5.5. Analysis &#8212; CodingNotes</title>
   
   
   
@@ -33,8 +33,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/quickstart.css?v=a4986359" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -47,17 +47,13 @@
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/04-simulation/analysis';</script>
@@ -65,8 +61,8 @@
     <link rel="icon" href="../../_static/van-codingnotes.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="5.3.1. Pairwise RMSD" href="tools/2drmsd.html" />
-    <link rel="prev" title="5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction" href="claisen.html" />
+    <link rel="next" title="5.5.5. Export Dry Trajectory (no water)" href="tools/cpptraj-dry.html" />
+    <link rel="prev" title="5.4.6. QM/MM Simulation of the Claisen Rearrangement Reaction" href="claisen.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -176,7 +172,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -353,7 +349,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../03-python/toc.html">
-    python
+    Python
   </a>
 </li>
 
@@ -443,33 +439,33 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="theory.html">5.1. Theory / Methods Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="theory-binding.html">5.1.5. Binding Affinity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-classical.html">5.1.6. Classical Molecular Dynamics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-fe-alchemical.html">5.1.7. FE Alchem</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="theory.html">5.3. Theory / Methods Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory-binding.html">5.3.5. Binding Affinity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-classical.html">5.3.6. Classical Molecular Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-fe-alchemical.html">5.3.7. FE Alchem</a></li>
 
-<li class="toctree-l2"><a class="reference internal" href="theory-fe-estimators.html">5.1.9. Free Energy Estimators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory-qmmm.html">5.1.10. QM/MM Simulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-fe-estimators.html">5.3.9. Free Energy Estimators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory-qmmm.html">5.3.10. QM/MM Simulations</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="tutorial.html">5.2. Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="simple.html">5.2.1. Simple MD Tutorial of Alanine Dipeptide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distance.html">5.2.2. Applying Distance Restraints in Classical MD Simulations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="claisen.html">5.2.3. QM/MM Simulation of the Claisen Rearrangment Reaction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutorial.html">5.4. Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="simple.html">5.4.4. Alanine dipeptide in water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distance.html">5.4.5. Distance restraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="claisen.html">5.4.6. Claisen rearrangement</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">5.3. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="tools/2drmsd.html">5.3.1. Pairwise RMSD</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/antechamber.html">5.3.2. Antechamber</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/cpptraj-dry.html">5.3.3. Export Dry Trajectory (no water)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/parmchk2.html">5.3.4. parmchk2.sh</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/parmed.html">5.3.5. parmed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/pca.html">5.3.6. Principal Component Analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/pymbar.html">5.3.7. Plot PMF with PyMBAR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rdf.html">5.3.8. RDF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rmsd.html">5.3.9. Root Mean Square Deviation (RMSD)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/rmsf.html">5.3.10. Root Mean Square Fluctuation (RMSF)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tools/tleap.html">5.3.11. tleap</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">5.5. Analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="tools/cpptraj-dry.html">5.5.5. Removing water</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rmsd.html">5.5.6. RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/2drmsd.html">5.5.7. Pairwise RMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rmsf.html">5.5.8. RMSF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/rdf.html">5.5.9. RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/pca.html">5.5.10. PCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/pymbar.html">5.5.11. Plot a PMF from PyMBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/antechamber.html">5.5.12. Antechamber</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/parmchk2.html">5.5.13. parmchk2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/tleap.html">5.5.14. tleap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tools/parmed.html">5.5.15. ParmEd</a></li>
 </ul>
 </details></li>
 </ul>
@@ -515,7 +511,7 @@
     
     <li class="breadcrumb-item"><a href="toc.html" class="nav-link"><span class="section-number">5. </span>simulation</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.3. </span>Analysis</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5. </span>Analysis</span></li>
   </ul>
 </nav>
 </div>
@@ -533,34 +529,106 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="analysis">
-<h1><span class="section-number">5.3. </span>Analysis<a class="headerlink" href="#analysis" title="Link to this heading">#</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For up-to-date examples, please see <a class="github reference external" href="https://github.com/van-richard/amberassist">van-richard/amberassist</a></p>
+<h1><span class="section-number">5.5. </span>Analysis<a class="headerlink" href="#analysis" title="Link to this heading">#</a></h1>
+<section id="i-have-a-movie-now-what">
+<h2><span class="section-number">5.5.1. </span>I have a movie… now what??<a class="headerlink" href="#i-have-a-movie-now-what" title="Link to this heading">#</a></h2>
+<p>Remember the <a class="reference internal" href="toc.html"><span class="std std-doc">two oxygens</span></a>? I want to know how often they got within 3 Å of each other. I could sit here and watch that movie over and over again…</p>
+<p>Or I could count the frames!!</p>
+<p>In the <a class="reference internal" href="simple.html#measure-oxygens"><span class="std std-ref">first tutorial</span></a> we used CPPTRAJ to save the frame number and the distance in <code class="docutils literal notranslate"><span class="pre">oo.dat</span></code>. If you just want to try this part, download <a class="reference download internal" download="" href="../../_downloads/d376ba000e0d57426c615aa9595cab70/oo.dat"><code class="xref download docutils literal notranslate"><span class="pre">my</span> <span class="pre">oo.dat</span></code></a> and open a terminal in the folder where you saved it.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>awk<span class="w"> </span><span class="s1">&#39;NR &gt; 1 &amp;&amp; $2 &lt; 3&#39;</span><span class="w"> </span>oo.dat
+</pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">NR</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> skips the header and <code class="docutils literal notranslate"><span class="pre">$2</span> <span class="pre">&lt;</span> <span class="pre">3</span></code> checks the <strong>second column</strong>. I got 6 frames out of 500 (1.2%). Did all six come from the same part of the trajectory??</p>
+</section>
+<section id="lets-plot-it">
+<h2><span class="section-number">5.5.2. </span>Let’s plot it<a class="headerlink" href="#lets-plot-it" title="Link to this heading">#</a></h2>
+<p>Save this as <code class="docutils literal notranslate"><span class="pre">plot.py</span></code> next to <code class="docutils literal notranslate"><span class="pre">oo.dat</span></code>. I’m using Python with NumPy and Matplotlib. If you need them, activate <a class="reference internal" href="../03-python/python-conda-env.html"><span class="std std-doc">your environment</span></a> and run <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">conda-forge</span> <span class="pre">numpy</span> <span class="pre">matplotlib</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+
+<span class="n">frame</span><span class="p">,</span> <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">&quot;oo.dat&quot;</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">time_ps</span> <span class="o">=</span> <span class="n">frame</span> <span class="o">*</span> <span class="mf">0.2</span>
+<span class="n">close</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="mf">3.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">close</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">close</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> out of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">}</span><span class="s2"> frames&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">time_ps</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;teal&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">time_ps</span><span class="p">[</span><span class="n">close</span><span class="p">],</span> <span class="n">distance</span><span class="p">[</span><span class="n">close</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;darkorange&quot;</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Production time (ps)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;O–O distance (Å)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">&quot;oxygens.png&quot;</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>plot.py
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">oxygens.png</span></code>. Where are the orange dots? In my simulation I saved the coordinates every 100 steps and each step took 0.002 ps. That’s where the <code class="docutils literal notranslate"><span class="pre">0.2</span></code> came from. If you used different settings, check <code class="docutils literal notranslate"><span class="pre">ntwx</span></code> and <code class="docutils literal notranslate"><span class="pre">dt</span></code> in your input file.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">What did you get with your files?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ 30  37  79 320 323 329]
+6 out of 500 frames
+</pre></div>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/simulation-oxygens.png"><img alt="Three orange dots just below 3 Å early in production, with three more around 64 to 66 ps." src="../../_images/simulation-oxygens.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5.9 </span><span class="caption-text">Look closely at frame 79. I got 2.9998 Å. If I’d rounded everything to two decimal places <strong>before</strong> I counted, would I have missed that one??</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p class="sd-card-text">Look at the frame numbers. If the oxygens stay close for several frames, would you count that as several separate visits? All I’ve counted so far is how many <strong>saved structures</strong> meet my cutoff.</p>
+<p class="sd-card-text">Compare <a class="reference internal" href="../00-quickstart/08BasicMD.html"><span class="std std-doc">the structures at 34 and 64 ps</span></a>. If the distance changes, how much does the rest of the molecule move?</p>
+</div>
+</details></section>
+<section id="what-else-can-i-do-with-my-trajectory">
+<h2><span class="section-number">5.5.3. </span>What else can I do with my trajectory?<a class="headerlink" href="#what-else-can-i-do-with-my-trajectory" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What I’m interested in</p></th>
+<th class="head"><p>What I’d try</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Make the trajectory smaller</p></td>
+<td><p><a class="reference internal" href="tools/cpptraj-dry.html"><span class="std std-doc">Strip the water and save the matching topology</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Compare each frame with the first one</p></td>
+<td><p><a class="reference internal" href="tools/rmsd.html"><span class="std std-doc">Root mean square deviation (RMSD)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Compare frame 170 with frame 320</p></td>
+<td><p><a class="reference internal" href="tools/2drmsd.html"><span class="std std-doc">Pairwise RMSD</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Find out which oxygen moved around more</p></td>
+<td><p><a class="reference internal" href="tools/rmsf.html"><span class="std std-doc">Root mean square fluctuation (RMSF)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Find out where the water is</p></td>
+<td><p><a class="reference internal" href="tools/rdf.html"><span class="std std-doc">Radial distribution function (RDF)</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Look at the motions shared by several atoms</p></td>
+<td><p><a class="reference internal" href="tools/pca.html"><span class="std std-doc">Principal component analysis (PCA)</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Check the distances in each window</p></td>
+<td><p><a class="reference internal" href="distance.html#distance-analysis"><span class="std std-ref">Distance restraints</span></a> or <a class="reference internal" href="claisen.html#claisen-mbar"><span class="std std-ref">the Claisen windows</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Plot a free energy profile I’ve already calculated</p></td>
+<td><p><a class="reference internal" href="tools/pymbar.html"><span class="std std-doc">Plot a PMF</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the PyTraj examples, try <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">pytraj,</span> <span class="pre">numpy,</span> <span class="pre">matplotlib&quot;</span></code> in your AmberTools environment first. If you get an import error, check <a class="reference internal" href="../00-quickstart/04PythonConda.html"><span class="std std-doc">which Python you’re using</span></a>. You can do the first distance measurement with just CPPTRAJ.</p>
+</section>
+<section id="where-are-those-amber-scripts-again">
+<h2><span class="section-number">5.5.4. </span>Where are those Amber scripts again??<a class="headerlink" href="#where-are-those-amber-scripts-again" title="Link to this heading">#</a></h2>
+<p>I keep my templates in <a class="reference external" href="https://github.com/van-richard/amberassist">AmberAssist</a>. The examples marked <strong>AmberAssist</strong> check the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch when you open the page. If you’re offline you’ll see the copy from the site build. Check the paths, atom selections and units before you use one for your own system!</p>
+<p>For a new ligand, I usually start with <a class="reference internal" href="tools/antechamber.html"><span class="std std-doc">Antechamber</span></a>, check for missing parameters with <a class="reference internal" href="tools/parmchk2.html"><span class="std std-doc">parmchk2</span></a> and build the system with <a class="reference internal" href="tools/tleap.html"><span class="std std-doc">tleap</span></a>. Here’s my <a class="reference internal" href="tools/parmed.html"><span class="std std-doc">ParmEd example</span></a> for a system with magnesium.</p>
+</section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 
-    <script type="text/x-thebe-config">
-    {
-        requestKernel: true,
-        binderOptions: {
-            repo: "binder-examples/jupyter-stacks-datascience",
-            ref: "master",
-        },
-        codeMirrorConfig: {
-            theme: "abcdef",
-            mode: "python"
-        },
-        kernelOptions: {
-            name: "python3",
-            path: "./notebooks/04-simulation"
-        },
-        predefinedOutput: true
-    }
-    </script>
-    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -577,15 +645,15 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">5.2.3. </span>QM/MM Simulation of the Claisen Rearrangment Reaction</p>
+        <p class="prev-next-title"><span class="section-number">5.4.6. </span>QM/MM Simulation of the Claisen Rearrangement Reaction</p>
       </div>
     </a>
     <a class="right-next"
-       href="tools/2drmsd.html"
+       href="tools/cpptraj-dry.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5.3.1. </span>Pairwise RMSD</p>
+        <p class="prev-next-title"><span class="section-number">5.5.5. </span>Export Dry Trajectory (no water)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -599,6 +667,21 @@
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#i-have-a-movie-now-what">5.5.1. I have a movie… now what??</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lets-plot-it">5.5.2. Let’s plot it</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-else-can-i-do-with-my-trajectory">5.5.3. What else can I do with my trajectory?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-are-those-amber-scripts-again">5.5.4. Where are those Amber scripts again??</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

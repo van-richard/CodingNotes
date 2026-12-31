@@ -1032,7 +1032,7 @@ Inheritance allows new child classes to be defined that inherit methods and vari
 
 Using the Human class defined above as the base or parent class, we can define a child class, Superhero, which inherits the class variables like "species", "name", and "age", as well as methods, like "sing" and "grunt" from the Human class, but can also have its own unique properties.
 
-To take advantage of modularization by file you could place the classes above in their own files, say, human.py
+To take advantage of modularization by file you could place the classes above in their own files, say, `human.py`
 
 To import functions from other files use the following format from "filename-without-extension" import "function-or-class"
 

@@ -4,39 +4,46 @@ keywords: cpptraj, autoimage, strip, :WAT, rms, parmstrip, parmwrite, traj.in, t
 
 # Export Dry Trajectory (no water)
 
-[Original Example](https://amberhub.chpc.utah.edu/combining-multiple-trajectory-files-into-a-single-trajectory-and-remove-water-molecules-to-save-space/)
+I have 4,150 atoms in my [alanine dipeptide simulation](../simple.md). How many of those belong to the molecule I actually want to watch?? **22**.
 
-CPPTRAJ can be used to remove explicit water from the simulation. To do this, make 2 files: 1) Strip water from trajectory, and 2) save new topology file.
+I can hide the water in VMD, but I'm still loading all those coordinates. Here's how I use CPPTRAJ to save a smaller copy. Keep the originals if you want to [look at the water](rdf.md) later!
 
-1) Strip water from trajectory (`traj1.in`)
-   - Load topology/trajectory files
-   - `autoimage` re-orients the solute in the water box
-   - `strip` removes the residues `WAT` and counterions
-   - Fit new trajectory to alpha carbons
-   - Save as `dry-prod.nc`
-  
-```bash
+## Make a matching pair of files
+
+Save this as `dry.in` in the `simple` folder.
+
+```text
 parm step3_pbcsetup.parm7
 trajin prod.nc
 autoimage
-strip :WAT,Na,Cl
-rms @CA
-trajout dry-prod.nc 
-go
+strip :WAT nobox parmout dry-step3.parm7
+rms first :1-3&!@H=
+trajout dry-prod.nc netcdf nobox
+run
 ```
 
-2) Make a new topology file (`traj2.in`)
+- `autoimage` puts the peptide back in the center of the periodic box.
+- `strip :WAT` removes the water. `parmout` writes the matching topology and `nobox` leaves out the box information.
+- `rms first` fits the non-hydrogen atoms of the peptide to the first frame. I still save all 22 atoms in `dry-prod.nc`.
+
+Run CPPTRAJ and check the number of frames in the new trajectory.
 
 ```bash
-parm step3_pbcsetup.parmm7
-parmstrip :WAT,Na,Cl 
-parmwrite out dry-step3.parm7 
-go
+cpptraj -i dry.in
+cpptraj -p dry-step3.parm7 -y dry-prod.nc -tl
 ```
 
-Run these commands with CPPTRAJ
+I still have **500 frames**. In VMD, load `dry-step3.parm7` first and add `dry-prod.nc` to that molecule. If you get an error about the number of atoms, did you accidentally open the original topology?
 
-```bash
-cpptraj traj1.in
-cpptraj traj2.in
+:::{dropdown} I already stripped the water.... can I just make the topology?
+
+Sure! Save these lines as `traj2.in` and run `cpptraj -i traj2.in`. Use the same mask you used to strip your trajectory. For example, if you also removed sodium and chloride, your mask might be `:WAT,Na+,Cl-`. Check the residue names in your topology.
+
+```text
+parm step3_pbcsetup.parm7
+parmstrip :WAT
+parmwrite out dry-step3.parm7 nobox
 ```
+:::
+
+[Original example on AMBER-hub](https://amberhub.chpc.utah.edu/combining-multiple-trajectory-files-into-a-single-trajectory-and-remove-water-molecules-to-save-space/)

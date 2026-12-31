@@ -1,77 +1,31 @@
-# `cp`
+# cp
 
-`cp` copies files or directories while leaving the source in place.
+:::{index} ! copy files, ! copy folder
+:::
 
-## Common `cp` usage
+## Copy a file
 
-- Use `cp` to copy files or folders
-  - The `[source]` is the original file/folder or `/path/to/OriginalFile` or `/path/to/OriginalFolder`
-  - The `[destination]` is where you want the *new copy* to go, this can be in the same folder, or to another path (`/different/path/to/NewFile`)
-
-```bash
-cp [source] [destination]
-```
-
-- Again, both `[source]` and `[destination]` can use absolute or relative paths
-
+Before I start editing [`ala.xyz`](../../00-quickstart/07XYZFiles.md), I like to keep a copy of the original.
 
 ```bash
-# Copy file in current working directory, OriginalFile.txt, to another directory in /path/to/destination and name it NewFile.txt
-cp OriginalFile.txt /path/to/destination/NewFile.txt 
-
-# Copy file from another directory here (.)
-cp /path/to/OriginalFile.txt . 
+cp -i ala.xyz ala-original.xyz
+ls -l ala*.xyz
 ```
 
-- The `.` means `./` or the current directory you're in
-  - Remember to go back a folder, we run `cd ../` ? 
-  - `../` points back on directory while `./` means the current one
+The **source** goes first, then the **destination**. I now have two separate files. Changing the coordinates in one won't change them in the other.
 
-### Copy Folders with `cp -r`
+:::{caution}
+`cp` can overwrite an existing file. I use `-i` to ask me first.
+:::
 
-- Copying a directory requires the option `-r`.
+## Copy folders
 
-```bash
-# Option, -r, tells cp to copy the entire folder to a new path
-cp -r directory /path/to/destination
+| What I type | What it does |
+| --- | --- |
+| `cp -i ala.xyz inputs/` | Copy my file into an existing `inputs` folder |
+| `cp -i ../ala.xyz .` | Copy it from the parent directory to *here* (`.`) |
+| `cp -Ri inputs inputs-backup` | Copy the whole folder, including the files inside it |
 
-# Can also copy things "here" (.)
-cp /path/to/directory .
+`-R` means *recursive*. In the last example, I'm assuming `inputs-backup` doesn't exist yet. If it already exists as a folder, the copy goes **inside** it.
 
-# Copy directory in the current working directory using the name, directory2
-cp -r directory directory2
-```
-
-To copy file1 to file2 (new name):
-
-```bash
-cp [FILE_1] [FILE_2]
-```
-
-Copy folders:
-
-```bash
-cp -r [FOLDER_1] [FOLDER_2]
-```
-
-Use `cp` to copy files or directories from one place to another.
-
-- `cp` creates NEW versions of the sources, so editing the copy won't affect the original (and vice versa).
-
-**Note that it will overwrite the destination if it already exists.**
-
-```bash
-cp srcFile.txt clone.txt
-```
-
-or
-
-```bash
-cp -r srcDirectory/ dst/ # recursively copy
-```
-
-Copying can be down with paths
-
-```bash
-cp -r /path/to/dir_1 /path/to/dir_2
-```
+**More notes** · [Commands](toc.md) · [`mv`](mv.md) · [Copy to a supercomputer](scp.md) · [Sync folders](rsync.md)

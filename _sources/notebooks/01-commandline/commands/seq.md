@@ -1,25 +1,21 @@
+# seq
 
+## Generate a sequence of numbers
 
-# `seq`
-
-`seq` prints a sequence of numbers.
-
-## Common `seq` usage
-
-The default increment is 1.
+I want my simulation folders numbered from 0 through 99. That's 100 folders!
 
 ```bash
-seq FIRST INCREMENT LAST
+seq -w 0 99
 ```
 
-This returns a sequence of numbers between 0 and 10.
+`-w` gives the numbers the same width, so I get `00`, `01`, ..., `99`. This only prints the names. It doesn't make the directories.
+
+## Change the increment
 
 ```bash
-seq 0 10
+seq 0 5 20
 ```
 
-Sequence with Placeholders
+This prints `0`, `5`, `10`, `15` and `20` on separate lines. Leave out the middle number and the increment defaults to 1.
 
-```bash
-seq -w 0 40
-```
+**More notes** · [Commands](toc.md) · [Bash loops](../bash/bash-loops.md) · [Make directories](mkdir.md)

@@ -1,30 +1,26 @@
+# module
 
-# `module`
+## Find and load software on a supercomputer
 
-`module` loads and manages software environments on HPC systems.
+I know the cluster has the program installed.... so why am I getting `command not found`?
 
-## Common `module` usage
-
-List available programs:
-
-```bash
-module av
-```
-
-Load a module
+On a compute node that uses environment modules, I'd check what's available and what's already loaded.
 
 ```bash
-module load *name*
+module avail
+module list
 ```
 
-Remove a module 
+Say I see `gcc/12.2` in the list of available modules. Here's how I'd load that version, check it and unload it again. Use a name from **your** cluster!
 
 ```bash
-module remove *name*
+module load gcc/12.2
+gcc --version
+module unload gcc/12.2
 ```
 
-Remove ALL modules, cleaning your environment
+Loading a module changes my shell environment. If a job needs that program, I put the `module load` line in my job script too.
 
-```bash
-module purge
-```
+If you see `module purge` in a script, it requests that the module system unload all the loaded modules. Check `module list` afterwards.
+
+**More notes** · [Commands](toc.md) · [Module examples](../../02-hpc/module-overview.md) · [Submit a job](sbatch.md)

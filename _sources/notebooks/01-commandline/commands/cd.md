@@ -1,62 +1,27 @@
-# `cd`
+# cd
 
-`cd` changes the current working directory.
+:::{index} ! change directory
+:::
 
-## Common `cd` usage
+## Change directories
 
-- Use `cd` to enter a folder.
-
-```bash
-cd [folder name]
-```
-
-- Check your current location with `pwd`.
+Let's say I have a folder called `Tutorials` in my home directory and a project called `simple` inside it.
 
 ```bash
+cd ~/Tutorials/simple
 pwd
 ```
 
-- To go back one directory, use `cd ../`. To return to your "home" directory:
+I can type `cd ~/Tut` and hit `Tab` to finish the name if there's only one match. I refuse to type out some of these paths...
 
-```bash
-cd    # Option 1
-cd ~  # Option 2
-```
+| What I type | Where I end up |
+| --- | --- |
+| `cd ..` | One level up, in `Tutorials` |
+| `cd -` | Back in the previous directory, `simple` |
+| `cd` or `cd ~` | My home directory |
 
-- Check your current location again to ensure you're back home.
+**What's the difference between `..` and `-`?** One takes me to the parent folder. The other takes me back to wherever I was, even if it's on the other side of my project!
 
-```bash
-pwd
-```
+If a folder name has spaces, keep the name together with quotes, e.g., `cd "old runs"`.
 
-Since bash works in the context of a current directory, you might want to run your command in some other directory. We have cd for changing location:
-
-Change to home directory
-
-```bash
-cd ~ 
-```
-
-or
-
-```bash
-cd     
-```
-
-Go back one directory
-
-```bash
-cd ../
-```
-
-Go to specific directory
-
-```bash
-cd /home/username/Documents  
-```
-
-Go the the previous directory you were in
-
-```bash
-cd -   
-```
+**More notes** · [Commands](toc.md) · [Where am I?](pwd.md) · [List files](ls.md) · [Make a folder](mkdir.md)

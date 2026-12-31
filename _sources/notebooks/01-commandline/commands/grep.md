@@ -1,59 +1,38 @@
-# `grep`
+# grep
 
-`grep` searches files or input for lines matching a pattern.
+:::{index} ! find text, ! search file
+:::
 
-## Common `grep` usage
+## Find text in a file
 
-```bash
-grep [OPTIONS] 'PATTERN' FILE
-```
-
-Search pattern ignoring case
+Where are the two oxygen atoms in [`ala.xyz`](../../00-quickstart/07XYZFiles.md)? I can search for lines that **start with** the letter `O` followed by a space.
 
 ```bash
-grep -i PATTERN FILE
+grep -n '^O ' ala.xyz
 ```
 
-Search pattern and get NEXT NUMBER of lines
+```text
+10:O          0.27431       -0.56825        0.48031
+11:O         -3.70495        1.85032       -0.89391
+```
+
+`^` means the beginning of the line. `-n` prints the line numbers. These are **lines 10 and 11**, corresponding to **atoms 8 and 9**. Remember the atom count and blank comment line?
+
+## Search a log for errors
+
+| What I type | What it does |
+| --- | --- |
+| `grep -i 'error' 12345.out` | Ignore uppercase and lowercase |
+| `grep -B 2 -A 3 'ERROR' 12345.out` | Include 2 lines before and 3 after a match |
+| `grep -c 'ERROR' 12345.out` | Count matching lines |
+| `grep -v 'WARNING' 12345.out` | Print lines that don't match |
+| `grep -F 'ala.xyz' 12345.out` | Look for the literal text, period and all |
+| `grep -rnI 'ERROR' results/` | Search the folder and subfolders, skipping binary files |
+
+My favorite part is I can pass these results to another command. This gives me the last 5 lines that mention an error.
 
 ```bash
-grep -A NUMBER PATTERN FILE
+grep -i 'error' 12345.out | tail -n 5
 ```
 
-Search pattern and get previous NUMBER of  lines
-
-```bash
-grep -B NUMBER PATTERN FILE
-```
-
-Print to stdout all lines of file.txt which match some regex. The example prints lines which begin with "foo" and end in "bar"
-
-```bash
-grep "^foo.*bar$" file.txt
-```
-
-Pass the option "-c" to instead print the number of lines matching the regex
-
-```bash
-grep -c "^foo.*bar$" file.txt
-```
-
-Other useful options are:
-
-```bash
-grep -r "^foo.*bar$" someDir/ # recursively `grep`
-grep -n "^foo.*bar$" file.txt # give line numbers
-grep -rI "^foo.*bar$" someDir/ # recursively `grep`, but ignore binary files
-```
-
-Perform the same initial search, but filter out the lines containing "baz"
-
-```bash
-grep "^foo.*bar$" file.txt | grep -v "baz"
-```
-
-If you literally want to search for the string, and not the regex, use `fgrep` (or `grep -F`)
-
-```bash
-fgrep "foobar" file.txt
-```
+**More notes** · [Commands](toc.md) · [Print columns](awk.md) · [Replace text](sed.md) · [Pipes](../bash/bash.md)

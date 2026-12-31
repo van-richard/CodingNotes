@@ -1,47 +1,42 @@
-# `sed`
+# sed
 
-`sed` transforms text using editing expressions.
+:::{index} ! replace text
+:::
 
-## Common `sed` usage
+## Find and replace text in a file
 
-We can replace some text, INPUT, with another text, OUTPUT, in a file with `sed`. The notation is:
-
-```bash
-sed 's/INPUT/OUTPUT/' file
-```
-
-Create a new file with replacement
+Say I copied {download}`job.slurm <../../../static/commandline/job.slurm>` and forgot to change the time limit.... again.
 
 ```bash
-sed 's/INPUT/OUTPUT/' file > newfile
+sed 's/00:05:00/00:15:00/' job.slurm
 ```
 
-Replace occurances within the file
+`s` means *substitute*. Look for `00:05:00` and replace it with `00:15:00`. This prints the result to the terminal and leaves `job.slurm` alone.
+
+If that looks right, I can save it to a **different** file. Check that you don't need the old contents of `longer.slurm` first. `>` will overwrite them!
 
 ```bash
-sed -i 's/INPUT/OUTPUT/' file
+sed 's/00:05:00/00:15:00/' job.slurm > longer.slurm
 ```
 
-Replace all occurances
+## Replace every occurrence
+
+| Expression | What happens on each line |
+| --- | --- |
+| `'s/old/new/'` | Replace the first match |
+| `'s/old/new/g'` | Replace every match |
+| `'/old/d'` | Leave out the entire line if it contains `old` |
+
+:::{dropdown} Using variables and more than one substitution
 
 ```bash
-sed 's/INPUT/OUTPUT/g' file
+name=alanine
+sed -e "s/--job-name=ala/--job-name=$name/" -e 's/00:05:00/00:15:00/' job.slurm
 ```
 
-Delete lines containing pattern
+I used double quotes so Bash could expand `$name`. The second `-e` gives `sed` another instruction. This time I'm changing the job name AND the time limit.
+:::
 
-```bash
-sed '/INPUT/d' file
-```
+If you see `sed -i` in somebody's script, be careful. It edits the file in place and the syntax varies between macOS and GNU sed on Linux or WSL.
 
-Variables with sed
-
-```bash
-sed "s/INPUT/${VARIABLE}/" file
-```
-
-Multiple inputs
-
-```bash
-sed -e 's/INPUT1/OUTPUT1/;s/INPUT2/OUTPUT2/;s/INPUT3/OUTPUT3/' file
-```
+**More notes** · [Commands](toc.md) · [Find text](grep.md) · [Make a backup](cp.md) · [Edit in Vim](../vim/vi.md)
