@@ -3,6 +3,7 @@
 # If you wish to continue using _config.yml, make edits to that file and
 # re-generate this one.
 ###############################################################################
+import sys
 from pathlib import Path
 
 from docutils import nodes
@@ -14,7 +15,9 @@ comments_config = {'hypothesis': False, 'utterances': False}
 copyright = '2026'
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'assets'))
 extensions = [
+        'legacy_anchors',
         'sphinx_togglebutton', 
         'sphinx_copybutton', 
         'sphinx_external_toc', 

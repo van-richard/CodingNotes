@@ -18,6 +18,8 @@ ls -l ala-test.xyz
 
 If this is the copy I meant to delete, I'd use `rm -i ala-test.xyz`. The `-i` option asks for confirmation. Type `n` and press `Enter` to keep the file.
 
+What if I made two copies?? I can give `rm -i` both filenames. It'll ask me about each file separately.
+
 ## Remove a directory
 
 - For an empty directory, I use `rmdir`. It'll complain if there's anything inside.
