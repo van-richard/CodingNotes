@@ -1,4 +1,4 @@
-/* Figures embedded as HTML inside Quickstart's MyST tabs. */
+/* Figures embedded as HTML in Quickstart and Command Line. */
 .qs-video, .qs-terminal {
     margin: 1.25rem auto;
     max-width: 44rem;
@@ -8,6 +8,20 @@
     width: 100%;
     height: auto;
     border-radius: .45rem;
+}
+/* Leave room for playback controls below the recorded keystrokes. */
+@supports (height: 1cqw) {
+    .cli-video {
+        container-type: inline-size;
+        --frame-height: 786;
+    }
+    .vim-video { --frame-height: 982; }
+    .cli-video video:not(:fullscreen) {
+        height: calc(100cqw * var(--frame-height) / 1560 + 70px);
+        object-fit: contain;
+        object-position: top;
+        background: #202124;
+    }
 }
 .qs-video figcaption, .qs-terminal figcaption {
     font-size: .9rem;
