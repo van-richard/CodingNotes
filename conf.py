@@ -32,6 +32,7 @@ html_theme = 'pydata_sphinx_theme'
 html_baseurl = 'https://van-richard.github.io/CodingNotes/'
 html_title = 'CodingNotes'
 html_static_path = ['static/']
+html_css_files = ['css/quickstart.css']
 html_favicon = 'static/images/van-codingnotes.png'
 html_css_path = ['assets/custom.css']
 
