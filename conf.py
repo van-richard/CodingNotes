@@ -212,6 +212,22 @@ def mark_command_references(app, env):
             env.metadata[name]['orphan'] = True
 
 
+def restore_search_entries(app):
+    """Reindex cached pages with explicit search terms before HTML export."""
+    builder = app.builder
+    # Sphinx 8.1 reloads the words and titles but drops the index directives.
+    # Only revisit pages missing from the indexer's per-document records.
+    indexer = getattr(builder, 'indexer', None)
+    indexed = getattr(indexer, '_index_entries', None)
+    if indexed is None:
+        return ()
+    for name, entries in app.env.get_domain('index').entries.items():
+        if entries and name not in indexed:
+            tree = app.env.get_and_resolve_doctree(name, builder)
+            builder.write_doc_serialized(name, tree)
+    return ()
+
+
 def more_notes_sidebar(app, pagename, templatename, context, doctree):
     """Open just the current tool's branch, including the Amber compile notes."""
     from sphinx.environment.adapters.toctree import TocTree
@@ -226,4 +242,5 @@ def setup(app):
     # Keep external-toc's file discovery and detach only the glossary entries.
     app.connect('doctree-read', reference_navigation, priority=400)
     app.connect('env-updated', mark_command_references)
+    app.connect('html-collect-pages', restore_search_entries)
     app.connect('html-page-context', more_notes_sidebar)
