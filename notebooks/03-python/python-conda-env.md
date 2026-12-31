@@ -1,36 +1,38 @@
 # Creating New Environments
 
-A new conda environment can be created with `create`, and you can specifiy the version of python!
+You can create a new Conda environment with `conda create` and even pick the version of Python!
 
-- `NAME` is the conda environment name
-- `VERSION` is the version number of python
-  
+Replace `NAME` with your environment name, `VERSION` with the Python version and `PACKAGE` with the package you want to install.
+
 ::::{tab-set}
 :::{tab-item} New Environment
-:::{code} bash
-conda create -n NAME                          
+```bash
+conda create -n NAME
+```
 :::
-:::{tab-item} env w/ python verion
+:::{tab-item} With a specific Python version
+```bash
 conda create -n NAME python=VERSION
+```
 :::
 ::::
 
 ## Running the new environment.
 
-```
-conda activate <name>
+```bash
+conda activate NAME
 ```
 
-In your new activated environment, you can now install needed packages.
+Now I can install a package. Pick one of these commands.
 
-```
-conda install <package-name>                 # Install Package
-conda install -c conda-forge <package-name>  # Install package from a specific channel (-c)
+```bash
+conda install PACKAGE
+conda install -c conda-forge PACKAGE  # Pick a specific channel with -c
 ```
 
 ## Leaving Environment
 
-Use `deactivate` if you want to leave or switch to a different conda environment
+Use `deactivate` to leave the current environment.
 
 :::{code} bash
 conda deactivate
@@ -38,37 +40,38 @@ conda deactivate
 
 ## Deleting conda environments and related packages.
 
+Deactivate the environment first and double check the name. This removes the whole environment!!
+
 :::{code} bash
-conda env remove -n NAME --all
+conda env remove -n NAME
 :::
 
 ## List available environments.
 
-```
+```bash
 conda env list
 ```
 
 ## List packages within an environment.
 
-```
-conda activate <name>
+```bash
+conda activate NAME
 conda list
 ```
 
 
 ## Exporting environments to a YML file.
 
-```
-conda activate <name>
-conda env export > <name>.yml
+```bash
+conda env export -n NAME > NAME.yml
 ```
 
 
 ## Installing a Conda environment from a YML file.
 
-```
-conda env create -f <name>.yml
-```
+On a computer where that environment doesn't already exist, run this from the folder with `NAME.yml`.
 
-
+```bash
+conda env create -f NAME.yml
+```
 

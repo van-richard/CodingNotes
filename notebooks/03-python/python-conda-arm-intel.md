@@ -4,44 +4,39 @@ keyword: macOS, m1, m2, arm, intel, conda, environment, CONDA_SUBDIR, osx-64
 
 # Intel Environments on M1/M2
 
-If you have an Macbook with the m1 or m2 chips, you might have found out some python libraries don't work.
+If you have a MacBook with an M1 or M2 chip, you might have found out some Python libraries are only available for Intel Macs.
 
-A work around, is via a conda environment with an intel architecture!
+One workaround is to make an Intel Conda environment and run it with Rosetta!
 
-<span style="font-size:1.5em;">**Example: Ambertools on m2 Macbook**</span>
+**My example with AmberTools on an M2 MacBook**
 
-- Create a new conda environment and activate the environment
+- Create an environment named `ambertools23` and activate it.
 
 ```bash
 CONDA_SUBDIR=osx-64 conda create -n ambertools23 python=3.10
+conda activate ambertools23
 ```
 
-- activate environment
+- Check which Python I'm running. I should get `x86_64`.
 
 ```bash
-conda activate ambertools
+python -c "import platform; print(platform.machine())"
 ```
 
-- Check the environment architecture with `python`
+- Tell Conda to keep using Intel packages in this environment.
 
-```python
-python -c "import platform;print(platform.machine()) "
-```
-
-- Change the architecture
-   
 ```bash
 conda env config vars set CONDA_SUBDIR=osx-64
 ```
 
-- Follow the instructions onscreen! 
-    - Deactivate environment to set new configuration, then re-activate environment.
+- Deactivate and reactivate the same environment for the change to take effect.
 
 ```bash
-conda deactivate; conda activate ambertools
+conda deactivate
+conda activate ambertools23
 ```
 
-- install Ambertools!
+- Install AmberTools! The environment name alone doesn't pick the package version.
 
 ```bash
 conda install -c conda-forge ambertools
