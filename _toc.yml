@@ -11,23 +11,25 @@ subtrees:
     - entries:
       - file: notebooks/01-commandline/bash/bash.md
         entries:
-        - glob: "notebooks/01-commandline/bash/bash-*"
+        - file: notebooks/01-commandline/bash/bash-loops.md
+        - file: notebooks/01-commandline/bash/bash-functions.md
+        - file: notebooks/01-commandline/bash/bash-startup.md
       - file: notebooks/01-commandline/vim/vi.md
         entries:
         - glob: "notebooks/01-commandline/vim/vi-*"
       - file: notebooks/01-commandline/git/git.md
         entries:
-        - glob: "notebooks/01-commandline/git/git-*"
+        - file: notebooks/01-commandline/git/git-branch.md
+        - file: notebooks/01-commandline/git/git-pullpush.md
+        - file: notebooks/01-commandline/git/git-ccats.md
       - file: notebooks/01-commandline/commands/toc.md
+        # Keep references in the build and search index. conf.py removes this
+        # subtree from navigation so Next goes straight to HPC.
         subtrees:
         - hidden: true
           numbered: false
           entries:
-          - glob: "notebooks/01-commandline/commands/[a-s]*"
-          - file: notebooks/01-commandline/commands/tail.md
-          - file: notebooks/01-commandline/commands/tar.md
-          - file: notebooks/01-commandline/commands/touch.md
-          - file: notebooks/01-commandline/commands/trap.md
+          - glob: "notebooks/01-commandline/commands/*"
   - file: notebooks/02-hpc/toc
     subtrees:
     - entries:

@@ -1,39 +1,74 @@
 # Commands
 
-A quick glossary of command-line tools used throughout these notes. Select a command for examples and additional details.
+Am I supposed to memorize all of these??
 
-- [`awk`](awk.md) - Select, transform, and calculate with columns of text.
-- [`cat`](cat.md) - Print or combine file contents.
-- [`cd`](cd.md) - Change the current working directory.
-- [`chsh`](chsh.md) - Change your login shell.
-- [`cp`](cp.md) - Copy files and directories.
-- [`echo`](echo.md) - Print text or variable values.
-- [`grep`](grep.md) - Search text for matching patterns.
-- [`head`](head.md) - Print the first lines of a file.
-- [`help`](help.md) - Read help for Bash built-in commands.
-- [`less`](less.md) - View and navigate text one screen at a time.
-- [`ls`](ls.md) - List files and directories.
-- [`lsblk`](lsblk.md) - List block devices and mount points.
-- [`lscpu`](lscpu.md) - Display CPU architecture information.
-- [`man`](man.md) - Read a command's manual page.
-- [`mkdir`](mkdir.md) - Create directories.
-- [`module`](module.md) - Load and manage software modules.
-- [`mount`](mount.md) - Attach a filesystem to a directory.
-- [`mv`](mv.md) - Move or rename files and directories.
-- [`pwd`](pwd.md) - Print the current working directory.
-- [`rm`](rm.md) - Permanently remove files or directories.
-- [`rsync`](rsync.md) - Synchronize files and directories.
-- [`sbatch`](sbatch.md) - Submit a batch job to Slurm.
-- [`scancel`](scancel.md) - Cancel a Slurm job.
-- [`scp`](scp.md) - Copy files over SSH.
-- [`sed`](sed.md) - Transform text using editing expressions.
-- [`seq`](seq.md) - Print a sequence of numbers.
-- [`setfacl`](setfacl.md) - Modify filesystem access control lists.
-- [`sinfo`](sinfo.md) - Display Slurm node and partition information.
-- [`sort`](sort.md) - Sort lines of text.
-- [`ssh-keygen`](ssh-keygen.md) - Create SSH key pairs.
-- [`ssh`](ssh.md) - Connect to a remote computer securely.
-- [`tail`](tail.md) - Print the last lines of a file.
-- [`tar`](tar.md) - Create or extract archive files.
-- [`touch`](touch.md) - Create empty files or update timestamps.
-- [`trap`](trap.md) - Run commands when a shell receives a signal.
+no.
+
+There's a search bar at the top of this website for a reason :-)
+
+**On this website**, press `Ctrl+K` (`Command+K` on a Mac) and type a command, e.g., `grep`. Forgot the name? Try searching for what you want to do, e.g., `rename file` or `upload`.
+
+Here are a few I use all the time. Click the command for more examples.
+
+::::{tab-set}
+:::{tab-item} Folders
+
+| What I want to do | Example |
+| --- | --- |
+| See which folder I'm in | [`pwd`](pwd.md) |
+| List files and their sizes | [`ls -lh`](ls.md) |
+| Go back to the previous folder | [`cd -`](cd.md) |
+| Make a folder called `runs` | [`mkdir runs`](mkdir.md) |
+:::
+:::{tab-item} Files
+
+| What I want to do | Example |
+| --- | --- |
+| Make a copy | [`cp job.slurm test.slurm`](cp.md) |
+| Rename the copy | [`mv test.slurm old.slurm`](mv.md) |
+| Delete it (check the name first!!) | [`rm -i old.slurm`](rm.md) |
+| Make an empty file if it doesn't exist | [`touch notes.txt`](touch.md) |
+:::
+:::{tab-item} Read
+
+| What I want to do | Example |
+| --- | --- |
+| Print a short file | [`cat job.slurm`](cat.md) |
+| Scroll through a long one | [`less prod.mdout`](less.md) |
+| Read the first 5 lines | [`head -n 5 ala.xyz`](head.md) |
+| Read the last 5 lines | [`tail -n 5 prod.mdout`](tail.md) |
+:::
+:::{tab-item} Search
+
+| What I want to do | Example |
+| --- | --- |
+| Find the oxygens | [`grep -n '^O ' ala.xyz`](grep.md) |
+| Print just their x-coordinates | [`awk '$1 == "O" {print $2}' ala.xyz`](awk.md) |
+| Preview a change to the time limit | [`sed 's/00:05:00/00:15:00/' job.slurm`](sed.md) |
+| Sort a column of numbers | [`sort -n distances.txt`](sort.md) |
+:::
+:::{tab-item} SSH & transfers
+
+| What I want to do from my laptop | Example |
+| --- | --- |
+| Log into Brandeis HPCC | [`ssh username@hpcc.brandeis.edu`](ssh.md) |
+| Upload a file | [`scp ala.xyz username@hpcc.brandeis.edu:`](scp.md) |
+| Download a folder's contents | [`rsync -av username@hpcc.brandeis.edu:runs/ runs/`](rsync.md) |
+
+Change `username` to yours. For Sooner, Pete, and Brandeis, see [SSH logins](../../02-hpc/ssh-login.md) and [file transfers](../../02-hpc/ssh-copy.md).
+:::
+:::{tab-item} HPC
+
+| What I want to do | Example |
+| --- | --- |
+| See which programs are available | [`module avail`](module.md) |
+| Check the partitions | [`sinfo`](sinfo.md) |
+| Submit a prepared job | [`sbatch job.slurm`](sbatch.md) |
+| Find my jobs | [`squeue -u "$USER"`](squeue.md) |
+| Cancel one of them | [`scancel JOB_ID`](scancel.md) |
+
+Check your computing center's [Slurm](../../02-hpc/slurm.md) requirements before submitting anything. Only replace `JOB_ID` with the number of a job you actually want to cancel.
+:::
+::::
+
+**More notes** · [Command line](../toc.md) · [Bash](../bash/bash.md) · [HPC](../../02-hpc/toc.md)

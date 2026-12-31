@@ -140,3 +140,40 @@ exclude_patterns = [
         '_build', 'build.sh', 
         'drafts/', 'requirements.txt', 'bak'
 ]
+
+
+_COMMANDS = 'notebooks/01-commandline/commands/'
+
+
+def command_reference_navigation(app, doctree):
+    """Keep command pages accessible via search and the task tables."""
+    from docutils import nodes
+    from sphinx import addnodes
+
+    if app.env.docname == _COMMANDS + 'toc':
+        # A hidden toctree still appears in the sidebar and Previous/Next.
+        for tree in list(doctree.findall(addnodes.toctree)):
+            tree.parent.remove(tree)
+    elif app.env.docname.startswith(_COMMANDS):
+        # Search builds its preview from the target's text. An index directive
+        # normally targets an empty span, so link to its section instead.
+        for index in doctree.findall(addnodes.index):
+            section = index.parent
+            if isinstance(section, nodes.section) and section['ids']:
+                index['entries'] = [
+                    (kind, text, section['ids'][0], main, key)
+                    for kind, text, target, main, key in index['entries']
+                ]
+
+
+def mark_command_references(app, env):
+    """Include cached pages too when an incremental build changes the TOC."""
+    for name in env.found_docs:
+        if name.startswith(_COMMANDS) and name != _COMMANDS + 'toc':
+            env.metadata[name]['orphan'] = True
+
+
+def setup(app):
+    # Keep external-toc's file discovery and detach only the glossary entries.
+    app.connect('doctree-read', command_reference_navigation, priority=400)
+    app.connect('env-updated', mark_command_references)
