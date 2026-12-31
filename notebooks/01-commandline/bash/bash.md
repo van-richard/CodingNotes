@@ -152,7 +152,7 @@ I found 2 oxygen atoms in ala.xyz
 I want to run this on more than one file, so I'll save the commands in a plain text file called `count-oxygen.sh`. You can use [Vim](../vim/vi.md) to make it.
 
 ```{code-block} bash
-:caption: count-oxygen.sh
+:caption: `count-oxygen.sh`
 
 #!/bin/bash
 for file in "$@"; do

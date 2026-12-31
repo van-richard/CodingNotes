@@ -82,7 +82,7 @@ Here's a different example. I have a folder with a bunch of files and I want my 
 Make a file called `fileformat.sh` in [Vim](../vim/vi.md) and put this in it.
 
 ```{code-block} bash
-:caption: fileformat.sh
+:caption: `fileformat.sh`
 
 #!/bin/bash
 describe_file() {

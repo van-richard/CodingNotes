@@ -15,7 +15,7 @@ cat ligand.frcmod
 
 An empty section can be perfectly fine! The parameters may already be in the force field. Check any estimates and lines marked `ATTN` or `need revision` before you load the file in [tleap](tleap.md).
 
-:::{dropdown} AmberAssist template · parmchk2.sh
+:::{dropdown} AmberAssist template · `parmchk2.sh`
 
 Check the `-s` option in your copy of the script. In AmberTools 23, leaving it out selects GAFF. If you used GAFF2, use the command above. The script skips an existing `.frcmod`, so check which file you're looking at if you changed the ligand.
 

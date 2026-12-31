@@ -20,7 +20,7 @@ Open `ligand.mol2` and check the bonds. Do you have the molecule you started wit
 
 If you came here from the [Claisen tutorial](../claisen.md), keep the GAFF settings in `generate.slurm`. Here I'm using GAFF2 for all three steps, including `parmchk2` and `tleap`.
 
-:::{dropdown} AmberAssist template · antechamber.sh
+:::{dropdown} AmberAssist template · `antechamber.sh`
 
 ```{amberassist} ambertools/antechamber.sh
 :language: bash
