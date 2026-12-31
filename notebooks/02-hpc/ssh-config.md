@@ -1,54 +1,64 @@
-#  Configuration File
+# Configuration File
 
-The `ssh` program receives its configuration from either the command line or from configuration files `~/.ssh/config` and `/etc/ssh/ssh_config`. Command-line options take precedence over configuration files. The user-specific configuration file `~/.ssh/config` is used next. Finally, the global `/etc/ssh/ssh_config` file is used.
+I have multiple supercomputer accounts. Do I remember all the hostnames? Absolutely not.
 
-Some commonly used configuration options:
+The `ssh` program gets its configuration from the command line, your `~/.ssh/config` file, and the system's `/etc/ssh/ssh_config` file, in that order. For most options, the first value it finds wins.
 
-- X11 forwarding
-- port forwarding
-- configure public key authentication
-
-For example, I have multiple supercomputer accounts and would like to configure my `ssh` login.
-
-First, I made the file, `config`, in my `~/.ssh/` directory:
+On **your laptop**, open the configuration file with [`vi`](../00-quickstart/02vim.md). If you use WSL, do this in the same Linux terminal you use for `ssh`.
 
 ```bash
-touch ~/.ssh/config
-```
-
-Next, edit the file with `vi`:
-
-```bash
+mkdir -p ~/.ssh
 vi ~/.ssh/config
 ```
 
-Finally, I added these configuration options and saved the file:
+Here's an example. Keep the entries you need, change `username` to your username at each center and save the file. If you already have a `config` file, add your new entries above any `Host *` defaults.
 
-```bash
-Host *                            # Apply these options to all hosts
-ServerAliveInterval 90            # Keeps the server alive by sending null packet (90 seconds)
-StrictHostKeyChecking ask         # Ask before saving a new host key
+```text
+Host ou
+  HostName schooner.oscer.ou.edu
+  User username
 
-Host ou                           # Alias for OU supercomputer, Oscer/Schooner
-  Hostname schooner.oscer.ou.edu  # IP address of Oscer/Schooner
-  User van                        # My username
-  
-Host osu                          # Alias for OSU supercomputer, Pete
-  Hostname pete.hpc.okstate.edu   # IP address of Pete
-  User van                        # My username
+Host osu
+  HostName pete.hpc.okstate.edu
+  User username
+
+Host hpcc
+  HostName hpcc.brandeis.edu
+  User username
+
+Host *
+  ServerAliveInterval 90
+  StrictHostKeyChecking ask
 ```
 
-Now to log into either supercomputers, I just type:
+`Host` is the nickname I picked. `HostName` is the actual address and `User` tells `ssh` which account to use. The last two options under `Host *` tell SSH to check in after 90 seconds of inactivity and ask before saving a new host key.
 
-::::{tab-set} 
-:::{tab-item} Oscer/Schooner
-```bash 
+Now to log in, I just type
+
+::::{tab-set}
+:sync-group: lab-cluster
+
+:::{tab-item} OSCER/Schooner
+:sync: schooner
+
+```bash
 ssh ou
 ```
 :::
 :::{tab-item} Pete
+:sync: pete
+
 ```bash
 ssh osu
 ```
 :::
+:::{tab-item} Brandeis HPCC
+:sync: brandeis
+
+```bash
+ssh hpcc
+```
+:::
 ::::
+
+You still have to [authenticate with the computing center](ssh-login.md). This just saves you some typing!!

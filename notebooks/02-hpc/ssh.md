@@ -7,13 +7,13 @@ Two key points when using the supercomputer:
 
 ## What is `ssh`?
 
-To login remotely to a supercomputer, we use the command `ssh` on the terminal. This is short for secure shell protocol and can take a few arguments. The syntax is `ssh [username]@ssh.server.example.edu`.
+To log in remotely to a supercomputer, we use the command `ssh` (Secure Shell) in the terminal. The syntax is `ssh username@hostname`.
 
-First, open your terminal, and follow the directions for Oscer or Pete SSH. Change the `[username]` part, to the username you created!!
+First, open your terminal and follow the [login directions for OSCER/Schooner, Pete or Brandeis HPCC](ssh-login.md). For example, at Brandeis, I'd use `ssh username@hpcc.brandeis.edu`. Change `username` to yours!!
 
 ## What is `Slurm`?
 
-Since high-performace computing centers are composed of many parts (CPU, GPU, RAM, SSD, HDD, etc.), involving many different users (biological science, machine learning, etc.) with different needs. They require a job scheduling and resource management system. One system is Slurm.
+High-performance computing centers have many different users with different needs. How do we decide who gets to use which CPUs, GPUs and memory?
 
 Slurm is like a traffic cop for computers. It's a software system used in big computer clusters, like those in data centers or supercomputers. Slurm helps manage and allocate the computing resources, like processors and memory, to different tasks or jobs that people want to run on the cluster.
 

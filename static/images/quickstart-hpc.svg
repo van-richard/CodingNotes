@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="444" viewBox="0 0 800 444" role="img" aria-labelledby="title desc">
+  <title id="title">Where does my job run?</title>
+  <desc id="desc">Connect from your laptop to the login node with SSH. Submit a script with sbatch. Slurm holds it in a queue until a compute node is available. Read the job's output on shared storage from the login node.</desc>
+  <style>
+    text { font-family: "Fira Sans", "Segoe UI", Arial, sans-serif; fill: #152e46; }
+    .title { font-size: 32px; font-weight: 700; }
+    .name { font-size: 22px; font-weight: 600; text-anchor: middle; }
+    .action { font-size: 19px; fill: #3b5268; text-anchor: middle; }
+    .code { font: 600 18px "Fira Mono", "DejaVu Sans Mono", monospace; fill: #066c64; }
+    .icon { stroke: #183b52; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow { fill: none; stroke: #087c73; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="800" height="444" rx="20" fill="#f6f9fc"/>
+  <text class="title" x="28" y="46">Where does my job run?</text>
+  <rect x="181" y="70" width="601" height="356" rx="20" fill="#fff" stroke="#c0d7df" stroke-width="2"/>
+  <rect x="179" y="126" width="4" height="58" fill="#fff"/>
+  <text x="202" y="101" font-size="20" font-weight="600" fill="#366176">Supercomputer</text>
+
+  <!-- The laptop, login node, and compute node are machines. The queue is a list of jobs. -->
+  <g class="icon" transform="translate(88 168)">
+    <rect x="-47" y="-34" width="94" height="64" rx="6" fill="#d3e5ed"/>
+    <rect x="-40" y="-27" width="80" height="49" rx="2" fill="#163449"/>
+    <path d="M-26-13l11 9-11 9m20 1H9" stroke="#72efcf" stroke-width="4" fill="none"/>
+    <path d="M-58 30H58l-6 7q-1 2-6 2h-92q-5 0-6-2Z" fill="#90ccc7"/>
+    <path d="M-9 31H9"/>
+  </g>
+  <g class="icon" transform="translate(272 168)">
+    <rect x="-42" y="-34" width="84" height="68" rx="7" fill="#def1ee"/>
+    <path d="M-41-11H41M-41 11H41M-31-22h26M-31 0h26M-31 22h26"/>
+    <g fill="#07857d" stroke="none">
+      <circle cx="28" cy="-22" r="4"/><circle cx="28" cy="0" r="4"/><circle cx="28" cy="22" r="4"/>
+    </g>
+  </g>
+  <g class="icon" transform="translate(478 168)">
+    <rect x="-24" y="-40" width="54" height="65" rx="5" fill="#ffce79"/>
+    <rect x="-32" y="-33" width="54" height="65" rx="5" fill="#ffe3af"/>
+    <rect x="-40" y="-26" width="54" height="65" rx="5" fill="#fff9ed"/>
+    <path d="M-29-12H3M-29 0H3M-29 12h15"/>
+    <circle cx="24" cy="19" r="21" fill="#ffcb6d"/>
+    <path d="M24 6V19L33 24" fill="none"/>
+  </g>
+  <g class="icon" transform="translate(681 168)">
+    <path d="M-42-21h84m-84 14h84M-42 7h84m-84 14h84M-21-42v84m14-84v84M7-42v84m14-84v84"/>
+    <rect x="-33" y="-33" width="66" height="66" rx="7" fill="#8ed7cd"/>
+    <rect x="-22" y="-22" width="44" height="44" rx="5" fill="#193b50"/>
+    <path d="M-10-8l9 8-9 8m13 0h9" fill="none" stroke="#9cf6d9"/>
+  </g>
+
+  <g class="arrow">
+    <path d="M149 168h66m-9-8 9 8-9 8M329 168h90m-9-8 9 8-9 8M539 168h85m-9-8 9 8-9 8"/>
+    <path d="M681 284v27m-8-9 8 9 8-9M272 311v-27m-8 9 8-9 8 9"/>
+  </g>
+  <g class="code" text-anchor="middle">
+    <text class="code" x="181" y="151">ssh</text>
+    <text class="code" x="374" y="151">sbatch</text>
+  </g>
+  <text class="name" x="88" y="242">My laptop</text>
+  <text class="name" x="272" y="242">Login node</text>
+  <text class="name" x="478" y="242">Slurm queue</text>
+  <text class="name" x="681" y="242">Compute node</text>
+  <text class="action" x="88" y="269">Open a terminal</text>
+  <text class="action" x="272" y="269">Submit a script</text>
+  <text class="action" x="478" y="269">My job waits</text>
+  <text class="action" x="681" y="269">My script runs</text>
+
+  <rect x="203" y="320" width="556" height="86" rx="15" fill="#e7f5f2"/>
+  <g transform="translate(263 363)" class="icon">
+    <path d="M-31 19v-40h22l7 7h29v33Z" fill="#7acdc3"/>
+    <path d="M-31 19l7-25h58l-7 25Z" fill="#b9eee4"/>
+  </g>
+  <text x="317" y="353" font-size="22" font-weight="600">Job output on shared storage</text>
+  <text x="317" y="385" font-size="19">On the login node, try <tspan class="code">cat 12345.out</tspan></text>
+</svg>

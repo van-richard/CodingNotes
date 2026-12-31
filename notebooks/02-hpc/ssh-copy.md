@@ -1,62 +1,86 @@
-# Transfer Data 
-
-- Upload, Download, & Extras
+# Transfer Data
 
 ## Transferring Files/Folders Remotely
 
-Previously, we learned the linux commmands, `cp` and `mv`, to manage files locally in the `terminal`.
+Previously, we learned the Linux commands, `cp` and `mv`, to manage files locally in the `terminal`.
 
-To copy files through `ssh`, we need to use one of two commands:
-
-1. `rsync` remote (and local) copy
-2. `scp` - secure copy
-
-The format for them are:
+I usually use `rsync` to copy a folder's contents or `scp` (secure copy) for a single file.
 
 ::::{tab-set}
-:::{tab-item} rsync 
+:::{tab-item} rsync
 ```bash
-rsync /path/to/source/ /path/to/destination
+rsync -a /path/to/source/ /path/to/destination/
 ```
 :::
 :::{tab-item} scp
 ```bash
-scp /path/to/source /path/to/destination/
+scp /path/to/file /path/to/destination/
 ```
 :::
 ::::
 
-Both require a `source` (original file) as the first option, followed by the `destination` (where you want the copy). This is similar to the syntax of `cp` and `mv`. The biggest difference is that you will need to include your HPC account:
+The `source` (original file) goes first, followed by the `destination` (where you want the copy). Sound familiar? Same order as `cp`!
 
-**Example** If you're copying a local file, to Oscer, it would be:
+Let's say I want to copy [`ala.xyz`](../00-quickstart/07XYZFiles.md) from my laptop to my home directory on the supercomputer. On my laptop, in the folder with `ala.xyz`, I'd use one of these. Change `username` to yours.
+
+::::{tab-set}
+:sync-group: lab-cluster
+
+:::{tab-item} OSCER/Schooner
+:sync: schooner
+
 ```bash
-scp /path/to/local/source username@schooner.oscer.ou.edu:/path/to/destination
+scp ala.xyz username@schooner.oscer.ou.edu:
 ```
-Copying the local file to Oscer with `scp` needs `username@hostname:` followed by the absolute path to the `destination`. **Note the `:`**
+:::
+:::{tab-item} Pete
+:sync: pete
 
-I recommend using `rsync` because this will check files sizes and modify timestamps of both files or folders. It will skip any further processing if they match. Additionally, if the destination file already exists, the transfer algorithm will make sure only differences between the files are sent over the wire.
+```bash
+scp ala.xyz username@pete.hpc.okstate.edu:
+```
+:::
+:::{tab-item} Brandeis HPCC
+:sync: brandeis
 
-I won't go further here, but you can find more information about `rsync` and `scp` later.
+```bash
+scp ala.xyz username@hpcc.brandeis.edu:
+```
+:::
+::::
 
-***
+**Don't forget the `:`** at the end!! Leaving the path after it blank puts the file in your remote home directory. To copy it back, switch the source and destination. Watch out for files with the same name.
 
-One last thing about `ssh` is that, you can also run commands without going through the whole process of logging in.
+I recommend using `rsync` for folders you copy over and over again. By default, it skips files if the size and modification time match.
 
 ## Command Execution with `ssh`
 
-What if the only thing you need to do over the SSH connection is execute a single quick command? You might not want to take the separate actions of connecting and authenticating, running the command, and then disconnecting. The `ssh` command allows us to execute command on remote machine without logging into that machine. Here is the general notation:
+What if the only thing I want to do is check if the file made it there? I can add a command to the end of my [usual login command](ssh-login.md).
+
+::::{tab-set}
+:sync-group: lab-cluster
+
+:::{tab-item} OSCER/Schooner
+:sync: schooner
 
 ```bash
-ssh van@pete.hpc.okstate.edu [COMMAND]
+ssh username@schooner.oscer.ou.edu ls -l ala.xyz
 ```
-
-Where `[COMMAND]` is some `bash` commands. 
-
-Here is an example of making a new directory, `test`, without logging in:
+:::
+:::{tab-item} Pete
+:sync: pete
 
 ```bash
-ssh van@pete.hpc.okstate.edu mkdir -p test
+ssh username@pete.hpc.okstate.edu ls -l ala.xyz
 ```
+:::
+:::{tab-item} Brandeis HPCC
+:sync: brandeis
 
-Log into the supercomputer, and list the contents of your home directory. You should see that you have a new `test/` directory.
+```bash
+ssh username@hpcc.brandeis.edu ls -l ala.xyz
+```
+:::
+::::
 
+I still have to authenticate. Once `ls` is done, I'm back at the prompt on my laptop.
