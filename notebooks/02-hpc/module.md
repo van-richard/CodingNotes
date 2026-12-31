@@ -1,6 +1,8 @@
 # `module`: Compilers & Softwares
 
-```{margin}
+```{sidebar}
+:class: margin
+
 More information:
 
 [lmod.readthedocs.io](https://lmod.readthedocs.io/en/latest/030_installing.html?highlight=bash%20variable)

@@ -11,16 +11,16 @@ copyright = '2026'
 extensions = [
         'sphinx_togglebutton', 
         'sphinx_copybutton', 
-        'sphinx_thebe', 
         'sphinx_external_toc', 
         'sphinx.ext.intersphinx', 
         'sphinx.ext.autosectionlabel',
         'myst_parser',
         'sphinx_design', 
-        'sphinx_book_theme', 
         'pydata_sphinx_theme', 
         'sphinx_jupyterbook_latex', 
 ]
+
+autosectionlabel_prefix_document = True
 
 source_suffix = {
     #'.rst': 'restructuredtext',

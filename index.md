@@ -7,7 +7,7 @@ _dedicated to my one and only brain cell. Kudos._
     - yeah, the learning process was super miserable at the beginning
     - yeah, nothing makes sense
     - yeah, you might pick up (arguably) bad habits because you spend a month debugging code
-    - yeah, I ~~cried too~~ cry all the time
+    - yeah, I <s>cried too</s> cry all the time
     - no, it doesn't get better. You just get stronger :-)
 
 ## the objective here .... and stuff
@@ -15,7 +15,7 @@ _dedicated to my one and only brain cell. Kudos._
 :::{admonition} If you're new here
 :class: sidebar note
 
-- skim through the [quickstart](https://van-richard.github.io/CodingNotes/notebooks/00-quickstart/00_overview.html) section for a general overview of:
+- skim through the [quickstart](notebooks/00-quickstart/00_overview.md) section for a general overview of:
     - quick & dirty introduction to our _"lab equipment/research tools"_
     - general information on supercomputer access (and how to be nice / not waste resources)
     - __guide to help setup computer for research__
@@ -60,7 +60,7 @@ _dedicated to my one and only brain cell. Kudos._
 * [IQmol](https://iqmol.org)
 * [Miniforge3](https://github.com/conda-forge/miniforge)
 * [PyMol](https://pymol.org/edu/)
-* [Schrodinger Maestro](https://www.ks.uiuc.edu/Research/vmd/)
+* [Schrödinger Maestro](https://www.schrodinger.com/platform/products/maestro/)
 * [VMD](https://www.ks.uiuc.edu/Research/vmd/)
 * [GitHub](https://github.com)
 * [Google Colaboratory](https://colab.research.google.com)

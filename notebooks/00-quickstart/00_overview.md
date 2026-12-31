@@ -16,7 +16,7 @@
 
 [IQmol](https://iqmol.org)
 
-[Schrodinger Maestro](https://www.ks.uiuc.edu/Research/vmd/)
+[Schrödinger Maestro](https://www.schrodinger.com/platform/products/maestro/)
 ::::
 
 ::::{grid-item-card} Protein/PDB/Simulation
