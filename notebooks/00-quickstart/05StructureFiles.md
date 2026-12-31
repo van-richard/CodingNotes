@@ -1,25 +1,61 @@
 # Molecular Structure Files
 
-The structures of proteins and small-molecules can be solved via experimental methods, NMR, some examples include NMR, X-ray crystallography, and Cryo-EM. There are many databases for different approaches to solving molecular structures, but I will limit this discussion to `.pdb` and `.xyz` files.
+If I email you a picture of a molecule, you can see what it looks like. But what if you want to rotate it? Or measure the distance between two atoms?
 
-:::{Glossary}
-PDB Files
-    Protein structures are saved and shared via the [Protein Data Bank at the Research Colaboratory for Structural Bioinformatics (RCSB)](https://www.rcsb.org) as `.pdb` files. These files follow a text file standard discussed later
+Well... you could email me back and ask me to rotate it for you.
 
-XYZ Files
-     A simple and widely used file format in computational chemistry and molecular modeling. Often used to represent the three-dimensional coordinates of atoms or small molecules. The `.xyz` files are plain text files that contain atomic coordinates, atom types, and sometimes additional information about the system. These files are often used in Quantum Mechanics (QM) calculations!
+Or I can just send you the **coordinates**!! For each atom I need three numbers, `x`, `y` and `z`, to tell you where it is in 3D. The coordinates in these examples are in angstroms (Å). 1 Å is one ten-billionth of a meter.
+
+## Same molecule, different files
+
+Here’s the alanine dipeptide from the [first page](00_overview.md). Click through the tabs and keep an eye on the two red oxygens.
+
+:::::{tab-set}
+::::{tab-item} 3D structure
+
+:::{figure} ../../static/images/ala.png
+:alt: Alanine dipeptide in ball-and-stick representation with a red oxygen at the upper left and another at the lower right.
+:align: center
+:figwidth: 85%
+
+A program like [ChimeraX](../softwares/chimerax/chimera.md) reads the coordinates and displays the structure. Here, carbon is teal, nitrogen is blue, oxygen is red and hydrogen is white.
 :::
+::::
+::::{tab-item} PDB file
 
+Here's how I'd write just those two atoms in the PDB format, with residue names and numbers added.
+
+```text
+ATOM      8  O   ALA A   2       0.274  -0.568   0.480  1.00  0.00           O
+HETATM    9  O   ACE A   1      -3.705   1.850  -0.894  1.00  0.00           O
+```
+
+The first oxygen belongs to alanine (`ALA`), and the second belongs to the acetyl group (`ACE`). The three coordinates are rounded to three decimal places. These are example records for our model.
+::::
+::::{tab-item} XYZ file
+
+Here are the same two lines from [`ala.xyz`](07XYZFiles.md). I left out the header and the other 20 atoms.
+
+```text
+O          0.27431       -0.56825        0.48031
+O         -3.70495        1.85032       -0.89391
+```
+
+Each line gives me the element followed by `x`, `y` and `z`. Can you tell which oxygen belongs to alanine from these two lines alone?
+::::
+:::::
 
 ## What are PDB files?
 
-These are files which contain atomic coordinates and other information which describes biological molecules. Structural biologist use experimental methods such as X-ray crystallography, Nuclear Magnetic Resonance spectroscopy, and Cryo-electron microscopy to determine the location of atoms in the structure. The information is then deposited to a [RCSB](https://rcsb.org)
+This gets a little confusing because we use “PDB” to mean two things.
 
-Each structure will have a unique 4-letter/number code. Inside each file, the Protein Data Bank format consists of lines of information in a text file. Each line of information in the file is called a record. A file generally contains several types of records, which are arranged in a specific order to describe a structure.
+- The **Protein Data Bank** is an archive of structures. If I ask you to “get PDB `1AKI`”, I'm giving you an entry ID you can look up on the [RCSB website](https://www.rcsb.org/).
+- **`.pdb`** is a text file format. I can open it with `less` to read the coordinates or with ChimeraX to see the molecule.
 
+Structural biologists use methods such as X-ray crystallography, NMR spectroscopy and cryo-electron microscopy to determine structures. The archive distributes them in **PDBx/mmCIF** (`.cif`) format. Many entries also have a [legacy `.pdb` file](https://www.rcsb.org/docs/general-help/structures-without-legacy-pdb-format-files). We'll look at one on the next page.
 
-## What are XYZ Files?
+## What are XYZ files?
 
-The XYZ file format is a text-file format. Unlike PDB files, there is no formal standard and several variations exist. However, a typical XYZ format specifies the molecule geometry by giving the number of atoms with Cartesian coordinates that will be read on the first line, a comment on the second, and the lines of atomic coordinates in the following lines. 
+I use `.xyz` files a lot for small molecules in quantum mechanics (QM) calculations. The basic format keeps the elements and their coordinates. If I need to know which residue or chain an atom belongs to, I keep the original structure file too!
 
-Typically, we use these files to store molecular geometries in Quantum Mechanical (QM) calculations. These files generally contain up to a few hundred atoms. For example, let's build the small molecule alanine dipeptide, and store this data in `.xyz`.
+**More notes** · [Read a PDB file](06PDBFiles.md) · [Build an XYZ file in IQmol](07XYZFiles.md) · [ChimeraX](../softwares/chimerax/chimera.md)
