@@ -13,7 +13,7 @@ Anyways... let's say I'm looking at a small molecule called alanine dipeptide. H
 :alt: Start with a molecular structure, simulate its motion in water, then plot how the distance between two oxygens changes.
 :align: center
 
-Same molecule, three different things I can do with it. We'll come back to those two red oxygens [at the end](08BasicMD.md).
+Same molecule, three different things I can do with it. I used ChimeraX for both snapshots. See those little white balls? Those are the hydrogens. We'll come back to those two red oxygens [at the end](08BasicMD.md).
 :::
 
 **If you're new here**, skim through these notes first. You can follow along without installing anything or having a supercomputer account!!

@@ -14,11 +14,11 @@ Here’s the alanine dipeptide from the [first page](00_overview.md). Click thro
 ::::{tab-item} 3D structure
 
 :::{figure} ../../static/images/ala.png
-:alt: Alanine dipeptide in ball-and-stick representation with a red oxygen at the upper left and another at the lower right.
+:alt: ChimeraX view of all 22 atoms of alanine dipeptide, with two red oxygens and 12 white hydrogens.
 :align: center
 :figwidth: 85%
 
-A program like [ChimeraX](../softwares/chimerax/chimera.md) reads the coordinates and displays the structure. Here, carbon is teal, nitrogen is blue, oxygen is red and hydrogen is white.
+I used the coordinates in [`ala.xyz`](07XYZFiles.md) to make this picture in [ChimeraX](../softwares/chimerax/chimera.md). Carbon is teal, nitrogen is blue, oxygen is red and hydrogen is white. Can you find all 12 hydrogens??
 :::
 ::::
 ::::{tab-item} PDB file

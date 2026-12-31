@@ -100,11 +100,13 @@ Look at the second line. Is `CA` calcium??
 
 :::{figure} ../../static/images/quickstart-1aki.svg
 :width: 100%
-:alt: Atom 2 is the alpha carbon of lysine 1 in chain A at x 35.892, y 21.073 and z minus 11.427 angstroms.
+:alt: ChimeraX view of lysine 1 in chain A with 15 modeled white hydrogens. The circled alpha carbon is atom 2 at x 35.892, y 21.073 and z minus 11.427 angstroms.
 :align: center
 
 `CA` is the **atom name** for the alpha carbon in this residue. Scroll all the way to the right of that line. The **element** is `C`!
 :::
+
+Wait.... where are all the white atoms in the file?? The original `1AKI.pdb` has just 9 `ATOM` lines for this lysine. I used `addh` in ChimeraX on the whole protein before zooming in on residue 1. ChimeraX estimated the positions of those 15 hydrogens.
 
 A **residue** here is one amino acid in the protein. A **chain** is made up of residues. So if someone tells me to look at “lysine 1 in chain A”, I know which group of atoms to look for.
 
@@ -171,6 +173,9 @@ The **B-factor** (temperature factor) in a crystal structure gives us an idea of
 
 Why bother keeping track of the chain ID? Here's [7Z4J](https://www.rcsb.org/structure/7Z4J). We have a protein, RNA and DNA, but ChimeraX lists **five** chains!
 
+:::::{tab-set}
+::::{tab-item} Ribbons
+
 :::{figure} ../../static/images/quickstart-7z4j.png
 :width: 100%
 :alt: In 7Z4J, chain A is guide RNA, B is Cas9, D is non-target DNA and C and lowercase c are two separate pieces of target DNA.
@@ -178,6 +183,20 @@ Why bother keeping track of the chain ID? Here's [7Z4J](https://www.rcsb.org/str
 
 I colored the chains separately in ChimeraX. `C` and `c` are two pieces of the same target DNA strand in this product structure. Yes, capitalization matters!!
 :::
+::::
+::::{tab-item} Atoms with hydrogens
+
+:::{figure} ../../static/images/quickstart-7z4j-atoms.png
+:width: 100%
+:alt: The same five chains in ChimeraX with modeled hydrogens in white. The protein hides most of the orange target DNA in chain C.
+:align: center
+
+Where did all the orange go?? Look closely at the tip of the arrow for chain `C`. Most of that piece of DNA is hidden behind the protein! Switch back to **Ribbons** and see how much easier it is to follow the chain.
+:::
+
+ChimeraX added **12,740 hydrogens** in white. Just like the ones on lysine, their positions are estimates. In the log, `addh` also tells me it skipped three sites because neighboring atoms were missing.
+::::
+:::::
 
 ::::{tab-set}
 :::{tab-item} Open in ChimeraX

@@ -35,10 +35,10 @@ If you downloaded the file, open a [terminal in the folder where you saved it](0
 
 :::{figure} ../../static/images/quickstart-ala.svg
 :width: 100%
-:alt: Oxygen atoms 8 and 9 labeled in the alanine dipeptide model with their matching XYZ coordinates underneath.
+:alt: ChimeraX shows all 22 atoms of alanine dipeptide, including the 12 hydrogens. The two red oxygens are labeled 8 and 9 to match the coordinate rows below.
 :align: center
 
-Start counting atoms at the first carbon. The oxygens are atoms **8 and 9**, which puts them on **lines 10 and 11** of my file. Remember those first two lines?
+See those little white balls in the ChimeraX snapshot? Those are the hydrogens. Start counting atoms at the first carbon in the file. The oxygens are atoms **8 and 9**, which puts them on **lines 10 and 11**. Remember those first two lines?
 :::
 
 In this structure the oxygens are **4.86 Å apart**. That's one answer to the question on the [first page](00_overview.md). What happens when the molecule moves around?

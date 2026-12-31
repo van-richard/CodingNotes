@@ -20,10 +20,10 @@ I took the trajectory (`prod.nc`) from my [alanine dipeptide tutorial](../04-sim
 
 :::{figure} ../../static/images/quickstart-distance.svg
 :width: 100%
-:alt: Over 100 picoseconds, the oxygen distance fluctuates between 2.79 and 5.37 angstroms. The structures above the plot show the two extremes.
+:alt: Two ChimeraX snapshots show all 22 atoms of alanine dipeptide, including the hydrogens. The red oxygens are 5.37 angstroms apart at 34 ps and 2.79 angstroms apart at 64 ps, the two extremes in the 100 ps plot.
 :align: center
 
-At 34 picoseconds (ps) the oxygens are **5.37 Å** apart. At 64 ps they're only **2.79 Å** apart! I hid the water and hydrogens so you can see how the molecule folds back on itself.
+At 34 picoseconds (ps) the oxygens are **5.37 Å** apart. At 64 ps they're only **2.79 Å** apart! I hid the water in ChimeraX. All 22 atoms of alanine dipeptide are still there, including the 12 hydrogens.
 :::
 
 These are the largest and smallest distances I found in *this* trajectory. Running the simulation again could give me a different plot.
@@ -80,10 +80,10 @@ A **force field** is a set of equations and parameters we use to describe how at
 
 :::{figure} ../../static/images/quickstart-interactions.svg
 :width: 100%
-:alt: In the XYZ structure, carbon 5 is bonded to oxygen 8 at 1.22 angstroms. Carbon 1 and oxygen 8 are 4.95 angstroms apart and interact through nonbonded terms.
+:alt: In the ChimeraX view of all 22 atoms in ala.xyz, carbon 5 is bonded to oxygen 8 at 1.22 angstroms. The dashed line links carbon 1 and oxygen 8, a nonbonded pair 4.95 angstroms apart.
 :align: center
 
-Back to the atom numbers in `ala.xyz`. Stretching the bond between atoms 5 and 8 changes the bond energy. Atoms 1 and 8 can also interact even though there's no bond between them.
+Back to the atom numbers in [`ala.xyz`](07XYZFiles.md). I colored the bond between atoms 5 and 8 green in ChimeraX. Stretching it changes the bond energy. Atoms 1 and 8 can also interact even though there's no bond between them.
 :::
 
 :::{dropdown} Where are the equations?
