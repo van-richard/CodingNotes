@@ -87,20 +87,76 @@ subtrees:
     subtrees:
     - entries:
       - file: notebooks/04-simulation/amber.md
-        entries:
-        - glob: "notebooks/04-simulation/amber-install-*"
+        title: Amber
+        subtrees:
+        - caption: Build recipes
+          hidden: false
+          maxdepth: 1
+          titlesonly: true
+          entries:
+          - file: notebooks/04-simulation/amber-install-patch.md
+            title: Amber22 + QMHub on Pete
+          - file: notebooks/04-simulation/amber-install-cmake.md
+            title: Sander26 + PLUMED
+        - caption: Dependencies
+          hidden: false
+          maxdepth: 1
+          titlesonly: true
+          entries:
+          - file: notebooks/04-simulation/amber-install-qmhub.md
+            title: QMHub (Intel/MKL)
+          - file: notebooks/04-simulation/amber-install-helpme.md
+            title: helpme (Conda)
+          - file: notebooks/04-simulation/amber-install-helpmelib.md
+            title: helpmelib (Intel/MKL)
+          - file: notebooks/04-simulation/amber-install-torchmdnet.md
+            title: TorchMD-Net (CUDA 12.1)
+        - caption: Patch notes
+          hidden: false
+          maxdepth: 1
+          titlesonly: true
+          entries:
+          - file: notebooks/04-simulation/amber-install-qmhub-at23-patch-summary.md
+            title: QMHub (AT23)
+          - file: notebooks/04-simulation/amber-install-qmhub-at26-patch-summary.md
+            title: QMHub (AT26 vs. AT23)
+          - file: notebooks/04-simulation/amber-install-qmhub-sqm-sinr-at26-patch-summary.md
+            title: SQM + SINR (AT26)
+      - file: notebooks/softwares/linux-compilers.md
+        title: Linux compilers
+      - file: notebooks/softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.md
+        title: AutoDock-GPU
       - file: notebooks/softwares/apptainer/apptainer.md
+        title: Apptainer
         entries:
         - file: notebooks/softwares/apptainer/app-build.md
+          title: Build
         - file: notebooks/softwares/apptainer/app-run.md
+          title: Run & exec
         - file: notebooks/softwares/apptainer/app-shell.md
+          title: Shell
+        - file: notebooks/softwares/apptainer/app-bind-mount.md
+          title: Bind mounts
+        - file: notebooks/softwares/apptainer/app-squashfs.md
+          title: SquashFS
         - file: notebooks/softwares/apptainer/app-instance.md
+          title: Instances
       - file: notebooks/softwares/chimerax/chimera.md
+        title: ChimeraX
         entries:
+        - file: notebooks/softwares/chimerax/chimera-cli-overview.md
+          title: Command line
+        - file: notebooks/softwares/chimerax/chimera-img-save.md
+          title: Saving images
         - file: notebooks/softwares/chimerax/chimera-mov-spin.md
+          title: Spin
         - file: notebooks/softwares/chimerax/chimera-mov-rock.md
+          title: Rock
         - file: notebooks/softwares/chimerax/chimera-mov-fade.md
+          title: Fade
         - file: notebooks/softwares/chimerax/chimera-mov-morph.md
-      - file: "notebooks/softwares/ffmpeg.md"
-      - file: "notebooks/softwares/gnu-parallel.md"
-      - file: "notebooks/softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.md"
+          title: Morph
+      - file: notebooks/softwares/ffmpeg.md
+        title: FFmpeg
+      - file: notebooks/softwares/gnu-parallel.md
+        title: GNU Parallel

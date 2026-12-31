@@ -191,7 +191,9 @@ def reference_navigation(app, doctree):
         # A hidden toctree still appears in the sidebar and Previous/Next.
         for tree in list(doctree.findall(addnodes.toctree)):
             tree.parent.remove(tree)
-    elif app.env.docname.startswith((_COMMANDS, 'notebooks/02-hpc/')):
+    elif app.env.docname == 'notebooks/morenotes' or app.env.docname.startswith(
+        (_COMMANDS, 'notebooks/02-hpc/', 'notebooks/softwares/')
+    ):
         # Search builds its preview from the target's text. An index directive
         # normally targets an empty span, so link to its section instead.
         for index in doctree.findall(addnodes.index):
@@ -210,9 +212,18 @@ def mark_command_references(app, env):
             env.metadata[name]['orphan'] = True
 
 
+def more_notes_sidebar(app, pagename, templatename, context, doctree):
+    """Open just the current tool's branch, including the Amber compile notes."""
+    from sphinx.environment.adapters.toctree import TocTree
+
+    if 'notebooks/morenotes' in TocTree(app.env).get_toctree_ancestors(pagename):
+        context['theme_show_nav_level'] = 1
+
+
 def setup(app):
     app.add_directive('amberassist', AmberAssist)
     app.connect('html-page-context', simulation_pages)
     # Keep external-toc's file discovery and detach only the glossary entries.
     app.connect('doctree-read', reference_navigation, priority=400)
     app.connect('env-updated', mark_command_references)
+    app.connect('html-page-context', more_notes_sidebar)
