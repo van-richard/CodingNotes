@@ -2,25 +2,26 @@
 keywords: cat, bash
 ---
 
-# `cat`
+# cat
 
-`cat` prints or combines file contents.
+## Print a file in the terminal
 
-## Common `cat` usage
-
-```bash
-cat file.txt
-```
-
-We can also read the file using `cat`:
+If I want to see what's in [`ala.xyz`](../../00-quickstart/07XYZFiles.md), I can just type
 
 ```bash
-Contents=$(cat file.txt)
+cat ala.xyz
 ```
 
-- "\n" prints a new line character
-- "-e" to interpret the new line escape characters as escape characters
+I get the atom count, a blank line and 22 lines of coordinates. For something with 22,000 lines, I'll use [`less`](less.md) instead!
+
+## Combine files
+
+`cat` is short for *concatenate*. Give it multiple files and it prints them one after another, in the order you gave it.
 
 ```bash
-echo -e "START OF FILE\n$Contents\nEND OF FILE"
+cat day1.txt day2.txt > notes.txt
 ```
+
+Here I saved the output in a new file. `>` overwrites `notes.txt` if it already exists. Don't use one of the input filenames for the output!!
+
+**More notes** · [Commands](toc.md) · [First few lines](head.md) · [Last few lines](tail.md) · [Redirection in Bash](../bash/bash.md)
