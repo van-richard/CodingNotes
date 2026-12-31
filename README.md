@@ -16,8 +16,8 @@ cd CodingNotes
 ### Conda
 
 ```bash
-conda create --name codingnotes python pip
-conda activate codingnotes
+conda create --name webdev python pip
+conda activate webdev
 python -m pip install --upgrade pip
 ```
 
@@ -69,17 +69,18 @@ To include another example, use the path relative to the AmberAssist repository 
 
 ## Deploy
 
-The GitHub Actions workflow is configured to build the documentation for pull requests and deploy `_build/html` to GitHub Pages after changes are pushed to `main`. The workflow is defined in `.github/workflows/pages.yml`.
-
-In the repository settings, configure GitHub Pages to use **GitHub Actions** as its source.
-
-For a manual deployment, `build.sh` remains available. It builds the site and publishes `_build/html` with `ghp-import`:
+The live site is published from the root of `gh-pages`. After reviewing the changes and pushing the source to `main`, run these commands from the repository root with `main` checked out.
 
 ```bash
-./build.sh
+conda activate webdev
+bash build.sh
 ```
 
-Before running it, activate the project environment, install `ghp-import`, and ensure the working tree is ready to publish. The script pushes the generated site to `gh-pages`. Use the build commands above for a local preview.
+**This publishes to GitHub.** Use the [local build](#build) for a preview. The script refreshes AmberAssist, builds the current working tree in a temporary directory, and stops on Sphinx warnings. It keeps the preview and build caches separate. The Pages commit records the source and AmberAssist revisions.
+
+Keep `gh-pages` out of checked-out worktrees. If GitHub has a new Pages revision, run `git fetch origin` and review the change before publishing again. If you have unpublished local Pages commits, compare them with `git log --oneline --left-right gh-pages...origin/gh-pages` before reconciling them. The script uses a normal push.
+
+After publishing, check the [live homepage](https://van-richard.github.io/CodingNotes/) and the Python notebook links. Colab reads the notebooks from `gh-pages/_static/python/`. The separate workflow in `.github/workflows/pages.yml` can also attempt a deployment when `main` changes.
 
 ## Repository Layout
 
@@ -90,7 +91,7 @@ Before running it, activate the project environment, install `ghp-import`, and e
 - `_toc.yml`: external table-of-contents configuration
 - `conf.py`: Sphinx configuration
 - `requirements.txt`: Python documentation dependencies
-- `build.sh`: build and GitHub Pages deployment script
+- `build.sh`: clean release build and GitHub Pages deployment
 - `.github/workflows/pages.yml`: automated documentation build and Pages deployment
 - `_build/`: generated documentation output
 - `jupyter_execute/`: generated notebook execution artifacts
