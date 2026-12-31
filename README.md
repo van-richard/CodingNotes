@@ -52,7 +52,7 @@ sphinx-build . _build/html
 
 ### AmberAssist examples
 
-The first command clones [AmberAssist](https://github.com/van-richard/amberassist) into the ignored `_external/amberassist` directory or fast-forwards a clean `main` checkout. Both the Pages workflow and `build.sh` run this step before building. It never updates a separate working copy outside CodingNotes.
+The first command clones [AmberAssist](https://github.com/van-richard/amberassist) into the ignored `_external/amberassist` directory or fast-forwards a clean `main` checkout. `build.sh` runs this step automatically before publishing. It never updates a separate working copy outside CodingNotes.
 
 For an offline rebuild, run just `sphinx-build . _build/html` with the checkout in place. Sphinx embeds the local scripts using `literalinclude`. Without a checkout it still builds the lessons and source links.
 
@@ -69,18 +69,20 @@ To include another example, use the path relative to the AmberAssist repository 
 
 ## Deploy
 
-The live site is published from the root of `gh-pages`. After reviewing the changes and pushing the source to `main`, run these commands from the repository root with `main` checked out.
+Pushing to `main` updates the source only. To publish the website, check that the working tree is clean and run these commands from the repository root on `main`.
 
 ```bash
 conda activate webdev
 bash build.sh
 ```
 
-**This publishes to GitHub.** Use the [local build](#build) for a preview. The script refreshes AmberAssist, builds the current working tree in a temporary directory, and stops on Sphinx warnings. It keeps the preview and build caches separate. The Pages commit records the source and AmberAssist revisions.
+The script refreshes AmberAssist, builds the current working tree in a temporary directory, and stops on Sphinx warnings. It uses `ghp-import` to commit the generated site and pushes it to `gh-pages`. The Pages commit records the source and AmberAssist revisions. Use the [local build](#build) for a preview.
+
+In **Settings → Pages**, keep **Deploy from a branch** selected with `gh-pages` and `/ (root)` as the publishing source. GitHub Pages handles deployment from that branch.
 
 Keep `gh-pages` out of checked-out worktrees. If GitHub has a new Pages revision, run `git fetch origin` and review the change before publishing again. If you have unpublished local Pages commits, compare them with `git log --oneline --left-right gh-pages...origin/gh-pages` before reconciling them. The script uses a normal push.
 
-After publishing, check the [live homepage](https://van-richard.github.io/CodingNotes/) and the Python notebook links. Colab reads the notebooks from `gh-pages/_static/python/`. The separate workflow in `.github/workflows/pages.yml` can also attempt a deployment when `main` changes.
+After publishing, check the [live homepage](https://van-richard.github.io/CodingNotes/) and the Python notebook links. Colab reads the notebooks from `gh-pages/_static/python/`.
 
 ## Repository Layout
 
@@ -92,7 +94,6 @@ After publishing, check the [live homepage](https://van-richard.github.io/Coding
 - `conf.py`: Sphinx configuration
 - `requirements.txt`: Python documentation dependencies
 - `build.sh`: clean release build and GitHub Pages deployment
-- `.github/workflows/pages.yml`: automated documentation build and Pages deployment
 - `_build/`: generated documentation output
 - `jupyter_execute/`: generated notebook execution artifacts
 
