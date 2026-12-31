@@ -1,3 +1,12 @@
+/* Mobile WebKit can center the 100vh menu above the visible screen while
+   the browser bars are showing. Keep the first links at the top. */
+#pst-primary-sidebar-modal[open] {
+    margin-block: 0;
+    bottom: auto;
+    height: 100dvh;
+    max-height: 100dvh;
+}
+
 /* Figures embedded as HTML in the notes. */
 .qs-video, .qs-terminal {
     margin: 1.25rem auto;
