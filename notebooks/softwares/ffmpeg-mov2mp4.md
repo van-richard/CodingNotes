@@ -1,12 +1,6 @@
-# MOV to MP4
-
 ```bash
-ffmpeg \
-    -i cas9.%05d.ppm \
-    -c:v libx264 \
-    -crf 25 \
-    -vf "scale=1000:1000,format=yuv420p" \
-    -b:v 500M \
-    -movflags +faststart \
-    test.mp4
+ffmpeg -n -i input.mov -c:v libx264 -crf 18 -pix_fmt yuv420p \
+    -c:a aac -movflags +faststart output.mp4
 ```
+
+Here I already have a movie. Change `input.mov` to the name of yours. I keep the timing from the original movie and use AAC for the audio if there is any.
