@@ -12,7 +12,7 @@ This page is mostly for me. If I go through the trouble of figuring something ou
 
 | What was I trying to do? | Tool and version |
 | --- | --- |
-| [Compile Amber with QMHub on Pete](04-simulation/amber-install-patch.md) | Amber22 + AmberTools23 |
+| [Compile Amber with QMHub on Pete](04-simulation/amber-install-patch.md) (partial notes) | Amber22 + AmberTools23 |
 | [Compile just Sander](04-simulation/amber-install-cmake.md) | Sander26 + PLUMED 2.9.4 |
 | Install [QMHub](04-simulation/amber-install-qmhub.md) and [helpmelib](04-simulation/amber-install-helpmelib.md) | Intel/MKL 2021.2.0 |
 | [Build helpme in my QMHub environment](04-simulation/amber-install-helpme.md) | Conda, CMake |
@@ -22,7 +22,7 @@ This page is mostly for me. If I go through the trouble of figuring something ou
 | [Switch compilers](softwares/linux-compilers.md) | GCC 9, 10 and 11 on Ubuntu 22.04 |
 | [Install AutoDock-GPU on my Mac](softwares/vina/how_to_install_autodock_vina_gpu_macos_silicon.md) | v1.6, Apple silicon |
 
-Check the paths and module names in [my Amber notes](04-simulation/amber.md) before copying anything!! My old TorchMD-Net page says CPU in the title, but the commands install CUDA packages too.
+Check the paths and module names in [my Amber notes](04-simulation/amber.md) before copying anything!! I didn't include the environment file or patches for the Pete build. My old TorchMD-Net page says CPU in the title, but the commands install CUDA packages too.
 :::
 :::{tab-item} Containers
 
