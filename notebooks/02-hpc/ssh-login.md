@@ -1,8 +1,13 @@
 # Accessing the HPC
 
+:::{index} ! first login, ! SSH login
+:::
+
 ## Remote Login
 
 Accessing the supercomputer can be done on your laptop, in the comfort of your bed. The command is `ssh`, which stands for Secure Shell.
+
+You'll need an account at the computing center. If you don't have one yet, use the links below to get started or just follow along. At Brandeis, here's where to [request HPCC access](https://brandeis.teamdynamix.com/TDClient/171/Portal/Requests/Service/3643/High-Performance-Computing). Check whether you need to be on campus or connected to your university's VPN.
 
 ```bash
 ssh username@hostname
@@ -52,9 +57,10 @@ ssh username@hpcc.brandeis.edu
 ::::
 <!-- /cluster-logins -->
 
-## Task: Accessing the HPC
+(task-accessing-the-hpc)=
+## First SSH login
 
-Open a [terminal on your laptop](../00-quickstart/01terminal.md) and type the command above. If you're using Windows/WSL, open your Linux terminal.
+Open a [terminal on your laptop](../00-quickstart/01terminal.md). On macOS or Linux, open Terminal. On Windows, open your Linux terminal in WSL. Type `hostname` first, then run the `ssh` command for your cluster.
 
 :::{note}
 On your first login attempt, you may get a prompt like this one from Pete.
@@ -65,11 +71,22 @@ The authenticity of host 'pete.hpc.okstate.edu' cannot be established.
  Are you sure you want to continue connecting (yes/no)?
 ```
 
-Check the fingerprint with your computing center first! If it matches, type `yes` and press Enter. Your computer will remember the host key in `~/.ssh/known_hosts`.
+The fingerprint identifies the server's **host key**. I left out the actual fingerprint here. Check the one on your screen with your computing center first! If it matches, type `yes` and press Enter. Your computer will remember the host key in `~/.ssh/known_hosts`.
 :::
 
-Follow your computing center's login instructions. If you're asked for a password, you won't see anything as you type. Yes, it's working!!
+Follow your computing center's login instructions, including any multi-factor authentication (MFA) prompts. If you're asked for a password, you won't see anything as you type. Yes, it's working!!
 
-Once you're in, try `hostname` and `pwd`. The login node might have a slightly different name from the one you typed above. When you're done, type `exit` to get back to your laptop.
+Once you're in, try
+
+```bash
+hostname
+pwd
+```
+
+Same computer as before?? The first command gives me the name of the login node. It might be slightly different from the address I typed above. The second tells me where I am on that computer.
+
+Type `exit` and try `hostname` one more time. I'm back on my laptop!
 
 Tired of typing that whole address? I just type `ssh hpcc` for Brandeis. Here's how I set up my [SSH configuration file](ssh-config.md).
+
+**More notes** · [Permission denied and other login problems](ssh-identity.md) · [Copy files](ssh-copy.md)

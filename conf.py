@@ -145,8 +145,8 @@ exclude_patterns = [
 _COMMANDS = 'notebooks/01-commandline/commands/'
 
 
-def command_reference_navigation(app, doctree):
-    """Keep command pages accessible via search and the task tables."""
+def reference_navigation(app, doctree):
+    """Keep the command glossary compact and link search hits to text."""
     from docutils import nodes
     from sphinx import addnodes
 
@@ -154,7 +154,7 @@ def command_reference_navigation(app, doctree):
         # A hidden toctree still appears in the sidebar and Previous/Next.
         for tree in list(doctree.findall(addnodes.toctree)):
             tree.parent.remove(tree)
-    elif app.env.docname.startswith(_COMMANDS):
+    elif app.env.docname.startswith((_COMMANDS, 'notebooks/02-hpc/')):
         # Search builds its preview from the target's text. An index directive
         # normally targets an empty span, so link to its section instead.
         for index in doctree.findall(addnodes.index):
@@ -175,5 +175,5 @@ def mark_command_references(app, env):
 
 def setup(app):
     # Keep external-toc's file discovery and detach only the glossary entries.
-    app.connect('doctree-read', command_reference_navigation, priority=400)
+    app.connect('doctree-read', reference_navigation, priority=400)
     app.connect('env-updated', mark_command_references)
