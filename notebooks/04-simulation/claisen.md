@@ -238,9 +238,9 @@ In my starting structure, $r$ is about $1.54 - 3.14 = -1.60$ Å. A **negative di
 
 :::{figure} ../../static/images/simulation-reaction.svg
 :width: 100%
-:alt: In the aldehyde, carbons 3 and 4 are bonded. In the ether, oxygen 1 and carbon 6 are bonded instead. The difference in distances changes from −1.97 Å to +2.01 Å.
+:alt: ChimeraX snapshots show all eight hydrogens in white. Carbons 3 and 4 are bonded in the aldehyde. Oxygen 1 and carbon 6 are bonded in the ether. The difference in distances changes from −1.97 Å to +2.01 Å.
 
-Follow atom 1 from left to right. I left the hydrogens out and put the atoms in the same positions so you can see which bonds change. The dashed line is the other distance I'm measuring. I took the numbers from the {ref}`first saved frame in windows 00 and 20 <claisen-visualize>`.
+Follow the red oxygen (atom 1). Which carbon did it get close to?? I opened the {ref}`first saved frame in windows 00 and 20 <claisen-visualize>` in ChimeraX and rotated each molecule so you can see all 8 hydrogens in white. I labeled the oxygen and carbons with their Amber atom numbers. The dashed line shows the distance between the two atoms that aren't bonded.
 :::
 
 ### Notation of `cv.rst`

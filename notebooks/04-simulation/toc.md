@@ -15,10 +15,10 @@ Did I mess up my calculation already??
     <source src="../../_static/videos/simulation-oxygens.mp4" type="video/mp4">
     <a href="../../_static/videos/simulation-oxygens.mp4">Download the video (MP4)</a>
   </video>
-  <figcaption>Watch the two red oxygens and the orange dot on the plot. I rotated each of the 500 frames from my <code>prod.nc</code> to keep the oxygens level, hid the water and hydrogens, and paused at the largest and smallest distances.</figcaption>
+  <figcaption>Watch the two red oxygens and the orange dot on the plot. I used ChimeraX to show all 22 atoms of alanine dipeptide, including the 12 hydrogens in white. I hid the water, rotated each frame to keep the oxygens level and paused at the largest and smallest distances.</figcaption>
 </figure>
 
-I measured the same two atoms in **different structures**. The 4.86 Å came from the structure I drew in IQmol. The next two numbers came from the first two frames I saved in Amber. They're only 0.2 picoseconds apart!
+I measured the same two atoms in **different structures**. The 4.86 Å came from the structure I drew in IQmol. The next two numbers came from the first two of the 500 frames I saved in `prod.nc`. They're only 0.2 picoseconds apart!
 
 ## What would you like to find out?
 

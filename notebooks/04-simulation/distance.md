@@ -103,6 +103,14 @@ head -n 50 step3_pbcsetup.pdb
 
 See the `TER` lines? Use the number beside `ATOM` for the restraint file. Counting lines with `head` would include the header and those `TER` lines too!
 
+:::{figure} ../../static/images/simulation-centers.svg
+:width: 100%
+:alt: Two alanine dipeptides with white hydrogens. Their centers of mass are 4.048 angstroms apart in prod0.nc and 14.869 angstroms apart in prod3.nc.
+:align: center
+
+Which atom is that orange dot?? It doesn't have an atom number! I marked the center of mass of each molecule. I took frame 8 from each of these two trajectories in my download and hid the water in ChimeraX. Both snapshots are at the same scale and include all 12 hydrogens on each molecule.
+:::
+
 :::{dropdown} Can I keep moving the molecules farther apart?
 
 Look at the `CRYST1` line. My shortest box length is about 41.5 Å. With periodic boundaries there's another copy of my system on the other side of each face of the box. If the two molecules were 30 Å apart along that short axis, the nearest copy of the second molecule would only be 11.5 Å from the first!
